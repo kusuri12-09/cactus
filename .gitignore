@@ -10,3 +10,8 @@ artifacts/
 .taste-skill/inspect/
 supabase/.temp/
 AGENTS.md
+/dist/
+.vinext/
+.cloudflare/
+.wrangler/
+/docs/new-req.md
