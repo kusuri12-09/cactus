@@ -1,0 +1,31 @@
+import { createServerClient } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
+
+export async function proxy(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  if (
+    process.env.MOA_PREVIEW_MODE === 'true' ||
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  )
+    return response;
+  const client = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: (items) => {
+          for (const item of items) request.cookies.set(item.name, item.value);
+          response = NextResponse.next({ request });
+          for (const item of items) response.cookies.set(item.name, item.value, item.options);
+        },
+      },
+    },
+  );
+  await client.auth.getUser();
+  response.headers.set('Cache-Control', 'no-store');
+  return response;
+}
+
+export const config = { matcher: ['/oauth/:path*'] };
