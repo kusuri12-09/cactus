@@ -53,7 +53,7 @@ npm run dev
 
 제작 화면의 **JSON 가져오기**는 붙여넣기·JSON 파일을 검증한 뒤 기존 편집기로 반영합니다. `/docs`에서 사용법·네 유형 예제·MCP 연결 안내를 제공합니다. `/api/workbook-schema`는 공통 규격을 JSON Schema로 반환합니다.
 
-MCP 엔드포인트는 `/api/mcp`이며 규격 조회·검증·새 문제집 생성만 제공합니다. 기존 문제집 수정·삭제나 개인 기록 조회는 제공하지 않습니다. DB 마이그레이션 후 `npm run mcp:configure`를 실행하고 Supabase OAuth Server의 Authorization Path를 `/oauth/consent`로, Custom Access Token Hook을 `public.moa_mcp_access_token_hook`으로 연결하세요. 비대칭 서명 키와 클라이언트 등록도 필요합니다. 상세 설정은 `docs/articles/mcp.md`를 따릅니다. OAuth 연결 관리·철회는 프로필의 **AI 연결 관리**에서 제공합니다.
+MCP 엔드포인트는 `/api/mcp`이며 규격 조회·검증·새 문제집 생성과 공개 문제집 문항 조회를 제공합니다. 기존 문제집 수정·삭제나 개인 기록 조회는 제공하지 않습니다. DB 마이그레이션 후 `npm run mcp:configure`를 실행하고 Supabase OAuth Server의 Authorization Path를 `/oauth/consent`로, Custom Access Token Hook을 `public.moa_mcp_access_token_hook`으로 연결하세요. 비대칭 서명 키와 클라이언트 등록도 필요합니다. 상세 설정은 `docs/articles/mcp.md`를 따릅니다. OAuth 연결 관리·철회는 프로필의 **AI 연결 관리**에서 제공합니다.
 
 `NEXT_PUBLIC_SITE_URL`이 바뀌면 `mcp:configure`를 다시 실행해야 합니다. 이 프로젝트의 OAuth 앱 토큰은 MOA MCP 전용으로 제한되며 일반 Google 로그인 토큰은 변경하지 않습니다.
 
