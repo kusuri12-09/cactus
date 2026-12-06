@@ -9,11 +9,48 @@ import {
 } from '@/lib/workbook-import';
 import { createImportedWorkbook } from '@/lib/create-workbook';
 import { mcpIdentity, mcpResource } from '@/lib/mcp-auth';
-import { ApiError, cloudConfigured } from '@/lib/supabase/server';
+import { latest, type Workbook } from '@/lib/domain';
+import { adminClient, ApiError, cloudConfigured } from '@/lib/supabase/server';
 
 export const runtime = 'nodejs';
 function toolResult(value: object) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(value) }] };
+}
+
+async function readWorkbookQuestions(bookId: string, start: number, limit: number) {
+  const { data, error } = await adminClient()
+    .from('moa_books')
+    .select('data')
+    .eq('id', bookId)
+    .maybeSingle();
+  if (error) throw new ApiError('문제집을 불러오지 못했어요.', 503);
+  const book = data?.data as Workbook | undefined;
+  if (!book || book.deleted) throw new ApiError('공개 문제집을 찾을 수 없어요.', 404);
+  const revision = latest(book);
+  const { title, number: version, questions } = revision;
+  if (start > questions.length) throw new ApiError('시작 문항 번호가 범위를 벗어났어요.');
+  return {
+    bookId,
+    title,
+    version,
+    questionCount: questions.length,
+    nextStart: start + limit <= questions.length ? start + limit : null,
+    questions: questions
+      .slice(start - 1, start - 1 + limit)
+      .map((question, index) => ({
+        number: start + index,
+        type: question.type,
+        title: question.title,
+        passage: question.passage,
+        material: question.material,
+        image: question.image ? new URL(question.image, mcpResource()).href : '',
+        imageAlt: question.imageAlt,
+        options: question.options,
+        correct: question.correct,
+        fields: question.fields,
+        explanation: question.explanation,
+      })),
+  };
 }
 export async function POST(request: Request) {
   try {
@@ -86,6 +123,31 @@ export async function POST(request: Request) {
           return {
             ...toolResult({
               error: error instanceof ApiError ? error.message : '문제집 입력을 확인해주세요.',
+            }),
+            isError: true,
+          };
+        }
+      },
+    );
+    server.registerTool(
+      'read_workbook_questions',
+      {
+        description:
+          '공개 문제집 최신 버전의 문항, 정답, 해설을 읽습니다. 문제집 상세 주소 /books/ 뒤의 값이 bookId이며, start는 1부터 시작하는 문항 번호입니다. 남은 문항은 nextStart로 조회하세요.',
+        inputSchema: z.object({
+          bookId: z.string().trim().min(1).max(128),
+          start: z.number().int().min(1).max(100).default(1),
+          limit: z.number().int().min(1).max(25).default(20),
+        }),
+        annotations: { readOnlyHint: true, openWorldHint: false },
+      },
+      async ({ bookId, start, limit }) => {
+        try {
+          return toolResult(await readWorkbookQuestions(bookId, start, limit));
+        } catch (error) {
+          return {
+            ...toolResult({
+              error: error instanceof ApiError ? error.message : '문항을 불러오지 못했어요.',
             }),
             isError: true,
           };
