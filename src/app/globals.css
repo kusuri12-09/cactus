@@ -76,26 +76,61 @@
 .docs-article .rich-text h2 {
   margin-top: 36px;
 }
-.docs-code {
-  padding: 20px;
-  background: var(--surface);
-  overflow: auto;
-}
 .docs-shell .docs-toc {
   display: grid;
-  gap: 8px;
-  padding: 16px 20px;
-  background: var(--surface);
-  border-radius: var(--radius);
+  justify-items: start;
+  gap: 6px;
+  margin: 24px 0;
+  color: var(--muted);
+}
+.docs-toc a,
+.docs-schema-link a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.docs-shell .docs-article h1 {
+  margin-bottom: 4px;
+}
+.docs-schema-link {
+  margin-top: 24px;
 }
 .docs-article h2 {
   scroll-margin-top: 24px;
 }
 .copyable-code {
+  position: relative;
   margin-bottom: 24px;
 }
-.copyable-code .button {
-  margin-top: 8px;
+.docs-article .copyable-code pre {
+  margin: 0;
+  padding: 42px 16px 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: auto;
+}
+.copyable-code > .button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 6px;
+  min-height: 32px;
+  min-width: 32px;
+  background: var(--raised);
+}
+.json-key {
+  color: light-dark(#236a94, #8cc5ee);
+}
+.json-string {
+  color: light-dark(#347038, #b5d697);
+}
+.json-number {
+  color: light-dark(#98531b, #edbf83);
+}
+.json-literal {
+  color: light-dark(#8656a3, #d4a4e5);
+}
+.json-punctuation {
+  color: var(--muted);
 }
 .docs-link {
   display: inline-flex;

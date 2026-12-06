@@ -28,10 +28,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <article className="docs-article">
       <Link href="/docs">← 모든 문서</Link>
-      <p className="muted">
-        {document.category} · <time>{document.date}</time>
-      </p>
       <h1>{document.title}</h1>
+      <time className="docs-date muted" dateTime={document.date}>
+        {document.date}
+      </time>
       <nav className="docs-toc" aria-label="문서 목차">
         {[...content.matchAll(/^## (.+)$/gm)].map((match) => (
           <a key={match[1]} href={`#${match[1].replace(/\s+/g, '-')}`}>
@@ -42,9 +42,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <RichText document>{content}</RichText>
       {slug === 'json' && (
         <>
-          <h2>최소 예제 복사</h2>
+          <h2>최소 예제</h2>
           <CopyCode value={JSON.stringify(workbookExample, null, 2)} />
-          <p>
+          <p className="docs-schema-link">
             <Link href="/api/workbook-schema">JSON Schema 보기</Link>
           </p>
         </>

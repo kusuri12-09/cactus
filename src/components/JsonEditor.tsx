@@ -2,20 +2,12 @@
 
 import CodeMirror, { EditorView } from '@uiw/react-codemirror';
 import { json } from '@codemirror/lang-json';
-import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
-import { tags } from '@lezer/highlight';
+import { syntaxHighlighting } from '@codemirror/language';
+import { jsonHighlighter } from '@/lib/json-highlight';
 
 const extensions = [
   json(),
-  syntaxHighlighting(
-    HighlightStyle.define([
-      { tag: tags.propertyName, color: 'light-dark(#236a94, #8cc5ee)' },
-      { tag: tags.string, color: 'light-dark(#347038, #b5d697)' },
-      { tag: tags.number, color: 'light-dark(#98531b, #edbf83)' },
-      { tag: [tags.bool, tags.null], color: 'light-dark(#8656a3, #d4a4e5)' },
-      { tag: tags.punctuation, color: 'var(--muted)' },
-    ]),
-  ),
+  syntaxHighlighting(jsonHighlighter),
   EditorView.contentAttributes.of({
     'aria-label': 'JSON 내용',
     'aria-describedby': 'json-editor-keyboard-help',

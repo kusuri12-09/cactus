@@ -7,7 +7,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import type { Root } from 'mdast';
 import { visit } from 'unist-util-visit';
-import { CopyableCodeBlock } from './CopyCode';
+import { CopyableCodeBlock, JsonCode } from './CopyCode';
 
 function remarkBlanks() {
   return (tree: Root) => {
@@ -98,17 +98,20 @@ export function RichText({
             </a>
           );
         },
-        code: ({ children, className }) => (
-          <code className={className}>
-            {blank && typeof children === 'string'
-              ? children
-                  .split(/(\([ㄱ-ㅎ]\))/g)
-                  .map((part, index) => (
-                    <span key={index}>{/^\([ㄱ-ㅎ]\)$/.test(part) ? blank(part[1]) : part}</span>
-                  ))
-              : children}
-          </code>
-        ),
+        code: ({ children, className }) =>
+          document && className === 'language-json' && typeof children === 'string' ? (
+            <JsonCode value={children} />
+          ) : (
+            <code className={className}>
+              {blank && typeof children === 'string'
+                ? children
+                    .split(/(\([ㄱ-ㅎ]\))/g)
+                    .map((part, index) => (
+                      <span key={index}>{/^\([ㄱ-ㅎ]\)$/.test(part) ? blank(part[1]) : part}</span>
+                    ))
+                : children}
+            </code>
+          ),
       }}
     >
       {children}
