@@ -1,0 +1,53 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { RichText } from '@/components/RichText';
+import { documents } from '@/lib/docs';
+import { CopyCode } from '@/components/CopyCode';
+import { workbookExample } from '@/lib/workbook-import';
+
+export function generateStaticParams() {
+  return documents.map(({ slug }) => ({ slug }));
+}
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return {
+    title: `${documents.find((document) => document.slug === slug)?.title ?? '문서'} · MOA`,
+  };
+}
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const document = documents.find((document) => document.slug === slug);
+  if (!document) notFound();
+  const content = await readFile(
+    path.join(process.cwd(), 'docs/articles', `${document.slug}.md`),
+    'utf8',
+  );
+  return (
+    <article className="docs-article">
+      <Link href="/docs">← 모든 문서</Link>
+      <p className="muted">
+        {document.category} · <time>{document.date}</time>
+      </p>
+      <h1>{document.title}</h1>
+      <nav className="docs-toc" aria-label="문서 목차">
+        {[...content.matchAll(/^## (.+)$/gm)].map((match) => (
+          <a key={match[1]} href={`#${match[1].replace(/\s+/g, '-')}`}>
+            {match[1]}
+          </a>
+        ))}
+      </nav>
+      <RichText document>{content}</RichText>
+      {slug === 'json' && (
+        <>
+          <h2>최소 예제 복사</h2>
+          <CopyCode value={JSON.stringify(workbookExample, null, 2)} />
+          <p>
+            <Link href="/api/workbook-schema">JSON Schema 보기</Link>
+          </p>
+        </>
+      )}
+    </article>
+  );
+}
