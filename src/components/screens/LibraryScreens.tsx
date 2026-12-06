@@ -894,7 +894,9 @@ export function ProfileScreen() {
             </button>
           </div>
           <p>{user.email}</p>
-          <Link href="/oauth/connections">AI 연결 관리</Link>
+          <Link href="/oauth/connections" className="profile-ai-link">
+            AI 연결 관리
+          </Link>
         </div>
         <Button variant="outline" size="sm" onClick={() => setLogoutOpen(true)}>
           <LogOut size={16} />
