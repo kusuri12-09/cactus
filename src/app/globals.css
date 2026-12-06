@@ -1806,6 +1806,10 @@ summary::-webkit-details-marker {
   padding: 10px 0 28px;
   color: light-dark(#737373, #b0b0b0);
 }
+.login-illustration .moa-mark {
+  width: 68px;
+  height: 68px;
+}
 .google-g {
   font-size: 19px;
   font-weight: 600;
@@ -1838,7 +1842,7 @@ summary::-webkit-details-marker {
   display: flex;
   align-items: center;
   gap: 22px;
-  padding: 8px 18px;
+  padding: 4px 18px;
   border-radius: 9px;
   font-size: 12px;
   box-shadow: 0 6px 26px #20351d24;
@@ -1848,8 +1852,13 @@ summary::-webkit-details-marker {
 .toast button {
   background: none;
   border: 0;
-  color: light-dark(#d5d5d5, #505050);
-  font-size: 20px;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+}
+.toast[data-tone='error'] {
+  background: light-dark(#a72c35, #802d37);
+  color: #fff;
 }
 .storage-error {
   position: fixed;
@@ -3799,7 +3808,7 @@ select:focus {
     font-size: 11px;
     bottom: 83px;
     gap: 12px;
-    padding: 6px 15px;
+    padding: 3px 15px;
   }
 }
 @media (max-width: 430px) {
@@ -4556,6 +4565,10 @@ select:focus {
 .login-modal .modal-heading {
   justify-content: center;
   position: relative;
+}
+.login-modal .modal-heading h2 {
+  font-size: 28px;
+  font-weight: 700;
 }
 .login-modal .modal-heading > button {
   position: absolute;

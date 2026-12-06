@@ -12,10 +12,24 @@ test('theme choice persists and reaches the login dialog', async ({ page }) => {
   await page.getByRole('button', { name: '로그인', exact: true }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'LOGIN', exact: true })).toBeVisible();
+  await expect(dialog.locator('.login-illustration img')).toHaveCSS('width', '68px');
   const background = await dialog.evaluate((element) => getComputedStyle(element).backgroundColor);
   const channels = background.match(/\d+/g)?.slice(0, 3).map(Number) ?? [];
   expect(channels).toHaveLength(3);
   expect(channels.every((channel) => channel < 128)).toBe(true);
+});
+
+test('login failures show a compact error toast', async ({ page }) => {
+  await page.goto('/?authError=account');
+  const toast = page.getByRole('alert').filter({ hasText: '로그인을 완료하지 못했어요' });
+  await expect(toast).toHaveAttribute('data-tone', 'error');
+  expect(
+    await toast.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return parseFloat(style.paddingTop) < parseFloat(style.paddingLeft);
+    }),
+  ).toBe(true);
 });
 
 test('guest searches, completes a quiz and retains the result after reload', async ({ page }) => {

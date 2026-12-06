@@ -45,7 +45,10 @@ export function PlatformApp() {
     const showLogin = () => setLoginOpen(true);
     window.addEventListener('moa-login', showLogin);
     if (new URLSearchParams(window.location.search).has('authError')) {
-      notify('로그인을 완료하지 못했어요. 허용 도메인과 Google 로그인 설정을 확인해주세요.');
+      notify(
+        '로그인을 완료하지 못했어요. 허용 도메인과 Google 로그인 설정을 확인해주세요.',
+        'error',
+      );
       window.history.replaceState(null, '', window.location.pathname);
     }
     return () => window.removeEventListener('moa-login', showLogin);
@@ -271,7 +274,7 @@ export function PlatformApp() {
           <UserRound size={21} />내 프로필
         </Link>
       </nav>
-      <Modal open={loginOpen} onOpenChange={setLoginOpen} title="LogIn" className="login-modal">
+      <Modal open={loginOpen} onOpenChange={setLoginOpen} title="LOGIN" className="login-modal">
         <div className="login-illustration">
           <MoaMark />
         </div>

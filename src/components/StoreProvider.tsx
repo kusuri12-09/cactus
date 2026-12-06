@@ -29,7 +29,7 @@ type StoreValue = {
   logout: () => Promise<void>;
   cloud: boolean;
   ready: boolean;
-  notify: (message: string) => void;
+  notify: (message: string, tone?: 'error') => void;
   saveError: boolean;
 };
 const StoreContext = createContext<StoreValue | null>(null);
@@ -40,7 +40,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const persisted = useRef<AppState | null>(null);
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState<'cloud' | 'preview' | null>(null);
-  const [message, setMessage] = useState('');
+  const [toast, setToast] = useState<{ message: string; tone?: 'error' } | null>(null);
   const [saveError, setSaveError] = useState(false);
   const [connectionError, setConnectionError] = useState('');
   const [retry, setRetry] = useState(0);
@@ -50,7 +50,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     current.current = next;
     setState(next);
   }, []);
-  const notify = useCallback((value: string) => setMessage(value), []);
+  const notify = useCallback((message: string, tone?: 'error') => setToast({ message, tone }), []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = state.appearance ?? 'system';
@@ -124,7 +124,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     writeQueue.current = operation;
     void operation.catch((error: unknown) => {
       setSaveError(true);
-      setMessage(error instanceof Error ? error.message : '기록을 저장하지 못했어요.');
+      setToast({
+        message: error instanceof Error ? error.message : '기록을 저장하지 못했어요.',
+        tone: 'error',
+      });
     });
   }, [state, ready, mode, persist]);
 
@@ -141,10 +144,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     persisted.current = current.current;
   }, [mode, update]);
   useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(() => setMessage(''), 4500);
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 4500);
     return () => clearTimeout(timer);
-  }, [message]);
+  }, [toast]);
 
   return (
     <StoreContext.Provider
@@ -167,10 +170,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           <button onClick={() => update((value) => ({ ...value }))}>다시 저장</button>
         </div>
       )}
-      {message && (
-        <div role="status" className="toast">
-          {message}
-          <button aria-label="알림 닫기" onClick={() => setMessage('')}>
+      {toast && (
+        <div
+          role={toast.tone === 'error' ? 'alert' : 'status'}
+          className="toast"
+          data-tone={toast.tone}
+        >
+          {toast.message}
+          <button aria-label="알림 닫기" onClick={() => setToast(null)}>
             ×
           </button>
         </div>
