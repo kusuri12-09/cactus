@@ -8,6 +8,9 @@ export default defineConfig([
   { rules: { '@next/next/no-img-element': 'off' } },
   globalIgnores([
     '.next/**',
+    'dist/**',
+    '.wrangler/**',
+    '.vinext/**',
     '.taste-skill/**',
     'next-env.d.ts',
     'playwright-report/**',

@@ -7,6 +7,8 @@ import { documents } from '@/lib/docs';
 import { CopyCode } from '@/components/CopyCode';
 import { workbookExample } from '@/lib/workbook-import';
 
+declare const MOA_BUNDLED_ARTICLES: Record<string, string> | undefined;
+
 export function generateStaticParams() {
   return documents.map(({ slug }) => ({ slug }));
 }
@@ -20,10 +22,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const document = documents.find((document) => document.slug === slug);
   if (!document) notFound();
-  const content = await readFile(
-    path.join(process.cwd(), 'docs/articles', `${document.slug}.md`),
-    'utf8',
-  );
+  const content =
+    (typeof MOA_BUNDLED_ARTICLES !== 'undefined' ? MOA_BUNDLED_ARTICLES[slug] : undefined) ??
+    (await readFile(path.join(process.cwd(), 'docs/articles', `${document.slug}.md`), 'utf8'));
   return (
     <article className="docs-article">
       <Link href="/docs">← 모든 문서</Link>
