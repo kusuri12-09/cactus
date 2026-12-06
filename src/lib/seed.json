@@ -1,0 +1,4126 @@
+[
+  {
+    "id": "bigdata",
+    "authorId": "demo-student",
+    "author": "김민서",
+    "certified": true,
+    "deleted": false,
+    "revisions": [
+      {
+        "id": "bigdata-v1",
+        "number": 1,
+        "title": "빅데이터분석, 기말고사 한 권으로 끝내기",
+        "description": "빅데이터분석 기말고사 핵심 문제 모음입니다.",
+        "tags": ["빅데이터분석", "기말고사", "Python"],
+        "cover": "",
+        "subject": "data",
+        "questions": [
+          {
+            "id": "bigdata-1",
+            "type": "ox",
+            "title": "조사 대상의 대표성을 확보하지 못하면 데이터가 많더라도 편향된 분석 결과가 나올 수 있다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표본 수가 많아도 대표성 부족이나 수집 과정의 편향이 자동으로 해결되지는 않는다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-2",
+            "type": "ox",
+            "title": "`df.dropna()`는 기본 설정에서 결측치가 하나라도 있는 열을 삭제한다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "기본값 `axis=0`에서 결측치가 있는 행을 제거한다. 열 제거는 `axis=1`이다. 원본 변경에는 재할당 등의 처리가 필요하다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-3",
+            "type": "ox",
+            "title": "Z-score 표준화를 하면 원래 데이터의 분포 모양과 관계없이 반드시 정규분포가 된다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표준화는 중심과 스케일을 바꾸며, 분포를 정규분포로 만드는 과정은 아니다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-4",
+            "type": "ox",
+            "title": "평균을 이용한 결측치 대체는 관측된 행의 손실을 줄일 수 있지만, 데이터의 분산이나 분포를 바꿀 수 있다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "평균 대체가 원래 분포를 그대로 보존한다고 보장할 수 없다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-5",
+            "type": "ox",
+            "title": "표본으로 계산한 평균을 이용하여 모집단의 평균을 추정하는 것은 추론통계에 해당한다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표본의 정보를 이용하여 모집단의 특성을 추정한다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-6",
+            "type": "ox",
+            "title": "p값이 0.03이면 귀무가설이 참일 확률이 3%라는 뜻이다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "p값은 귀무가설과 검정의 가정 아래 관측된 결과 이상으로 극단적인 결과가 나올 확률이다. 귀무가설 자체의 확률이 아니다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-7",
+            "type": "ox",
+            "title": "두 변수의 상관계수가 0.9이면 한 변수가 다른 변수의 원인이라는 사실이 증명된다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "상관관계만으로 인과관계를 입증할 수 없다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-8",
+            "type": "ox",
+            "title": "의사결정나무와 랜덤 포레스트는 일반적으로 K-NN이나 K-means보다 입력 변수의 스케일 조정 필요성이 적다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "거리 기반 기법은 변수 단위와 범위에 민감하다. 트리 계열은 일반적으로 그 필요성이 적다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-9",
+            "type": "choice",
+            "title": "데이터프레임의 열별 결측치 개수를 구하는 코드는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "`isna()`로 결측 여부를 구하고 `sum()`으로 열별 True 개수를 센다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`df.dropna().sum()`"
+              },
+              {
+                "id": "2",
+                "text": "`df.isna().sum()`"
+              },
+              {
+                "id": "3",
+                "text": "`df.fillna(0).mean()`"
+              },
+              {
+                "id": "4",
+                "text": "`df.shape()`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-10",
+            "type": "choice",
+            "title": "두 데이터프레임 `sleep`과 `health`를 공통 열 `'Person ID'`로 결합하는 코드는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "공통 결합 키는 `on`으로 지정한다. 기본 결합은 양쪽에서 키가 일치하는 행을 남기는 내부 결합이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`pd.merge(sleep, health, on='Person ID')`"
+              },
+              {
+                "id": "2",
+                "text": "`pd.merge(sleep, health, axis='Person ID')`"
+              },
+              {
+                "id": "3",
+                "text": "`sleep.groupby(health)`"
+              },
+              {
+                "id": "4",
+                "text": "`sleep.fillna(health)`"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-11",
+            "type": "choice",
+            "title": "다음 코드의 `result`는?",
+            "passage": "```python\narr = np.array([[2, 4, 6], [8, 10, 12]])\nresult = np.sum(arr, axis=0)\n```",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "열별로 2+8=10, 4+10=14, 6+12=18을 구한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`[12, 30]`"
+              },
+              {
+                "id": "2",
+                "text": "`42`"
+              },
+              {
+                "id": "3",
+                "text": "`[10, 14, 18]`"
+              },
+              {
+                "id": "4",
+                "text": "`[5, 7, 9]`"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-12",
+            "type": "choice",
+            "title": "11번과 같은 배열에서 `np.mean(arr, axis=1)`의 결과는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "각 행의 평균은 4와 10이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`[5, 7, 9]`"
+              },
+              {
+                "id": "2",
+                "text": "`[4, 10]`"
+              },
+              {
+                "id": "3",
+                "text": "`[12, 30]`"
+              },
+              {
+                "id": "4",
+                "text": "`7`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-13",
+            "type": "choice",
+            "title": "다음 중 결과가 pandas DataFrame인 것은?",
+            "passage": "```python\ndf = pd.DataFrame({'A': [2, 4, 6], 'B': [1, 3, 5]})\n```",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "이중 대괄호는 열 이름 목록으로 선택하여 DataFrame을 반환한다. `df.mean()`은 이 예에서 Series이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`df['A']`"
+              },
+              {
+                "id": "2",
+                "text": "`df['A'].mean()`"
+              },
+              {
+                "id": "3",
+                "text": "`df.mean()`"
+              },
+              {
+                "id": "4",
+                "text": "`df[['A']]`"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-14",
+            "type": "choice",
+            "title": "최솟값 20, 최댓값 100인 자료에 Min-Max 정규화 `(x-min)/(max-min)`를 적용할 때, 관측값 60의 변환값은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(60-20)/(100-20)=0.5이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "0.5"
+              },
+              {
+                "id": "2",
+                "text": "0.6"
+              },
+              {
+                "id": "3",
+                "text": "1.5"
+              },
+              {
+                "id": "4",
+                "text": "40"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-15",
+            "type": "choice",
+            "title": "평균 65, 표준편차 5인 자료에서 관측값 55의 Z-score는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(55-65)/5=-2로, 평균보다 표준편차 2개만큼 낮다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "2"
+              },
+              {
+                "id": "2",
+                "text": "-10"
+              },
+              {
+                "id": "3",
+                "text": "-2"
+              },
+              {
+                "id": "4",
+                "text": "0.5"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-16",
+            "type": "choice",
+            "title": "Q1=30, Q3=50이다. `Q1-1.5×IQR` 미만 또는 `Q3+1.5×IQR` 초과를 이상치 후보로 볼 때, 다음 중 이상치 후보는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "IQR=20, 하한=0, 상한=80이다. 경계값 0과 80은 주어진 엄격한 부등식 기준에서 제외된다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "0"
+              },
+              {
+                "id": "2",
+                "text": "30"
+              },
+              {
+                "id": "3",
+                "text": "80"
+              },
+              {
+                "id": "4",
+                "text": "85"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-17",
+            "type": "choice",
+            "title": "학생들의 키와 몸무게 사이 관계를 점으로 나타내기에 가장 적절한 함수는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "산점도로 두 수치형 변수의 관계를 살핀다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`plt.pie()`"
+              },
+              {
+                "id": "2",
+                "text": "`plt.scatter()`"
+              },
+              {
+                "id": "3",
+                "text": "`plt.hist()`"
+              },
+              {
+                "id": "4",
+                "text": "`plt.axhline()`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-18",
+            "type": "choice",
+            "title": "고객의 소득에 매우 큰 이상치가 있고 일부 결측치가 있다. 평균보다 극단값의 영향을 덜 받는 대표값으로 결측치를 대체하려면?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "중앙값은 극단값의 영향을 평균보다 덜 받는다. 대체가 언제나 최선인 것은 아니므로 자료 특성을 함께 고려한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "최댓값"
+              },
+              {
+                "id": "2",
+                "text": "합계"
+              },
+              {
+                "id": "3",
+                "text": "중앙값"
+              },
+              {
+                "id": "4",
+                "text": "표준편차"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-19",
+            "type": "choice",
+            "title": "자료 `[3, 4, 4, 5, 24]`의 평균, 중앙값, 최빈값을 순서대로 나열한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "합계 40을 5로 나누면 평균 8, 가운데 값과 최빈값은 모두 4이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "8, 4, 4"
+              },
+              {
+                "id": "2",
+                "text": "4, 8, 4"
+              },
+              {
+                "id": "3",
+                "text": "8, 5, 24"
+              },
+              {
+                "id": "4",
+                "text": "4, 4, 8"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-20",
+            "type": "choice",
+            "title": "같은 대상을 서로 독립적으로 반복 추출할 때, 표본평균의 표준오차는 모집단 표준편차가 일정하다면 표본 크기 n과 어떤 관계인가?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표본평균의 표준오차는 σ/√n이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "n에 비례한다."
+              },
+              {
+                "id": "2",
+                "text": "n과 무관하다."
+              },
+              {
+                "id": "3",
+                "text": "n의 제곱에 비례한다."
+              },
+              {
+                "id": "4",
+                "text": "√n에 반비례한다."
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-21",
+            "type": "choice",
+            "title": "다른 조건이 같을 때 신뢰구간이 가장 넓어지는 신뢰수준은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "같은 데이터와 추정 방법에서 신뢰수준이 높아지면 더 넓은 구간을 사용한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "80%"
+              },
+              {
+                "id": "2",
+                "text": "90%"
+              },
+              {
+                "id": "3",
+                "text": "95%"
+              },
+              {
+                "id": "4",
+                "text": "99%"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-22",
+            "type": "choice",
+            "title": "95% 신뢰구간의 올바른 해석은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "95%는 반복하여 구간을 만드는 절차의 장기적인 포함 비율이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "관측값의 95%가 반드시 그 구간 안에 있다."
+              },
+              {
+                "id": "2",
+                "text": "같은 방법으로 표본추출과 구간추정을 반복하면 장기적으로 약 95%의 구간이 참모수를 포함한다."
+              },
+              {
+                "id": "3",
+                "text": "모집단 평균은 그 구간 안에서 계속 움직인다."
+              },
+              {
+                "id": "4",
+                "text": "귀무가설이 참일 확률이 95%이다."
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-23",
+            "type": "choice",
+            "title": "유의수준 0.05에서 p값이 0.18일 때 적절한 결론은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "p=0.18>0.05이므로 기각하지 않는다. 귀무가설이 참이라고 증명한 것은 아니다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "귀무가설이 거짓임이 증명되었다."
+              },
+              {
+                "id": "2",
+                "text": "대립가설이 참일 확률은 82%이다."
+              },
+              {
+                "id": "3",
+                "text": "귀무가설을 기각할 근거가 충분하지 않다."
+              },
+              {
+                "id": "4",
+                "text": "귀무가설을 반드시 기각한다."
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-24",
+            "type": "choice",
+            "title": "실제로 새 학습법의 효과가 없는데 검정 결과 효과가 있다고 판단했다. 어떤 오류인가?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "참인 귀무가설을 기각하는 것이 제1종 오류이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "제1종 오류"
+              },
+              {
+                "id": "2",
+                "text": "제2종 오류"
+              },
+              {
+                "id": "3",
+                "text": "표준오차"
+              },
+              {
+                "id": "4",
+                "text": "반올림 오류"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-25",
+            "type": "choice",
+            "title": "새로운 배터리의 평균 수명이 기존의 50시간보다 늘었는지 검정할 때 적절한 대립가설과 검정은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "증가라는 방향을 검정하므로 우측 단측검정이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "H1: μ≠50, 양측검정"
+              },
+              {
+                "id": "2",
+                "text": "H1: μ<50, 좌측 단측검정"
+              },
+              {
+                "id": "3",
+                "text": "H1: μ=50, 양측검정"
+              },
+              {
+                "id": "4",
+                "text": "H1: μ>50, 우측 단측검정"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-26",
+            "type": "choice",
+            "title": "다음 중 척도를 올바르게 연결한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "만족도 범주는 순서가 있지만 간격이 같다고 보장되지 않는다. 지역명은 명목, 섭씨온도는 구간, 몸무게는 비율척도이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "거주 지역명: 서열척도"
+              },
+              {
+                "id": "2",
+                "text": "만족도(매우 불만족~매우 만족): 서열척도"
+              },
+              {
+                "id": "3",
+                "text": "섭씨온도: 비율척도"
+              },
+              {
+                "id": "4",
+                "text": "몸무게: 명목척도"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-27",
+            "type": "choice",
+            "title": "비모수 검정에 대한 설명으로 가장 적절한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "비모수 검정도 독립성 등 기법별 적용 조건이 있으며, 아무 가정도 필요 없다는 뜻은 아니다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "모든 자료가 정규분포를 따라야만 사용할 수 있다."
+              },
+              {
+                "id": "2",
+                "text": "어떤 가정이나 적용 조건도 필요하지 않다."
+              },
+              {
+                "id": "3",
+                "text": "특정한 모집단 분포 가정을 완화하고 순위나 부호 등을 활용할 수 있다."
+              },
+              {
+                "id": "4",
+                "text": "평균과 표준편차만을 사용해야 한다."
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-28",
+            "type": "choice",
+            "title": "상관계수 r=-0.85에 대한 설명으로 가장 적절한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "음의 부호는 방향, 절댓값은 선형 관계의 강도에 관한 정보를 준다. 상관계수는 회귀 기울기가 아니다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "비교적 강한 음의 선형 관계를 나타낸다."
+              },
+              {
+                "id": "2",
+                "text": "비교적 약한 양의 선형 관계를 나타낸다."
+              },
+              {
+                "id": "3",
+                "text": "두 변수는 반드시 독립이다."
+              },
+              {
+                "id": "4",
+                "text": "X가 1 증가하면 Y가 반드시 0.85 감소한다."
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-29",
+            "type": "choice",
+            "title": "절편을 포함하여 적합한 선형회귀모형의 학습 데이터 R²이 0.64이다. 적절한 해석은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "R²은 종속변수의 변동을 설명하는 비율이다. 정확히 맞힌 예측의 비율을 뜻하지 않는다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "예측값의 64%가 실제값과 정확히 일치한다."
+              },
+              {
+                "id": "2",
+                "text": "독립변수가 64개이다."
+              },
+              {
+                "id": "3",
+                "text": "회귀계수가 0.64이다."
+              },
+              {
+                "id": "4",
+                "text": "해당 데이터에서 종속변수 변동의 약 64%를 모형이 설명한다."
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-30",
+            "type": "choice",
+            "title": "다른 독립변수를 일정하게 두었을 때, 소득의 회귀계수가 4.2라는 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "다중회귀 계수는 다른 설명변수가 일정할 때의 예측값 변화로 해석한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "소득이 1단위 증가하면 예측된 종속변수가 4.2단위 감소한다."
+              },
+              {
+                "id": "2",
+                "text": "소득이 1단위 증가하면 예측된 종속변수가 4.2단위 증가한다."
+              },
+              {
+                "id": "3",
+                "text": "소득과 종속변수의 상관계수가 4.2이다."
+              },
+              {
+                "id": "4",
+                "text": "소득이 0일 때 종속변수의 예측값은 항상 4.2이다."
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-31",
+            "type": "choice",
+            "title": "구매 이력에서 “빵을 구매한 고객이 버터도 함께 구매하는 경향”을 찾으려 한다. 가장 적절한 기법은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "함께 구매되는 항목의 관계는 장바구니 분석이라고도 하는 연관성 분석의 대상이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "단순회귀분석"
+              },
+              {
+                "id": "2",
+                "text": "주성분분석"
+              },
+              {
+                "id": "3",
+                "text": "연관성 분석"
+              },
+              {
+                "id": "4",
+                "text": "t검정"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-32",
+            "type": "choice",
+            "title": "정답 라벨 없이 구매 행동이 비슷한 고객들을 여러 집단으로 나누려 한다. 가장 적절한 기법은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "정답 라벨 없이 유사한 관측값을 묶는 비지도학습이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "K-means 군집화"
+              },
+              {
+                "id": "2",
+                "text": "로지스틱 회귀"
+              },
+              {
+                "id": "3",
+                "text": "선형회귀"
+              },
+              {
+                "id": "4",
+                "text": "지도학습 분류"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-33",
+            "type": "choice",
+            "title": "과거 학생들의 공부 시간과 합격·불합격 라벨을 이용하여 새 학생의 합격 여부를 예측하는 과제는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "알려진 범주 라벨을 학습하여 새 관측값의 범주를 예측한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "비지도학습 군집화"
+              },
+              {
+                "id": "2",
+                "text": "비지도학습 차원 축소"
+              },
+              {
+                "id": "3",
+                "text": "지도학습 회귀"
+              },
+              {
+                "id": "4",
+                "text": "지도학습 분류"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-34",
+            "type": "choice",
+            "title": "여러 의사결정나무의 예측 결과를 종합하는 대표적인 앙상블 알고리즘은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "랜덤 포레스트는 여러 나무의 결과를 종합하는 앙상블 기법이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "K-means"
+              },
+              {
+                "id": "2",
+                "text": "랜덤 포레스트"
+              },
+              {
+                "id": "3",
+                "text": "단순 선형회귀"
+              },
+              {
+                "id": "4",
+                "text": "주성분분석"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-35",
+            "type": "short",
+            "title": "전교생 1,200명의 평균 수면 시간을 알아보기 위해 무작위로 뽑은 100명을 조사하였다. 모집단과 표본을 각각 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "모집단: 전교생 1,200명. 표본: 조사 대상으로 뽑은 100명.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "모집단",
+                "accepted": ["전교생 1200명", "전교생 1,200명"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "표본",
+                "accepted": ["100명", "조사한 100명"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-36",
+            "type": "short",
+            "title": "다음 설명에 해당하는 좋은 추정량의 성질을 각각 쓰시오.",
+            "passage": "(가) 추정량의 기댓값이 추정하려는 모수와 같다.\n(나) 비교하는 불편추정량들 중 분산이 작다.\n(다) 표본 크기가 커질수록 추정량이 참모수에 가까워진다.",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 불편성, (나) 효율성, (다) 일치성. 일치성은 표본이 커질수록 추정량이 참모수로 수렴하는 성질이며, 모든 유한 표본에서 정확히 같다는 뜻은 아니다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["불편성"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["효율성"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "ㄷ",
+                "accepted": ["일치성"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-37",
+            "type": "short",
+            "title": "자료 `[2, 4, 6]` 전체를 하나의 모집단으로 간주한다. 평균, 모분산, 모표준편차를 구하시오. 표준편차는 소수 둘째 자리까지 반올림하시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "평균=4. 모분산=`((2-4)²+(4-4)²+(6-4)²)/3=8/3`. 모표준편차=`√(8/3)≈1.63`. 모집단 전체라는 조건이므로 분모는 3이다. 표본분산을 구하는 문제라면 분모는 n-1을 사용한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "평균",
+                "accepted": ["4"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "모분산",
+                "accepted": ["8/3", "2.67"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "모표준편차",
+                "accepted": ["1.63"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-38",
+            "type": "short",
+            "title": "모집단 표준편차가 12이고, 독립적으로 추출한 표본 크기가 36이다. 표본평균의 표준오차를 구하시오. 표본 크기가 144로 증가하면 표준오차가 어떻게 변하는지도 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "n=36일 때 `12/√36=2`. n=144일 때 `12/√144=1`. 표본 크기를 4배로 하면 표준오차는 절반이 된다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "표본 36개",
+                "accepted": ["2"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "표본 144개",
+                "accepted": ["1"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-39",
+            "type": "short",
+            "title": "모집단이 정규분포를 따르고 모표준편차가 10으로 알려져 있다. 표본 크기 100, 표본평균 50일 때 모평균의 95% 신뢰구간을 구하시오. 임계값은 1.96을 사용한다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표준오차=`10/√100=1`. 오차한계=`1.96×1=1.96`. 신뢰구간은 `50±1.96`, 즉 **[48.04, 51.96]**이다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "신뢰구간 하한",
+                "accepted": ["48.04"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "신뢰구간 상한",
+                "accepted": ["51.96"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-40",
+            "type": "short",
+            "title": "모집단이 정규분포를 따르고 모표준편차는 모른다. 크기 10의 독립표본으로 모평균의 신뢰구간을 구할 때 사용하는 분포와 자유도를 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "t분포, 자유도 `n-1=9`. 모표준편차 대신 표본표준편차를 사용한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "분포",
+                "accepted": ["t분포", "t"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "자유도",
+                "accepted": ["9"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-41",
+            "type": "short",
+            "title": "광고 시행 후 평균 매출액이 기존 평균 200만 원과 달라졌는지 검정하려 한다. H0, H1 및 단측·양측 여부를 쓰시오. 이어 p=0.04, α=0.05일 때의 결론을 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "H0: μ=200만 원, H1: μ≠200만 원. **양측검정**이다. p=0.04<0.05이므로 귀무가설을 기각한다. 평균 매출액에 차이가 있다는 통계적 근거가 있지만, 이 결과만으로 증가 방향이나 광고의 인과효과까지 확정할 수는 없다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "검정",
+                "accepted": ["양측검정", "양측"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "결론",
+                "accepted": ["귀무가설 기각", "기각"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-42",
+            "type": "short",
+            "title": "국어는 평균 70, 표준편차 10이고, 수학은 평균 60, 표준편차 5이다. 국어 85점, 수학 70점을 받은 학생의 과목별 Z-score를 구하고 상대적 위치가 더 높은 과목을 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "국어 `(85-70)/10=1.5`, 수학 `(70-60)/5=2`. 평균에서 표준편차 단위로 더 높은 위치에 있는 과목은 **수학**이다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "국어 Z-score",
+                "accepted": ["1.5"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "수학 Z-score",
+                "accepted": ["2"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "더 높은 과목",
+                "accepted": ["수학"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-43",
+            "type": "short",
+            "title": "`df['Sleep Duration']`의 결측치를 해당 열의 평균으로 대체하고 결과를 같은 열에 저장하는 한 줄 코드를 쓰시오. 이 열은 수치형이며 결측치가 아닌 값이 하나 이상 있다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "```python\ndf['Sleep Duration'] = df['Sleep Duration'].fillna(df['Sleep Duration'].mean())\n```",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "코드",
+                "accepted": [
+                  "df['Sleep Duration'] = df['Sleep Duration'].fillna(df['Sleep Duration'].mean())"
+                ],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-44",
+            "type": "short",
+            "title": "`df`에서 `'Physical Activity Level'`이 120 이하인 행만 남겨 다시 `df`에 저장하는 코드를 쓰시오. 해당 열에는 결측치가 없다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "```python\ndf = df[df['Physical Activity Level'] <= 120]\n```\n\n불리언 조건이 True인 행만 남기므로 120은 포함된다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "코드",
+                "accepted": ["df = df[df['Physical Activity Level'] <= 120]"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-45",
+            "type": "short",
+            "title": "`df`의 `'category'`별 `'score'` 평균을 구하는 코드를 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "```python\ndf.groupby('category')['score'].mean()\n```",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "코드",
+                "accepted": [
+                  "df.groupby('category')['score'].mean()",
+                  "df.groupby('category')['score'].mean()"
+                ],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-46",
+            "type": "blank",
+            "title": "다음 두 빈칸을 채워 `'Sleep Duration'`과 `'Stress Level'`을 표준화하고 같은 열에 저장하시오. 두 열은 수치형이고 결측치가 없으며 각각 분산이 0보다 크다.",
+            "passage": "```python\nfrom sklearn.preprocessing import StandardScaler\ncols = ['Sleep Duration', 'Stress Level']\nscaler = (ㄱ)()\ndf[cols] = scaler.(ㄴ)(df[cols])\n```",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "순서대로 `StandardScaler`, `fit_transform`.\n\n```python\nscaler = StandardScaler()\ndf[cols] = scaler.fit_transform(df[cols])\n```\n\n해당 데이터로 평균과 표준편차를 구하고 변환한다. 예측 모형을 평가할 때는 학습 데이터에만 `fit`하고 평가 데이터에는 같은 변환기의 `transform`을 적용하여 정보 누출을 막는다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["StandardScaler"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["fit_transform"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-47",
+            "type": "short",
+            "title": "적합한 회귀식이 `예측 매출액 = 20 + 3×광고비`이다. 매출액과 광고비의 단위는 모두 만 원이다. 광고비 10만 원일 때 예측 매출액을 구하고, 절편과 기울기의 의미를 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "`20+3×10=50`이므로 예측 매출액은 **50만 원**이다. 절편 20은 광고비가 0일 때 예측 매출액 20만 원을 뜻한다. 기울기 3은 광고비가 1만 원 증가할 때 예측 매출액이 3만 원 증가함을 뜻한다. 실제 매출액이 반드시 이 값과 같다는 의미는 아니다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "예측 매출액(만 원)",
+                "accepted": ["50"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-48",
+            "type": "short",
+            "title": "절편을 포함한 다중선형회귀 결과가 다음과 같다. 유의수준은 0.05이다.",
+            "passage": "`R²=0.72, 수정 R²=0.69, Prob(F-statistic)=0.003`\n`X1의 계수=2.5, p=0.01 / X2의 계수=-0.8, p=0.20`\n(가) 모형 전체는 통계적으로 유의한가?\n(나) 개별 회귀계수 중 0과 유의하게 다르다고 판단할 것은?\n(다) 수정 R²이 일반 R²과 달리 고려하는 것은?",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 0.003<0.05이므로 모형 전체는 통계적으로 유의하다. 전체 F검정은 절편을 제외한 회귀계수가 모두 0이라는 귀무가설을 검정한다. (나) X1만 유의하다. X2는 p=0.20이므로 이 자료에서 0과 다르다고 판단할 근거가 충분하지 않다. (다) 수정 R²은 독립변수 개수와 표본 크기, 즉 자유도를 고려한다. 변수 추가만으로 설명력이 과대평가되는 문제를 보완한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "모형 전체 유의 여부",
+                "accepted": ["유의", "유의하다"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "유의한 변수",
+                "accepted": ["X1"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "수정 R² 고려 요소",
+                "accepted": ["독립변수 개수와 표본 크기", "자유도"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-49",
+            "type": "short",
+            "title": "다음 과제에 적합한 기법을 보기에서 각각 고르시오. 각 보기는 한 번씩 사용한다.",
+            "passage": "보기: 선형회귀, 로지스틱 회귀, K-means, 연관성 분석\n(가) 면적을 이용하여 연속값인 주택 가격 예측\n(나) 과거 라벨을 이용하여 대출 연체 여부 분류\n(다) 라벨 없이 비슷한 고객끼리 묶기\n(라) 함께 구매되는 상품의 규칙 찾기",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 선형회귀, (나) 로지스틱 회귀, (다) K-means, (라) 연관성 분석. 로지스틱 회귀는 이름에 회귀가 들어가지만 주로 범주 예측에 사용한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["선형회귀"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["로지스틱 회귀"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "ㄷ",
+                "accepted": ["K-means"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄹ",
+                "label": "ㄹ",
+                "accepted": ["연관성 분석"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-50",
+            "type": "short",
+            "title": "다음 설명에 해당하는 용어를 각각 쓰시오.",
+            "passage": "(가) 문장을 단어나 구문 등 작은 단위로 나누는 텍스트 처리 과정\n(나) 데이터의 변동을 잘 보존하는 적은 수의 새로운 축으로 차원을 줄이는 대표적인 분석 기법\n(다) 여러 층의 신경망을 사용하는 머신러닝의 한 분야",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 토큰화, (나) 주성분분석(PCA), (다) 딥러닝. 포함 관계는 인공지능 ⊃ 머신러닝 ⊃ 딥러닝이다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["토큰화"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["주성분분석", "PCA"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "ㄷ",
+                "accepted": ["딥러닝"],
+                "caseSensitive": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "id": "ref-link",
+            "kind": "link",
+            "title": "pandas 공식 문서",
+            "url": "https://pandas.pydata.org/docs/",
+            "size": 0,
+            "name": ""
+          }
+        ],
+        "editor": "김민서",
+        "createdAt": "2026-12-03T01:00:00Z",
+        "summary": "문제집을 처음 만들었어요."
+      },
+      {
+        "id": "bigdata-v2",
+        "number": 2,
+        "title": "빅데이터분석, 기말고사 한 권으로 끝내기",
+        "description": "데이터 전처리부터 통계, 회귀분석, 머신러닝까지. 수업 자료에서 뽑은 핵심 50문제로 기말고사를 준비하세요.",
+        "tags": ["빅데이터분석", "기말고사", "Python"],
+        "cover": "",
+        "subject": "data",
+        "questions": [
+          {
+            "id": "bigdata-1",
+            "type": "ox",
+            "title": "조사 대상의 대표성을 확보하지 못하면 데이터가 많더라도 편향된 분석 결과가 나올 수 있다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표본 수가 많아도 대표성 부족이나 수집 과정의 편향이 자동으로 해결되지는 않는다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-2",
+            "type": "ox",
+            "title": "`df.dropna()`는 기본 설정에서 결측치가 하나라도 있는 열을 삭제한다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "기본값 `axis=0`에서 결측치가 있는 행을 제거한다. 열 제거는 `axis=1`이다. 원본 변경에는 재할당 등의 처리가 필요하다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-3",
+            "type": "ox",
+            "title": "Z-score 표준화를 하면 원래 데이터의 분포 모양과 관계없이 반드시 정규분포가 된다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표준화는 중심과 스케일을 바꾸며, 분포를 정규분포로 만드는 과정은 아니다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-4",
+            "type": "ox",
+            "title": "평균을 이용한 결측치 대체는 관측된 행의 손실을 줄일 수 있지만, 데이터의 분산이나 분포를 바꿀 수 있다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "평균 대체가 원래 분포를 그대로 보존한다고 보장할 수 없다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-5",
+            "type": "ox",
+            "title": "표본으로 계산한 평균을 이용하여 모집단의 평균을 추정하는 것은 추론통계에 해당한다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표본의 정보를 이용하여 모집단의 특성을 추정한다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-6",
+            "type": "ox",
+            "title": "p값이 0.03이면 귀무가설이 참일 확률이 3%라는 뜻이다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "p값은 귀무가설과 검정의 가정 아래 관측된 결과 이상으로 극단적인 결과가 나올 확률이다. 귀무가설 자체의 확률이 아니다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-7",
+            "type": "ox",
+            "title": "두 변수의 상관계수가 0.9이면 한 변수가 다른 변수의 원인이라는 사실이 증명된다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "상관관계만으로 인과관계를 입증할 수 없다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-8",
+            "type": "ox",
+            "title": "의사결정나무와 랜덤 포레스트는 일반적으로 K-NN이나 K-means보다 입력 변수의 스케일 조정 필요성이 적다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "거리 기반 기법은 변수 단위와 범위에 민감하다. 트리 계열은 일반적으로 그 필요성이 적다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-9",
+            "type": "choice",
+            "title": "데이터프레임의 열별 결측치 개수를 구하는 코드는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "`isna()`로 결측 여부를 구하고 `sum()`으로 열별 True 개수를 센다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`df.dropna().sum()`"
+              },
+              {
+                "id": "2",
+                "text": "`df.isna().sum()`"
+              },
+              {
+                "id": "3",
+                "text": "`df.fillna(0).mean()`"
+              },
+              {
+                "id": "4",
+                "text": "`df.shape()`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-10",
+            "type": "choice",
+            "title": "두 데이터프레임 `sleep`과 `health`를 공통 열 `'Person ID'`로 결합하는 코드는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "공통 결합 키는 `on`으로 지정한다. 기본 결합은 양쪽에서 키가 일치하는 행을 남기는 내부 결합이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`pd.merge(sleep, health, on='Person ID')`"
+              },
+              {
+                "id": "2",
+                "text": "`pd.merge(sleep, health, axis='Person ID')`"
+              },
+              {
+                "id": "3",
+                "text": "`sleep.groupby(health)`"
+              },
+              {
+                "id": "4",
+                "text": "`sleep.fillna(health)`"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-11",
+            "type": "choice",
+            "title": "다음 코드의 `result`는?",
+            "passage": "```python\narr = np.array([[2, 4, 6], [8, 10, 12]])\nresult = np.sum(arr, axis=0)\n```",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "열별로 2+8=10, 4+10=14, 6+12=18을 구한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`[12, 30]`"
+              },
+              {
+                "id": "2",
+                "text": "`42`"
+              },
+              {
+                "id": "3",
+                "text": "`[10, 14, 18]`"
+              },
+              {
+                "id": "4",
+                "text": "`[5, 7, 9]`"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-12",
+            "type": "choice",
+            "title": "11번과 같은 배열에서 `np.mean(arr, axis=1)`의 결과는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "각 행의 평균은 4와 10이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`[5, 7, 9]`"
+              },
+              {
+                "id": "2",
+                "text": "`[4, 10]`"
+              },
+              {
+                "id": "3",
+                "text": "`[12, 30]`"
+              },
+              {
+                "id": "4",
+                "text": "`7`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-13",
+            "type": "choice",
+            "title": "다음 중 결과가 pandas DataFrame인 것은?",
+            "passage": "```python\ndf = pd.DataFrame({'A': [2, 4, 6], 'B': [1, 3, 5]})\n```",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "이중 대괄호는 열 이름 목록으로 선택하여 DataFrame을 반환한다. `df.mean()`은 이 예에서 Series이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`df['A']`"
+              },
+              {
+                "id": "2",
+                "text": "`df['A'].mean()`"
+              },
+              {
+                "id": "3",
+                "text": "`df.mean()`"
+              },
+              {
+                "id": "4",
+                "text": "`df[['A']]`"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-14",
+            "type": "choice",
+            "title": "최솟값 20, 최댓값 100인 자료에 Min-Max 정규화 `(x-min)/(max-min)`를 적용할 때, 관측값 60의 변환값은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(60-20)/(100-20)=0.5이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "0.5"
+              },
+              {
+                "id": "2",
+                "text": "0.6"
+              },
+              {
+                "id": "3",
+                "text": "1.5"
+              },
+              {
+                "id": "4",
+                "text": "40"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-15",
+            "type": "choice",
+            "title": "평균 65, 표준편차 5인 자료에서 관측값 55의 Z-score는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(55-65)/5=-2로, 평균보다 표준편차 2개만큼 낮다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "2"
+              },
+              {
+                "id": "2",
+                "text": "-10"
+              },
+              {
+                "id": "3",
+                "text": "-2"
+              },
+              {
+                "id": "4",
+                "text": "0.5"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-16",
+            "type": "choice",
+            "title": "Q1=30, Q3=50이다. `Q1-1.5×IQR` 미만 또는 `Q3+1.5×IQR` 초과를 이상치 후보로 볼 때, 다음 중 이상치 후보는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "IQR=20, 하한=0, 상한=80이다. 경계값 0과 80은 주어진 엄격한 부등식 기준에서 제외된다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "0"
+              },
+              {
+                "id": "2",
+                "text": "30"
+              },
+              {
+                "id": "3",
+                "text": "80"
+              },
+              {
+                "id": "4",
+                "text": "85"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-17",
+            "type": "choice",
+            "title": "학생들의 키와 몸무게 사이 관계를 점으로 나타내기에 가장 적절한 함수는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "산점도로 두 수치형 변수의 관계를 살핀다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`plt.pie()`"
+              },
+              {
+                "id": "2",
+                "text": "`plt.scatter()`"
+              },
+              {
+                "id": "3",
+                "text": "`plt.hist()`"
+              },
+              {
+                "id": "4",
+                "text": "`plt.axhline()`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-18",
+            "type": "choice",
+            "title": "고객의 소득에 매우 큰 이상치가 있고 일부 결측치가 있다. 평균보다 극단값의 영향을 덜 받는 대표값으로 결측치를 대체하려면?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "중앙값은 극단값의 영향을 평균보다 덜 받는다. 대체가 언제나 최선인 것은 아니므로 자료 특성을 함께 고려한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "최댓값"
+              },
+              {
+                "id": "2",
+                "text": "합계"
+              },
+              {
+                "id": "3",
+                "text": "중앙값"
+              },
+              {
+                "id": "4",
+                "text": "표준편차"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-19",
+            "type": "choice",
+            "title": "자료 `[3, 4, 4, 5, 24]`의 평균, 중앙값, 최빈값을 순서대로 나열한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "합계 40을 5로 나누면 평균 8, 가운데 값과 최빈값은 모두 4이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "8, 4, 4"
+              },
+              {
+                "id": "2",
+                "text": "4, 8, 4"
+              },
+              {
+                "id": "3",
+                "text": "8, 5, 24"
+              },
+              {
+                "id": "4",
+                "text": "4, 4, 8"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-20",
+            "type": "choice",
+            "title": "같은 대상을 서로 독립적으로 반복 추출할 때, 표본평균의 표준오차는 모집단 표준편차가 일정하다면 표본 크기 n과 어떤 관계인가?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표본평균의 표준오차는 σ/√n이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "n에 비례한다."
+              },
+              {
+                "id": "2",
+                "text": "n과 무관하다."
+              },
+              {
+                "id": "3",
+                "text": "n의 제곱에 비례한다."
+              },
+              {
+                "id": "4",
+                "text": "√n에 반비례한다."
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-21",
+            "type": "choice",
+            "title": "다른 조건이 같을 때 신뢰구간이 가장 넓어지는 신뢰수준은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "같은 데이터와 추정 방법에서 신뢰수준이 높아지면 더 넓은 구간을 사용한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "80%"
+              },
+              {
+                "id": "2",
+                "text": "90%"
+              },
+              {
+                "id": "3",
+                "text": "95%"
+              },
+              {
+                "id": "4",
+                "text": "99%"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-22",
+            "type": "choice",
+            "title": "95% 신뢰구간의 올바른 해석은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "95%는 반복하여 구간을 만드는 절차의 장기적인 포함 비율이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "관측값의 95%가 반드시 그 구간 안에 있다."
+              },
+              {
+                "id": "2",
+                "text": "같은 방법으로 표본추출과 구간추정을 반복하면 장기적으로 약 95%의 구간이 참모수를 포함한다."
+              },
+              {
+                "id": "3",
+                "text": "모집단 평균은 그 구간 안에서 계속 움직인다."
+              },
+              {
+                "id": "4",
+                "text": "귀무가설이 참일 확률이 95%이다."
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-23",
+            "type": "choice",
+            "title": "유의수준 0.05에서 p값이 0.18일 때 적절한 결론은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "p=0.18>0.05이므로 기각하지 않는다. 귀무가설이 참이라고 증명한 것은 아니다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "귀무가설이 거짓임이 증명되었다."
+              },
+              {
+                "id": "2",
+                "text": "대립가설이 참일 확률은 82%이다."
+              },
+              {
+                "id": "3",
+                "text": "귀무가설을 기각할 근거가 충분하지 않다."
+              },
+              {
+                "id": "4",
+                "text": "귀무가설을 반드시 기각한다."
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-24",
+            "type": "choice",
+            "title": "실제로 새 학습법의 효과가 없는데 검정 결과 효과가 있다고 판단했다. 어떤 오류인가?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "참인 귀무가설을 기각하는 것이 제1종 오류이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "제1종 오류"
+              },
+              {
+                "id": "2",
+                "text": "제2종 오류"
+              },
+              {
+                "id": "3",
+                "text": "표준오차"
+              },
+              {
+                "id": "4",
+                "text": "반올림 오류"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-25",
+            "type": "choice",
+            "title": "새로운 배터리의 평균 수명이 기존의 50시간보다 늘었는지 검정할 때 적절한 대립가설과 검정은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "증가라는 방향을 검정하므로 우측 단측검정이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "H1: μ≠50, 양측검정"
+              },
+              {
+                "id": "2",
+                "text": "H1: μ<50, 좌측 단측검정"
+              },
+              {
+                "id": "3",
+                "text": "H1: μ=50, 양측검정"
+              },
+              {
+                "id": "4",
+                "text": "H1: μ>50, 우측 단측검정"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-26",
+            "type": "choice",
+            "title": "다음 중 척도를 올바르게 연결한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "만족도 범주는 순서가 있지만 간격이 같다고 보장되지 않는다. 지역명은 명목, 섭씨온도는 구간, 몸무게는 비율척도이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "거주 지역명: 서열척도"
+              },
+              {
+                "id": "2",
+                "text": "만족도(매우 불만족~매우 만족): 서열척도"
+              },
+              {
+                "id": "3",
+                "text": "섭씨온도: 비율척도"
+              },
+              {
+                "id": "4",
+                "text": "몸무게: 명목척도"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-27",
+            "type": "choice",
+            "title": "비모수 검정에 대한 설명으로 가장 적절한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "비모수 검정도 독립성 등 기법별 적용 조건이 있으며, 아무 가정도 필요 없다는 뜻은 아니다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "모든 자료가 정규분포를 따라야만 사용할 수 있다."
+              },
+              {
+                "id": "2",
+                "text": "어떤 가정이나 적용 조건도 필요하지 않다."
+              },
+              {
+                "id": "3",
+                "text": "특정한 모집단 분포 가정을 완화하고 순위나 부호 등을 활용할 수 있다."
+              },
+              {
+                "id": "4",
+                "text": "평균과 표준편차만을 사용해야 한다."
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-28",
+            "type": "choice",
+            "title": "상관계수 r=-0.85에 대한 설명으로 가장 적절한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "음의 부호는 방향, 절댓값은 선형 관계의 강도에 관한 정보를 준다. 상관계수는 회귀 기울기가 아니다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "비교적 강한 음의 선형 관계를 나타낸다."
+              },
+              {
+                "id": "2",
+                "text": "비교적 약한 양의 선형 관계를 나타낸다."
+              },
+              {
+                "id": "3",
+                "text": "두 변수는 반드시 독립이다."
+              },
+              {
+                "id": "4",
+                "text": "X가 1 증가하면 Y가 반드시 0.85 감소한다."
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-29",
+            "type": "choice",
+            "title": "절편을 포함하여 적합한 선형회귀모형의 학습 데이터 R²이 0.64이다. 적절한 해석은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "R²은 종속변수의 변동을 설명하는 비율이다. 정확히 맞힌 예측의 비율을 뜻하지 않는다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "예측값의 64%가 실제값과 정확히 일치한다."
+              },
+              {
+                "id": "2",
+                "text": "독립변수가 64개이다."
+              },
+              {
+                "id": "3",
+                "text": "회귀계수가 0.64이다."
+              },
+              {
+                "id": "4",
+                "text": "해당 데이터에서 종속변수 변동의 약 64%를 모형이 설명한다."
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-30",
+            "type": "choice",
+            "title": "다른 독립변수를 일정하게 두었을 때, 소득의 회귀계수가 4.2라는 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "다중회귀 계수는 다른 설명변수가 일정할 때의 예측값 변화로 해석한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "소득이 1단위 증가하면 예측된 종속변수가 4.2단위 감소한다."
+              },
+              {
+                "id": "2",
+                "text": "소득이 1단위 증가하면 예측된 종속변수가 4.2단위 증가한다."
+              },
+              {
+                "id": "3",
+                "text": "소득과 종속변수의 상관계수가 4.2이다."
+              },
+              {
+                "id": "4",
+                "text": "소득이 0일 때 종속변수의 예측값은 항상 4.2이다."
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-31",
+            "type": "choice",
+            "title": "구매 이력에서 “빵을 구매한 고객이 버터도 함께 구매하는 경향”을 찾으려 한다. 가장 적절한 기법은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "함께 구매되는 항목의 관계는 장바구니 분석이라고도 하는 연관성 분석의 대상이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "단순회귀분석"
+              },
+              {
+                "id": "2",
+                "text": "주성분분석"
+              },
+              {
+                "id": "3",
+                "text": "연관성 분석"
+              },
+              {
+                "id": "4",
+                "text": "t검정"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-32",
+            "type": "choice",
+            "title": "정답 라벨 없이 구매 행동이 비슷한 고객들을 여러 집단으로 나누려 한다. 가장 적절한 기법은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "정답 라벨 없이 유사한 관측값을 묶는 비지도학습이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "K-means 군집화"
+              },
+              {
+                "id": "2",
+                "text": "로지스틱 회귀"
+              },
+              {
+                "id": "3",
+                "text": "선형회귀"
+              },
+              {
+                "id": "4",
+                "text": "지도학습 분류"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-33",
+            "type": "choice",
+            "title": "과거 학생들의 공부 시간과 합격·불합격 라벨을 이용하여 새 학생의 합격 여부를 예측하는 과제는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "알려진 범주 라벨을 학습하여 새 관측값의 범주를 예측한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "비지도학습 군집화"
+              },
+              {
+                "id": "2",
+                "text": "비지도학습 차원 축소"
+              },
+              {
+                "id": "3",
+                "text": "지도학습 회귀"
+              },
+              {
+                "id": "4",
+                "text": "지도학습 분류"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-34",
+            "type": "choice",
+            "title": "여러 의사결정나무의 예측 결과를 종합하는 대표적인 앙상블 알고리즘은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "랜덤 포레스트는 여러 나무의 결과를 종합하는 앙상블 기법이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "K-means"
+              },
+              {
+                "id": "2",
+                "text": "랜덤 포레스트"
+              },
+              {
+                "id": "3",
+                "text": "단순 선형회귀"
+              },
+              {
+                "id": "4",
+                "text": "주성분분석"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-35",
+            "type": "short",
+            "title": "전교생 1,200명의 평균 수면 시간을 알아보기 위해 무작위로 뽑은 100명을 조사하였다. 모집단과 표본을 각각 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "모집단: 전교생 1,200명. 표본: 조사 대상으로 뽑은 100명.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "모집단",
+                "accepted": ["전교생 1200명", "전교생 1,200명"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "표본",
+                "accepted": ["100명", "조사한 100명"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-36",
+            "type": "short",
+            "title": "다음 설명에 해당하는 좋은 추정량의 성질을 각각 쓰시오.",
+            "passage": "(가) 추정량의 기댓값이 추정하려는 모수와 같다.\n(나) 비교하는 불편추정량들 중 분산이 작다.\n(다) 표본 크기가 커질수록 추정량이 참모수에 가까워진다.",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 불편성, (나) 효율성, (다) 일치성. 일치성은 표본이 커질수록 추정량이 참모수로 수렴하는 성질이며, 모든 유한 표본에서 정확히 같다는 뜻은 아니다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["불편성"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["효율성"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "ㄷ",
+                "accepted": ["일치성"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-37",
+            "type": "short",
+            "title": "자료 `[2, 4, 6]` 전체를 하나의 모집단으로 간주한다. 평균, 모분산, 모표준편차를 구하시오. 표준편차는 소수 둘째 자리까지 반올림하시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "평균=4. 모분산=`((2-4)²+(4-4)²+(6-4)²)/3=8/3`. 모표준편차=`√(8/3)≈1.63`. 모집단 전체라는 조건이므로 분모는 3이다. 표본분산을 구하는 문제라면 분모는 n-1을 사용한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "평균",
+                "accepted": ["4"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "모분산",
+                "accepted": ["8/3", "2.67"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "모표준편차",
+                "accepted": ["1.63"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-38",
+            "type": "short",
+            "title": "모집단 표준편차가 12이고, 독립적으로 추출한 표본 크기가 36이다. 표본평균의 표준오차를 구하시오. 표본 크기가 144로 증가하면 표준오차가 어떻게 변하는지도 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "n=36일 때 `12/√36=2`. n=144일 때 `12/√144=1`. 표본 크기를 4배로 하면 표준오차는 절반이 된다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "표본 36개",
+                "accepted": ["2"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "표본 144개",
+                "accepted": ["1"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-39",
+            "type": "short",
+            "title": "모집단이 정규분포를 따르고 모표준편차가 10으로 알려져 있다. 표본 크기 100, 표본평균 50일 때 모평균의 95% 신뢰구간을 구하시오. 임계값은 1.96을 사용한다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표준오차=`10/√100=1`. 오차한계=`1.96×1=1.96`. 신뢰구간은 `50±1.96`, 즉 **[48.04, 51.96]**이다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "신뢰구간 하한",
+                "accepted": ["48.04"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "신뢰구간 상한",
+                "accepted": ["51.96"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-40",
+            "type": "short",
+            "title": "모집단이 정규분포를 따르고 모표준편차는 모른다. 크기 10의 독립표본으로 모평균의 신뢰구간을 구할 때 사용하는 분포와 자유도를 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "t분포, 자유도 `n-1=9`. 모표준편차 대신 표본표준편차를 사용한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "분포",
+                "accepted": ["t분포", "t"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "자유도",
+                "accepted": ["9"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-41",
+            "type": "short",
+            "title": "광고 시행 후 평균 매출액이 기존 평균 200만 원과 달라졌는지 검정하려 한다. H0, H1 및 단측·양측 여부를 쓰시오. 이어 p=0.04, α=0.05일 때의 결론을 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "H0: μ=200만 원, H1: μ≠200만 원. **양측검정**이다. p=0.04<0.05이므로 귀무가설을 기각한다. 평균 매출액에 차이가 있다는 통계적 근거가 있지만, 이 결과만으로 증가 방향이나 광고의 인과효과까지 확정할 수는 없다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "검정",
+                "accepted": ["양측검정", "양측"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "결론",
+                "accepted": ["귀무가설 기각", "기각"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-42",
+            "type": "short",
+            "title": "국어는 평균 70, 표준편차 10이고, 수학은 평균 60, 표준편차 5이다. 국어 85점, 수학 70점을 받은 학생의 과목별 Z-score를 구하고 상대적 위치가 더 높은 과목을 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "국어 `(85-70)/10=1.5`, 수학 `(70-60)/5=2`. 평균에서 표준편차 단위로 더 높은 위치에 있는 과목은 **수학**이다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "국어 Z-score",
+                "accepted": ["1.5"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "수학 Z-score",
+                "accepted": ["2"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "더 높은 과목",
+                "accepted": ["수학"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-43",
+            "type": "short",
+            "title": "`df['Sleep Duration']`의 결측치를 해당 열의 평균으로 대체하고 결과를 같은 열에 저장하는 한 줄 코드를 쓰시오. 이 열은 수치형이며 결측치가 아닌 값이 하나 이상 있다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "```python\ndf['Sleep Duration'] = df['Sleep Duration'].fillna(df['Sleep Duration'].mean())\n```",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "코드",
+                "accepted": [
+                  "df['Sleep Duration'] = df['Sleep Duration'].fillna(df['Sleep Duration'].mean())"
+                ],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-44",
+            "type": "short",
+            "title": "`df`에서 `'Physical Activity Level'`이 120 이하인 행만 남겨 다시 `df`에 저장하는 코드를 쓰시오. 해당 열에는 결측치가 없다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "```python\ndf = df[df['Physical Activity Level'] <= 120]\n```\n\n불리언 조건이 True인 행만 남기므로 120은 포함된다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "코드",
+                "accepted": ["df = df[df['Physical Activity Level'] <= 120]"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-45",
+            "type": "short",
+            "title": "`df`의 `'category'`별 `'score'` 평균을 구하는 코드를 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "```python\ndf.groupby('category')['score'].mean()\n```",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "코드",
+                "accepted": [
+                  "df.groupby('category')['score'].mean()",
+                  "df.groupby('category')['score'].mean()"
+                ],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-46",
+            "type": "blank",
+            "title": "다음 두 빈칸을 채워 `'Sleep Duration'`과 `'Stress Level'`을 표준화하고 같은 열에 저장하시오. 두 열은 수치형이고 결측치가 없으며 각각 분산이 0보다 크다.",
+            "passage": "```python\nfrom sklearn.preprocessing import StandardScaler\ncols = ['Sleep Duration', 'Stress Level']\nscaler = (ㄱ)()\ndf[cols] = scaler.(ㄴ)(df[cols])\n```",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "순서대로 `StandardScaler`, `fit_transform`.\n\n```python\nscaler = StandardScaler()\ndf[cols] = scaler.fit_transform(df[cols])\n```\n\n해당 데이터로 평균과 표준편차를 구하고 변환한다. 예측 모형을 평가할 때는 학습 데이터에만 `fit`하고 평가 데이터에는 같은 변환기의 `transform`을 적용하여 정보 누출을 막는다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["StandardScaler"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["fit_transform"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-47",
+            "type": "short",
+            "title": "적합한 회귀식이 `예측 매출액 = 20 + 3×광고비`이다. 매출액과 광고비의 단위는 모두 만 원이다. 광고비 10만 원일 때 예측 매출액을 구하고, 절편과 기울기의 의미를 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "`20+3×10=50`이므로 예측 매출액은 **50만 원**이다. 절편 20은 광고비가 0일 때 예측 매출액 20만 원을 뜻한다. 기울기 3은 광고비가 1만 원 증가할 때 예측 매출액이 3만 원 증가함을 뜻한다. 실제 매출액이 반드시 이 값과 같다는 의미는 아니다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "예측 매출액(만 원)",
+                "accepted": ["50"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-48",
+            "type": "short",
+            "title": "절편을 포함한 다중선형회귀 결과가 다음과 같다. 유의수준은 0.05이다.",
+            "passage": "`R²=0.72, 수정 R²=0.69, Prob(F-statistic)=0.003`\n`X1의 계수=2.5, p=0.01 / X2의 계수=-0.8, p=0.20`\n(가) 모형 전체는 통계적으로 유의한가?\n(나) 개별 회귀계수 중 0과 유의하게 다르다고 판단할 것은?\n(다) 수정 R²이 일반 R²과 달리 고려하는 것은?",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 0.003<0.05이므로 모형 전체는 통계적으로 유의하다. 전체 F검정은 절편을 제외한 회귀계수가 모두 0이라는 귀무가설을 검정한다. (나) X1만 유의하다. X2는 p=0.20이므로 이 자료에서 0과 다르다고 판단할 근거가 충분하지 않다. (다) 수정 R²은 독립변수 개수와 표본 크기, 즉 자유도를 고려한다. 변수 추가만으로 설명력이 과대평가되는 문제를 보완한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "모형 전체 유의 여부",
+                "accepted": ["유의", "유의하다"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "유의한 변수",
+                "accepted": ["X1"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "수정 R² 고려 요소",
+                "accepted": ["독립변수 개수와 표본 크기", "자유도"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-49",
+            "type": "short",
+            "title": "다음 과제에 적합한 기법을 보기에서 각각 고르시오. 각 보기는 한 번씩 사용한다.",
+            "passage": "보기: 선형회귀, 로지스틱 회귀, K-means, 연관성 분석\n(가) 면적을 이용하여 연속값인 주택 가격 예측\n(나) 과거 라벨을 이용하여 대출 연체 여부 분류\n(다) 라벨 없이 비슷한 고객끼리 묶기\n(라) 함께 구매되는 상품의 규칙 찾기",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 선형회귀, (나) 로지스틱 회귀, (다) K-means, (라) 연관성 분석. 로지스틱 회귀는 이름에 회귀가 들어가지만 주로 범주 예측에 사용한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["선형회귀"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["로지스틱 회귀"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "ㄷ",
+                "accepted": ["K-means"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄹ",
+                "label": "ㄹ",
+                "accepted": ["연관성 분석"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-50",
+            "type": "short",
+            "title": "다음 설명에 해당하는 용어를 각각 쓰시오.",
+            "passage": "(가) 문장을 단어나 구문 등 작은 단위로 나누는 텍스트 처리 과정\n(나) 데이터의 변동을 잘 보존하는 적은 수의 새로운 축으로 차원을 줄이는 대표적인 분석 기법\n(다) 여러 층의 신경망을 사용하는 머신러닝의 한 분야",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 토큰화, (나) 주성분분석(PCA), (다) 딥러닝. 포함 관계는 인공지능 ⊃ 머신러닝 ⊃ 딥러닝이다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["토큰화"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["주성분분석", "PCA"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "ㄷ",
+                "accepted": ["딥러닝"],
+                "caseSensitive": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "id": "ref-link",
+            "kind": "link",
+            "title": "pandas 공식 문서",
+            "url": "https://pandas.pydata.org/docs/",
+            "size": 0,
+            "name": ""
+          }
+        ],
+        "editor": "김민서",
+        "createdAt": "2026-12-04T01:00:00Z",
+        "summary": "단답형 답안 기준과 상세 해설을 보완했어요."
+      }
+    ]
+  },
+  {
+    "id": "python",
+    "authorId": "python-author",
+    "author": "이도윤",
+    "certified": true,
+    "deleted": false,
+    "revisions": [
+      {
+        "id": "python-v1",
+        "number": 1,
+        "title": "Python 데이터 분석 첫걸음",
+        "description": "NumPy와 pandas, 코드로 익히는 데이터 분석의 기초",
+        "tags": ["Python", "pandas", "코드 읽기"],
+        "cover": "",
+        "subject": "code",
+        "questions": [
+          {
+            "id": "bigdata-9",
+            "type": "choice",
+            "title": "데이터프레임의 열별 결측치 개수를 구하는 코드는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "`isna()`로 결측 여부를 구하고 `sum()`으로 열별 True 개수를 센다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`df.dropna().sum()`"
+              },
+              {
+                "id": "2",
+                "text": "`df.isna().sum()`"
+              },
+              {
+                "id": "3",
+                "text": "`df.fillna(0).mean()`"
+              },
+              {
+                "id": "4",
+                "text": "`df.shape()`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-10",
+            "type": "choice",
+            "title": "두 데이터프레임 `sleep`과 `health`를 공통 열 `'Person ID'`로 결합하는 코드는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "공통 결합 키는 `on`으로 지정한다. 기본 결합은 양쪽에서 키가 일치하는 행을 남기는 내부 결합이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`pd.merge(sleep, health, on='Person ID')`"
+              },
+              {
+                "id": "2",
+                "text": "`pd.merge(sleep, health, axis='Person ID')`"
+              },
+              {
+                "id": "3",
+                "text": "`sleep.groupby(health)`"
+              },
+              {
+                "id": "4",
+                "text": "`sleep.fillna(health)`"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-11",
+            "type": "choice",
+            "title": "다음 코드의 `result`는?",
+            "passage": "```python\narr = np.array([[2, 4, 6], [8, 10, 12]])\nresult = np.sum(arr, axis=0)\n```",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "열별로 2+8=10, 4+10=14, 6+12=18을 구한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`[12, 30]`"
+              },
+              {
+                "id": "2",
+                "text": "`42`"
+              },
+              {
+                "id": "3",
+                "text": "`[10, 14, 18]`"
+              },
+              {
+                "id": "4",
+                "text": "`[5, 7, 9]`"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-12",
+            "type": "choice",
+            "title": "11번과 같은 배열에서 `np.mean(arr, axis=1)`의 결과는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "각 행의 평균은 4와 10이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`[5, 7, 9]`"
+              },
+              {
+                "id": "2",
+                "text": "`[4, 10]`"
+              },
+              {
+                "id": "3",
+                "text": "`[12, 30]`"
+              },
+              {
+                "id": "4",
+                "text": "`7`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-13",
+            "type": "choice",
+            "title": "다음 중 결과가 pandas DataFrame인 것은?",
+            "passage": "```python\ndf = pd.DataFrame({'A': [2, 4, 6], 'B': [1, 3, 5]})\n```",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "이중 대괄호는 열 이름 목록으로 선택하여 DataFrame을 반환한다. `df.mean()`은 이 예에서 Series이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`df['A']`"
+              },
+              {
+                "id": "2",
+                "text": "`df['A'].mean()`"
+              },
+              {
+                "id": "3",
+                "text": "`df.mean()`"
+              },
+              {
+                "id": "4",
+                "text": "`df[['A']]`"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-17",
+            "type": "choice",
+            "title": "학생들의 키와 몸무게 사이 관계를 점으로 나타내기에 가장 적절한 함수는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "산점도로 두 수치형 변수의 관계를 살핀다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`plt.pie()`"
+              },
+              {
+                "id": "2",
+                "text": "`plt.scatter()`"
+              },
+              {
+                "id": "3",
+                "text": "`plt.hist()`"
+              },
+              {
+                "id": "4",
+                "text": "`plt.axhline()`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-43",
+            "type": "short",
+            "title": "`df['Sleep Duration']`의 결측치를 해당 열의 평균으로 대체하고 결과를 같은 열에 저장하는 한 줄 코드를 쓰시오. 이 열은 수치형이며 결측치가 아닌 값이 하나 이상 있다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "```python\ndf['Sleep Duration'] = df['Sleep Duration'].fillna(df['Sleep Duration'].mean())\n```",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "코드",
+                "accepted": [
+                  "df['Sleep Duration'] = df['Sleep Duration'].fillna(df['Sleep Duration'].mean())"
+                ],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-44",
+            "type": "short",
+            "title": "`df`에서 `'Physical Activity Level'`이 120 이하인 행만 남겨 다시 `df`에 저장하는 코드를 쓰시오. 해당 열에는 결측치가 없다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "```python\ndf = df[df['Physical Activity Level'] <= 120]\n```\n\n불리언 조건이 True인 행만 남기므로 120은 포함된다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "코드",
+                "accepted": ["df = df[df['Physical Activity Level'] <= 120]"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-45",
+            "type": "short",
+            "title": "`df`의 `'category'`별 `'score'` 평균을 구하는 코드를 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "```python\ndf.groupby('category')['score'].mean()\n```",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "코드",
+                "accepted": [
+                  "df.groupby('category')['score'].mean()",
+                  "df.groupby('category')['score'].mean()"
+                ],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-46",
+            "type": "blank",
+            "title": "다음 두 빈칸을 채워 `'Sleep Duration'`과 `'Stress Level'`을 표준화하고 같은 열에 저장하시오. 두 열은 수치형이고 결측치가 없으며 각각 분산이 0보다 크다.",
+            "passage": "```python\nfrom sklearn.preprocessing import StandardScaler\ncols = ['Sleep Duration', 'Stress Level']\nscaler = (ㄱ)()\ndf[cols] = scaler.(ㄴ)(df[cols])\n```",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "순서대로 `StandardScaler`, `fit_transform`.\n\n```python\nscaler = StandardScaler()\ndf[cols] = scaler.fit_transform(df[cols])\n```\n\n해당 데이터로 평균과 표준편차를 구하고 변환한다. 예측 모형을 평가할 때는 학습 데이터에만 `fit`하고 평가 데이터에는 같은 변환기의 `transform`을 적용하여 정보 누출을 막는다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["StandardScaler"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["fit_transform"],
+                "caseSensitive": false
+              }
+            ]
+          }
+        ],
+        "references": [],
+        "editor": "이도윤",
+        "createdAt": "2026-12-04T01:00:00Z",
+        "summary": "문제집을 처음 만들었어요."
+      }
+    ]
+  },
+  {
+    "id": "statistics",
+    "authorId": "statistics-author",
+    "author": "박서연",
+    "certified": true,
+    "deleted": false,
+    "revisions": [
+      {
+        "id": "statistics-v1",
+        "number": 1,
+        "title": "헷갈리는 통계 개념, 확실하게",
+        "description": "평균과 분산부터 신뢰구간과 가설검정까지 차근차근",
+        "tags": ["통계", "개념 정리"],
+        "cover": "",
+        "subject": "math",
+        "questions": [
+          {
+            "id": "bigdata-19",
+            "type": "choice",
+            "title": "자료 `[3, 4, 4, 5, 24]`의 평균, 중앙값, 최빈값을 순서대로 나열한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "합계 40을 5로 나누면 평균 8, 가운데 값과 최빈값은 모두 4이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "8, 4, 4"
+              },
+              {
+                "id": "2",
+                "text": "4, 8, 4"
+              },
+              {
+                "id": "3",
+                "text": "8, 5, 24"
+              },
+              {
+                "id": "4",
+                "text": "4, 4, 8"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-20",
+            "type": "choice",
+            "title": "같은 대상을 서로 독립적으로 반복 추출할 때, 표본평균의 표준오차는 모집단 표준편차가 일정하다면 표본 크기 n과 어떤 관계인가?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표본평균의 표준오차는 σ/√n이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "n에 비례한다."
+              },
+              {
+                "id": "2",
+                "text": "n과 무관하다."
+              },
+              {
+                "id": "3",
+                "text": "n의 제곱에 비례한다."
+              },
+              {
+                "id": "4",
+                "text": "√n에 반비례한다."
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-21",
+            "type": "choice",
+            "title": "다른 조건이 같을 때 신뢰구간이 가장 넓어지는 신뢰수준은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "같은 데이터와 추정 방법에서 신뢰수준이 높아지면 더 넓은 구간을 사용한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "80%"
+              },
+              {
+                "id": "2",
+                "text": "90%"
+              },
+              {
+                "id": "3",
+                "text": "95%"
+              },
+              {
+                "id": "4",
+                "text": "99%"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-22",
+            "type": "choice",
+            "title": "95% 신뢰구간의 올바른 해석은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "95%는 반복하여 구간을 만드는 절차의 장기적인 포함 비율이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "관측값의 95%가 반드시 그 구간 안에 있다."
+              },
+              {
+                "id": "2",
+                "text": "같은 방법으로 표본추출과 구간추정을 반복하면 장기적으로 약 95%의 구간이 참모수를 포함한다."
+              },
+              {
+                "id": "3",
+                "text": "모집단 평균은 그 구간 안에서 계속 움직인다."
+              },
+              {
+                "id": "4",
+                "text": "귀무가설이 참일 확률이 95%이다."
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-23",
+            "type": "choice",
+            "title": "유의수준 0.05에서 p값이 0.18일 때 적절한 결론은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "p=0.18>0.05이므로 기각하지 않는다. 귀무가설이 참이라고 증명한 것은 아니다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "귀무가설이 거짓임이 증명되었다."
+              },
+              {
+                "id": "2",
+                "text": "대립가설이 참일 확률은 82%이다."
+              },
+              {
+                "id": "3",
+                "text": "귀무가설을 기각할 근거가 충분하지 않다."
+              },
+              {
+                "id": "4",
+                "text": "귀무가설을 반드시 기각한다."
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-24",
+            "type": "choice",
+            "title": "실제로 새 학습법의 효과가 없는데 검정 결과 효과가 있다고 판단했다. 어떤 오류인가?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "참인 귀무가설을 기각하는 것이 제1종 오류이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "제1종 오류"
+              },
+              {
+                "id": "2",
+                "text": "제2종 오류"
+              },
+              {
+                "id": "3",
+                "text": "표준오차"
+              },
+              {
+                "id": "4",
+                "text": "반올림 오류"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-25",
+            "type": "choice",
+            "title": "새로운 배터리의 평균 수명이 기존의 50시간보다 늘었는지 검정할 때 적절한 대립가설과 검정은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "증가라는 방향을 검정하므로 우측 단측검정이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "H1: μ≠50, 양측검정"
+              },
+              {
+                "id": "2",
+                "text": "H1: μ<50, 좌측 단측검정"
+              },
+              {
+                "id": "3",
+                "text": "H1: μ=50, 양측검정"
+              },
+              {
+                "id": "4",
+                "text": "H1: μ>50, 우측 단측검정"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-26",
+            "type": "choice",
+            "title": "다음 중 척도를 올바르게 연결한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "만족도 범주는 순서가 있지만 간격이 같다고 보장되지 않는다. 지역명은 명목, 섭씨온도는 구간, 몸무게는 비율척도이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "거주 지역명: 서열척도"
+              },
+              {
+                "id": "2",
+                "text": "만족도(매우 불만족~매우 만족): 서열척도"
+              },
+              {
+                "id": "3",
+                "text": "섭씨온도: 비율척도"
+              },
+              {
+                "id": "4",
+                "text": "몸무게: 명목척도"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-27",
+            "type": "choice",
+            "title": "비모수 검정에 대한 설명으로 가장 적절한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "비모수 검정도 독립성 등 기법별 적용 조건이 있으며, 아무 가정도 필요 없다는 뜻은 아니다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "모든 자료가 정규분포를 따라야만 사용할 수 있다."
+              },
+              {
+                "id": "2",
+                "text": "어떤 가정이나 적용 조건도 필요하지 않다."
+              },
+              {
+                "id": "3",
+                "text": "특정한 모집단 분포 가정을 완화하고 순위나 부호 등을 활용할 수 있다."
+              },
+              {
+                "id": "4",
+                "text": "평균과 표준편차만을 사용해야 한다."
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-35",
+            "type": "short",
+            "title": "전교생 1,200명의 평균 수면 시간을 알아보기 위해 무작위로 뽑은 100명을 조사하였다. 모집단과 표본을 각각 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "모집단: 전교생 1,200명. 표본: 조사 대상으로 뽑은 100명.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "모집단",
+                "accepted": ["전교생 1200명", "전교생 1,200명"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "표본",
+                "accepted": ["100명", "조사한 100명"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-36",
+            "type": "short",
+            "title": "다음 설명에 해당하는 좋은 추정량의 성질을 각각 쓰시오.",
+            "passage": "(가) 추정량의 기댓값이 추정하려는 모수와 같다.\n(나) 비교하는 불편추정량들 중 분산이 작다.\n(다) 표본 크기가 커질수록 추정량이 참모수에 가까워진다.",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 불편성, (나) 효율성, (다) 일치성. 일치성은 표본이 커질수록 추정량이 참모수로 수렴하는 성질이며, 모든 유한 표본에서 정확히 같다는 뜻은 아니다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["불편성"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["효율성"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "ㄷ",
+                "accepted": ["일치성"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-37",
+            "type": "short",
+            "title": "자료 `[2, 4, 6]` 전체를 하나의 모집단으로 간주한다. 평균, 모분산, 모표준편차를 구하시오. 표준편차는 소수 둘째 자리까지 반올림하시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "평균=4. 모분산=`((2-4)²+(4-4)²+(6-4)²)/3=8/3`. 모표준편차=`√(8/3)≈1.63`. 모집단 전체라는 조건이므로 분모는 3이다. 표본분산을 구하는 문제라면 분모는 n-1을 사용한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "평균",
+                "accepted": ["4"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "모분산",
+                "accepted": ["8/3", "2.67"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "모표준편차",
+                "accepted": ["1.63"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-38",
+            "type": "short",
+            "title": "모집단 표준편차가 12이고, 독립적으로 추출한 표본 크기가 36이다. 표본평균의 표준오차를 구하시오. 표본 크기가 144로 증가하면 표준오차가 어떻게 변하는지도 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "n=36일 때 `12/√36=2`. n=144일 때 `12/√144=1`. 표본 크기를 4배로 하면 표준오차는 절반이 된다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "표본 36개",
+                "accepted": ["2"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "표본 144개",
+                "accepted": ["1"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-39",
+            "type": "short",
+            "title": "모집단이 정규분포를 따르고 모표준편차가 10으로 알려져 있다. 표본 크기 100, 표본평균 50일 때 모평균의 95% 신뢰구간을 구하시오. 임계값은 1.96을 사용한다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표준오차=`10/√100=1`. 오차한계=`1.96×1=1.96`. 신뢰구간은 `50±1.96`, 즉 **[48.04, 51.96]**이다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "신뢰구간 하한",
+                "accepted": ["48.04"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "신뢰구간 상한",
+                "accepted": ["51.96"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-40",
+            "type": "short",
+            "title": "모집단이 정규분포를 따르고 모표준편차는 모른다. 크기 10의 독립표본으로 모평균의 신뢰구간을 구할 때 사용하는 분포와 자유도를 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "t분포, 자유도 `n-1=9`. 모표준편차 대신 표본표준편차를 사용한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "분포",
+                "accepted": ["t분포", "t"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "자유도",
+                "accepted": ["9"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-41",
+            "type": "short",
+            "title": "광고 시행 후 평균 매출액이 기존 평균 200만 원과 달라졌는지 검정하려 한다. H0, H1 및 단측·양측 여부를 쓰시오. 이어 p=0.04, α=0.05일 때의 결론을 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "H0: μ=200만 원, H1: μ≠200만 원. **양측검정**이다. p=0.04<0.05이므로 귀무가설을 기각한다. 평균 매출액에 차이가 있다는 통계적 근거가 있지만, 이 결과만으로 증가 방향이나 광고의 인과효과까지 확정할 수는 없다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "검정",
+                "accepted": ["양측검정", "양측"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "결론",
+                "accepted": ["귀무가설 기각", "기각"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-42",
+            "type": "short",
+            "title": "국어는 평균 70, 표준편차 10이고, 수학은 평균 60, 표준편차 5이다. 국어 85점, 수학 70점을 받은 학생의 과목별 Z-score를 구하고 상대적 위치가 더 높은 과목을 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "국어 `(85-70)/10=1.5`, 수학 `(70-60)/5=2`. 평균에서 표준편차 단위로 더 높은 위치에 있는 과목은 **수학**이다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "국어 Z-score",
+                "accepted": ["1.5"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "수학 Z-score",
+                "accepted": ["2"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "더 높은 과목",
+                "accepted": ["수학"],
+                "caseSensitive": false
+              }
+            ]
+          }
+        ],
+        "references": [],
+        "editor": "박서연",
+        "createdAt": "2026-12-04T01:00:00Z",
+        "summary": "문제집을 처음 만들었어요."
+      }
+    ]
+  },
+  {
+    "id": "machine-learning",
+    "authorId": "machine-learning-author",
+    "author": "정하준",
+    "certified": false,
+    "deleted": false,
+    "revisions": [
+      {
+        "id": "machine-learning-v1",
+        "number": 1,
+        "title": "한 번에 정리하는 머신러닝",
+        "description": "분류와 군집화, 회귀와 앙상블. 비슷한 개념을 구별해 보세요.",
+        "tags": ["머신러닝", "정보"],
+        "cover": "",
+        "subject": "science",
+        "questions": [
+          {
+            "id": "bigdata-31",
+            "type": "choice",
+            "title": "구매 이력에서 “빵을 구매한 고객이 버터도 함께 구매하는 경향”을 찾으려 한다. 가장 적절한 기법은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "함께 구매되는 항목의 관계는 장바구니 분석이라고도 하는 연관성 분석의 대상이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "단순회귀분석"
+              },
+              {
+                "id": "2",
+                "text": "주성분분석"
+              },
+              {
+                "id": "3",
+                "text": "연관성 분석"
+              },
+              {
+                "id": "4",
+                "text": "t검정"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-32",
+            "type": "choice",
+            "title": "정답 라벨 없이 구매 행동이 비슷한 고객들을 여러 집단으로 나누려 한다. 가장 적절한 기법은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "정답 라벨 없이 유사한 관측값을 묶는 비지도학습이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "K-means 군집화"
+              },
+              {
+                "id": "2",
+                "text": "로지스틱 회귀"
+              },
+              {
+                "id": "3",
+                "text": "선형회귀"
+              },
+              {
+                "id": "4",
+                "text": "지도학습 분류"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-33",
+            "type": "choice",
+            "title": "과거 학생들의 공부 시간과 합격·불합격 라벨을 이용하여 새 학생의 합격 여부를 예측하는 과제는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "알려진 범주 라벨을 학습하여 새 관측값의 범주를 예측한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "비지도학습 군집화"
+              },
+              {
+                "id": "2",
+                "text": "비지도학습 차원 축소"
+              },
+              {
+                "id": "3",
+                "text": "지도학습 회귀"
+              },
+              {
+                "id": "4",
+                "text": "지도학습 분류"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-34",
+            "type": "choice",
+            "title": "여러 의사결정나무의 예측 결과를 종합하는 대표적인 앙상블 알고리즘은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "랜덤 포레스트는 여러 나무의 결과를 종합하는 앙상블 기법이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "K-means"
+              },
+              {
+                "id": "2",
+                "text": "랜덤 포레스트"
+              },
+              {
+                "id": "3",
+                "text": "단순 선형회귀"
+              },
+              {
+                "id": "4",
+                "text": "주성분분석"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-49",
+            "type": "short",
+            "title": "다음 과제에 적합한 기법을 보기에서 각각 고르시오. 각 보기는 한 번씩 사용한다.",
+            "passage": "보기: 선형회귀, 로지스틱 회귀, K-means, 연관성 분석\n(가) 면적을 이용하여 연속값인 주택 가격 예측\n(나) 과거 라벨을 이용하여 대출 연체 여부 분류\n(다) 라벨 없이 비슷한 고객끼리 묶기\n(라) 함께 구매되는 상품의 규칙 찾기",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 선형회귀, (나) 로지스틱 회귀, (다) K-means, (라) 연관성 분석. 로지스틱 회귀는 이름에 회귀가 들어가지만 주로 범주 예측에 사용한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["선형회귀"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["로지스틱 회귀"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "ㄷ",
+                "accepted": ["K-means"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄹ",
+                "label": "ㄹ",
+                "accepted": ["연관성 분석"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-50",
+            "type": "short",
+            "title": "다음 설명에 해당하는 용어를 각각 쓰시오.",
+            "passage": "(가) 문장을 단어나 구문 등 작은 단위로 나누는 텍스트 처리 과정\n(나) 데이터의 변동을 잘 보존하는 적은 수의 새로운 축으로 차원을 줄이는 대표적인 분석 기법\n(다) 여러 층의 신경망을 사용하는 머신러닝의 한 분야",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 토큰화, (나) 주성분분석(PCA), (다) 딥러닝. 포함 관계는 인공지능 ⊃ 머신러닝 ⊃ 딥러닝이다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "ㄱ",
+                "accepted": ["토큰화"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "ㄴ",
+                "accepted": ["주성분분석", "PCA"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "ㄷ",
+                "accepted": ["딥러닝"],
+                "caseSensitive": false
+              }
+            ]
+          }
+        ],
+        "references": [],
+        "editor": "정하준",
+        "createdAt": "2026-12-04T01:00:00Z",
+        "summary": "문제집을 처음 만들었어요."
+      }
+    ]
+  },
+  {
+    "id": "preprocessing",
+    "authorId": "demo-student",
+    "author": "김민서",
+    "certified": false,
+    "deleted": false,
+    "revisions": [
+      {
+        "id": "preprocessing-v1",
+        "number": 1,
+        "title": "분석의 시작은 데이터 전처리",
+        "description": "결측치와 이상치, 표준화와 정규화를 문제로 정리해요.",
+        "tags": ["전처리", "빅데이터분석"],
+        "cover": "",
+        "subject": "leaf",
+        "questions": [
+          {
+            "id": "bigdata-1",
+            "type": "ox",
+            "title": "조사 대상의 대표성을 확보하지 못하면 데이터가 많더라도 편향된 분석 결과가 나올 수 있다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표본 수가 많아도 대표성 부족이나 수집 과정의 편향이 자동으로 해결되지는 않는다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-2",
+            "type": "ox",
+            "title": "`df.dropna()`는 기본 설정에서 결측치가 하나라도 있는 열을 삭제한다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "기본값 `axis=0`에서 결측치가 있는 행을 제거한다. 열 제거는 `axis=1`이다. 원본 변경에는 재할당 등의 처리가 필요하다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-3",
+            "type": "ox",
+            "title": "Z-score 표준화를 하면 원래 데이터의 분포 모양과 관계없이 반드시 정규분포가 된다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "표준화는 중심과 스케일을 바꾸며, 분포를 정규분포로 만드는 과정은 아니다.",
+            "options": [],
+            "correct": ["X"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-4",
+            "type": "ox",
+            "title": "평균을 이용한 결측치 대체는 관측된 행의 손실을 줄일 수 있지만, 데이터의 분산이나 분포를 바꿀 수 있다.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "평균 대체가 원래 분포를 그대로 보존한다고 보장할 수 없다.",
+            "options": [],
+            "correct": ["O"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-14",
+            "type": "choice",
+            "title": "최솟값 20, 최댓값 100인 자료에 Min-Max 정규화 `(x-min)/(max-min)`를 적용할 때, 관측값 60의 변환값은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(60-20)/(100-20)=0.5이다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "0.5"
+              },
+              {
+                "id": "2",
+                "text": "0.6"
+              },
+              {
+                "id": "3",
+                "text": "1.5"
+              },
+              {
+                "id": "4",
+                "text": "40"
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-15",
+            "type": "choice",
+            "title": "평균 65, 표준편차 5인 자료에서 관측값 55의 Z-score는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(55-65)/5=-2로, 평균보다 표준편차 2개만큼 낮다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "2"
+              },
+              {
+                "id": "2",
+                "text": "-10"
+              },
+              {
+                "id": "3",
+                "text": "-2"
+              },
+              {
+                "id": "4",
+                "text": "0.5"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-16",
+            "type": "choice",
+            "title": "Q1=30, Q3=50이다. `Q1-1.5×IQR` 미만 또는 `Q3+1.5×IQR` 초과를 이상치 후보로 볼 때, 다음 중 이상치 후보는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "IQR=20, 하한=0, 상한=80이다. 경계값 0과 80은 주어진 엄격한 부등식 기준에서 제외된다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "0"
+              },
+              {
+                "id": "2",
+                "text": "30"
+              },
+              {
+                "id": "3",
+                "text": "80"
+              },
+              {
+                "id": "4",
+                "text": "85"
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-17",
+            "type": "choice",
+            "title": "학생들의 키와 몸무게 사이 관계를 점으로 나타내기에 가장 적절한 함수는?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "산점도로 두 수치형 변수의 관계를 살핀다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "`plt.pie()`"
+              },
+              {
+                "id": "2",
+                "text": "`plt.scatter()`"
+              },
+              {
+                "id": "3",
+                "text": "`plt.hist()`"
+              },
+              {
+                "id": "4",
+                "text": "`plt.axhline()`"
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-18",
+            "type": "choice",
+            "title": "고객의 소득에 매우 큰 이상치가 있고 일부 결측치가 있다. 평균보다 극단값의 영향을 덜 받는 대표값으로 결측치를 대체하려면?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "중앙값은 극단값의 영향을 평균보다 덜 받는다. 대체가 언제나 최선인 것은 아니므로 자료 특성을 함께 고려한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "최댓값"
+              },
+              {
+                "id": "2",
+                "text": "합계"
+              },
+              {
+                "id": "3",
+                "text": "중앙값"
+              },
+              {
+                "id": "4",
+                "text": "표준편차"
+              }
+            ],
+            "correct": ["3"],
+            "fields": []
+          }
+        ],
+        "references": [],
+        "editor": "김민서",
+        "createdAt": "2026-12-04T01:00:00Z",
+        "summary": "문제집을 처음 만들었어요."
+      }
+    ]
+  },
+  {
+    "id": "regression",
+    "authorId": "regression-author",
+    "author": "최지우",
+    "certified": false,
+    "deleted": false,
+    "revisions": [
+      {
+        "id": "regression-v1",
+        "number": 1,
+        "title": "상관관계부터 회귀분석까지",
+        "description": "계수와 결정계수, 회귀 결과를 읽는 연습",
+        "tags": ["회귀분석", "수학"],
+        "cover": "",
+        "subject": "graph",
+        "questions": [
+          {
+            "id": "bigdata-28",
+            "type": "choice",
+            "title": "상관계수 r=-0.85에 대한 설명으로 가장 적절한 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "음의 부호는 방향, 절댓값은 선형 관계의 강도에 관한 정보를 준다. 상관계수는 회귀 기울기가 아니다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "비교적 강한 음의 선형 관계를 나타낸다."
+              },
+              {
+                "id": "2",
+                "text": "비교적 약한 양의 선형 관계를 나타낸다."
+              },
+              {
+                "id": "3",
+                "text": "두 변수는 반드시 독립이다."
+              },
+              {
+                "id": "4",
+                "text": "X가 1 증가하면 Y가 반드시 0.85 감소한다."
+              }
+            ],
+            "correct": ["1"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-29",
+            "type": "choice",
+            "title": "절편을 포함하여 적합한 선형회귀모형의 학습 데이터 R²이 0.64이다. 적절한 해석은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "R²은 종속변수의 변동을 설명하는 비율이다. 정확히 맞힌 예측의 비율을 뜻하지 않는다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "예측값의 64%가 실제값과 정확히 일치한다."
+              },
+              {
+                "id": "2",
+                "text": "독립변수가 64개이다."
+              },
+              {
+                "id": "3",
+                "text": "회귀계수가 0.64이다."
+              },
+              {
+                "id": "4",
+                "text": "해당 데이터에서 종속변수 변동의 약 64%를 모형이 설명한다."
+              }
+            ],
+            "correct": ["4"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-30",
+            "type": "choice",
+            "title": "다른 독립변수를 일정하게 두었을 때, 소득의 회귀계수가 4.2라는 것은?",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "다중회귀 계수는 다른 설명변수가 일정할 때의 예측값 변화로 해석한다.",
+            "options": [
+              {
+                "id": "1",
+                "text": "소득이 1단위 증가하면 예측된 종속변수가 4.2단위 감소한다."
+              },
+              {
+                "id": "2",
+                "text": "소득이 1단위 증가하면 예측된 종속변수가 4.2단위 증가한다."
+              },
+              {
+                "id": "3",
+                "text": "소득과 종속변수의 상관계수가 4.2이다."
+              },
+              {
+                "id": "4",
+                "text": "소득이 0일 때 종속변수의 예측값은 항상 4.2이다."
+              }
+            ],
+            "correct": ["2"],
+            "fields": []
+          },
+          {
+            "id": "bigdata-47",
+            "type": "short",
+            "title": "적합한 회귀식이 `예측 매출액 = 20 + 3×광고비`이다. 매출액과 광고비의 단위는 모두 만 원이다. 광고비 10만 원일 때 예측 매출액을 구하고, 절편과 기울기의 의미를 쓰시오.",
+            "passage": "",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "`20+3×10=50`이므로 예측 매출액은 **50만 원**이다. 절편 20은 광고비가 0일 때 예측 매출액 20만 원을 뜻한다. 기울기 3은 광고비가 1만 원 증가할 때 예측 매출액이 3만 원 증가함을 뜻한다. 실제 매출액이 반드시 이 값과 같다는 의미는 아니다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "예측 매출액(만 원)",
+                "accepted": ["50"],
+                "caseSensitive": false
+              }
+            ]
+          },
+          {
+            "id": "bigdata-48",
+            "type": "short",
+            "title": "절편을 포함한 다중선형회귀 결과가 다음과 같다. 유의수준은 0.05이다.",
+            "passage": "`R²=0.72, 수정 R²=0.69, Prob(F-statistic)=0.003`\n`X1의 계수=2.5, p=0.01 / X2의 계수=-0.8, p=0.20`\n(가) 모형 전체는 통계적으로 유의한가?\n(나) 개별 회귀계수 중 0과 유의하게 다르다고 판단할 것은?\n(다) 수정 R²이 일반 R²과 달리 고려하는 것은?",
+            "material": "",
+            "image": "",
+            "imageAlt": "",
+            "explanation": "(가) 0.003<0.05이므로 모형 전체는 통계적으로 유의하다. 전체 F검정은 절편을 제외한 회귀계수가 모두 0이라는 귀무가설을 검정한다. (나) X1만 유의하다. X2는 p=0.20이므로 이 자료에서 0과 다르다고 판단할 근거가 충분하지 않다. (다) 수정 R²은 독립변수 개수와 표본 크기, 즉 자유도를 고려한다. 변수 추가만으로 설명력이 과대평가되는 문제를 보완한다.",
+            "options": [],
+            "correct": [],
+            "fields": [
+              {
+                "id": "ㄱ",
+                "label": "모형 전체 유의 여부",
+                "accepted": ["유의", "유의하다"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄴ",
+                "label": "유의한 변수",
+                "accepted": ["X1"],
+                "caseSensitive": false
+              },
+              {
+                "id": "ㄷ",
+                "label": "수정 R² 고려 요소",
+                "accepted": ["독립변수 개수와 표본 크기", "자유도"],
+                "caseSensitive": false
+              }
+            ]
+          }
+        ],
+        "references": [],
+        "editor": "최지우",
+        "createdAt": "2026-12-04T01:00:00Z",
+        "summary": "문제집을 처음 만들었어요."
+      }
+    ]
+  }
+]
