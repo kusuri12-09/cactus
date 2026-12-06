@@ -5,7 +5,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'MOA',
-  description: '학생들을 위한 문제집 플랫폼 MOA.',
+  description: '학생들을 위한 문제집 플랫폼',
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
