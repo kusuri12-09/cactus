@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="340 115 850 800" width="850" height="800">
+  <title>Round cactus</title>
+  <defs><clipPath id="body"><circle cx="766" cy="542" r="314"/></clipPath></defs>
+  <circle cx="766" cy="542" r="352" fill="#365b29"/>
+  <circle cx="766" cy="542" r="314" fill="#85bd60"/>
+  <g clip-path="url(#body)" fill="#619c47">
+    <path d="M727 225 C568 405 565 674 700 852 L723 859 C603 670 609 415 752 225Z"/>
+    <path d="M805 225 C964 405 967 674 832 852 L809 859 C929 670 923 415 780 225Z"/>
+  </g>
+  <g fill="none" stroke="#ffdb79" stroke-width="43" stroke-linecap="round">
+    <path d="M768 151V209 M583 195L612 247 M952 195L922 248 M446 318L498 354 M1087 318L1036 356 M376 492L445 508 M1156 492L1087 509 M406 685L465 665 M1127 686L1067 665 M527 839L565 793 M1004 839L967 793"/>
+    <path d="M622 349L657 382 M917 349L878 382 M613 712L649 689 M920 712L884 689"/>
+  </g>
+  <g fill="#422c1d">
+    <ellipse cx="654" cy="515" rx="28" ry="31"/>
+    <ellipse cx="879" cy="517" rx="28" ry="31"/>
+  </g>
+  <g fill="#ffb1a7">
+    <ellipse cx="579" cy="565" rx="39" ry="25"/>
+    <ellipse cx="955" cy="565" rx="39" ry="25"/>
+  </g>
+  <path d="M712 539 Q752 547 774 544 Q764 608 728 611 Q693 613 693 582 Q693 555 712 539Z" fill="#fa9690" stroke="#422c1d" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M712 539 Q766 550 813 539" fill="none" stroke="#422c1d" stroke-width="19" stroke-linecap="round"/>
+</svg>
