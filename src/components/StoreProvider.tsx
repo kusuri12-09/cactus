@@ -1,0 +1,185 @@
+'use client';
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import seed from '@/lib/seed.json';
+import type { AppState, Workbook } from '@/lib/domain';
+import { readState, writeState, setCloudStorageMode, backupLocalState } from '@/lib/storage';
+import { api, saveCloudState, mergeCloudState, type CloudState } from '@/lib/cloud';
+
+const initialState: AppState = {
+  books: seed as Workbook[],
+  attempts: [],
+  user: null,
+  profile: null,
+  votes: {},
+};
+type Action = (current: AppState) => AppState;
+type StoreValue = {
+  state: AppState;
+  update: (action: Action) => void;
+  commit: (action: Action) => Promise<void>;
+  logout: () => Promise<void>;
+  cloud: boolean;
+  ready: boolean;
+  notify: (message: string) => void;
+  saveError: boolean;
+};
+const StoreContext = createContext<StoreValue | null>(null);
+
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState(initialState);
+  const current = useRef(initialState);
+  const persisted = useRef<AppState | null>(null);
+  const [ready, setReady] = useState(false);
+  const [mode, setMode] = useState<'cloud' | 'preview' | null>(null);
+  const [message, setMessage] = useState('');
+  const [saveError, setSaveError] = useState(false);
+  const [connectionError, setConnectionError] = useState('');
+  const [retry, setRetry] = useState(0);
+  const writeQueue = useRef<Promise<void>>(Promise.resolve());
+  const update = useCallback((action: Action) => {
+    const next = action(current.current);
+    current.current = next;
+    setState(next);
+  }, []);
+  const notify = useCallback((value: string) => setMessage(value), []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = state.appearance ?? 'system';
+  }, [state.appearance]);
+  useEffect(() => {
+    let active = true;
+    Promise.all([readState().catch(() => undefined), api<CloudState>('/api/state')])
+      .then(async ([saved, result]) => {
+        if (saved && result.mode === 'cloud')
+          await backupLocalState(saved).catch(() => setSaveError(true));
+        if (!active) return;
+        const next: AppState =
+          result.mode === 'preview'
+            ? (saved ?? initialState)
+            : mergeCloudState(saved, result.state);
+        setCloudStorageMode(result.mode === 'cloud');
+        persisted.current = next;
+        current.current = next;
+        setMode(result.mode);
+        setState(next);
+        setReady(true);
+        setConnectionError('');
+      })
+      .catch(() => {
+        if (active) {
+          setConnectionError('서버에 연결하지 못했어요. 기존 브라우저 기록은 유지됩니다.');
+          setReady(true);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [retry]);
+
+  const persist = useCallback(
+    async (next: AppState) => {
+      if (!persisted.current || !mode) throw new Error('서버 연결을 먼저 확인해주세요.');
+      let localError = false;
+      try {
+        await writeState(next);
+      } catch (error) {
+        if (mode === 'preview') throw error;
+        localError = true;
+      }
+      if (mode === 'cloud') await saveCloudState(persisted.current, next);
+      persisted.current = next;
+      setSaveError(localError);
+    },
+    [mode],
+  );
+
+  const commit = useCallback(
+    async (action: Action) => {
+      const next = action(current.current);
+      const operation = writeQueue.current.catch(() => {}).then(() => persist(next));
+      writeQueue.current = operation;
+      try {
+        await operation;
+        update(action);
+      } catch (error) {
+        setSaveError(true);
+        throw error;
+      }
+    },
+    [persist, update],
+  );
+
+  useEffect(() => {
+    if (!ready || !mode || !persisted.current) return;
+    const operation = writeQueue.current.catch(() => {}).then(() => persist(state));
+    writeQueue.current = operation;
+    void operation.catch((error: unknown) => {
+      setSaveError(true);
+      setMessage(error instanceof Error ? error.message : '기록을 저장하지 못했어요.');
+    });
+  }, [state, ready, mode, persist]);
+
+  const logout = useCallback(async () => {
+    await writeQueue.current;
+    if (mode === 'cloud') await api('/auth/logout', { method: 'POST' });
+    update((value) => ({
+      ...value,
+      user: null,
+      profile: mode === 'cloud' ? null : value.profile,
+      attempts:
+        mode === 'cloud' ? value.attempts.filter((attempt) => !attempt.ownerId) : value.attempts,
+    }));
+    persisted.current = current.current;
+  }, [mode, update]);
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(''), 4500);
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  return (
+    <StoreContext.Provider
+      value={{ state, update, commit, logout, cloud: mode !== 'preview', ready, notify, saveError }}
+    >
+      {connectionError ? (
+        <div className="empty-state">
+          <h1>연결을 확인해주세요</h1>
+          <p role="alert">{connectionError}</p>
+          <button className="button button-outline" onClick={() => setRetry((value) => value + 1)}>
+            다시 연결
+          </button>
+        </div>
+      ) : (
+        children
+      )}
+      {saveError && (
+        <div role="alert" className="storage-error">
+          기록을 저장하지 못했어요. 현재 화면을 유지하고 다시 저장해주세요.
+          <button onClick={() => update((value) => ({ ...value }))}>다시 저장</button>
+        </div>
+      )}
+      {message && (
+        <div role="status" className="toast">
+          {message}
+          <button aria-label="알림 닫기" onClick={() => setMessage('')}>
+            ×
+          </button>
+        </div>
+      )}
+    </StoreContext.Provider>
+  );
+}
+export function useStore() {
+  const store = useContext(StoreContext);
+  if (!store) throw new Error('StoreProvider is required');
+  return store;
+}
