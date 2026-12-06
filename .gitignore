@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+artifacts/
+.taste-skill/inspect/
+supabase/.temp/
+AGENTS.md
