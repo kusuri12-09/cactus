@@ -5,6 +5,23 @@ export const QUESTION_TYPES = {
   blank: '빈칸형',
 } as const;
 export type QuestionType = keyof typeof QUESTION_TYPES;
+export const BLANK_KEYS = [
+  'ㄱ',
+  'ㄴ',
+  'ㄷ',
+  'ㄹ',
+  'ㅁ',
+  'ㅂ',
+  'ㅅ',
+  'ㅇ',
+  'ㅈ',
+  'ㅊ',
+  'ㅋ',
+  'ㅌ',
+  'ㅍ',
+  'ㅎ',
+] as const;
+export const blankTokenPattern = new RegExp(`\\(([${BLANK_KEYS.join('')}])\\)`, 'g');
 export type Answer = Record<string, string[]>;
 export type AnswerField = { id: string; label: string; accepted: string[]; caseSensitive: boolean };
 export type Question = {
@@ -260,14 +277,20 @@ export function validateRevision(revision: Revision) {
       )
         return prefix + '답안 항목별 정답을 입력해주세요.';
       if (question.type === 'blank') {
-        const tokens = [...question.passage.matchAll(/\(([ㄱ-ㅎ])\)/g)].map((match) => match[1]);
+        const tokens = [...question.passage.matchAll(blankTokenPattern)].map((match) => match[1]);
+        const consonantMarkers = [...question.passage.matchAll(/\([ㄱ-ㅎ]+\)/g)];
         if (
           !tokens.length ||
+          consonantMarkers.length !== tokens.length ||
           new Set(tokens).size !== tokens.length ||
           tokens.length !== question.fields.length ||
+          new Set(question.fields.map((field) => field.id)).size !== tokens.length ||
           question.fields.some((field) => !tokens.includes(field.id))
         )
-          return prefix + '지문에 중복 없는 (ㄱ) 형식의 빈칸과 항목별 정답이 필요해요.';
+          return (
+            prefix +
+            '빈칸은 (ㄱ)부터 (ㅎ)까지 기본 자음 14개를 중복 없이 쓰고, 각각 정답을 입력해주세요.'
+          );
       }
     }
   }

@@ -3,6 +3,21 @@ import { importWorkbook, parseWorkbookJson, workbookExample } from './workbook-i
 import { gradeQuestion } from './domain';
 
 describe('workbook JSON import', () => {
+  it('accepts ㅎ and rejects compound or repeated consonant markers', () => {
+    const question = {
+      type: 'blank',
+      title: '빈칸',
+      passage: '(ㅎ)',
+      explanation: '해설',
+      fields: [{ key: 'ㅎ', answers: ['답'] }],
+    };
+    expect(importWorkbook({ questions: [question] }).questions[0].fields[0].id).toBe('ㅎ');
+    for (const marker of ['(ㄲ)', '(ㅎㅎ)', '(ㅎ)']) {
+      expect(() =>
+        importWorkbook({ questions: [{ ...question, passage: '(ㅎ) ' + marker }] }),
+      ).toThrow('빈칸');
+    }
+  });
   it('accepts omitted workbook metadata and rejects a supplied schema version', () => {
     const input = { questions: workbookExample.questions };
     expect(importWorkbook(input).title).toBe('제목 없는 문제집');

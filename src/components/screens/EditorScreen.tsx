@@ -27,6 +27,8 @@ import {
   FILE_EXTENSIONS,
   latest,
   newQuestion,
+  BLANK_KEYS,
+  blankTokenPattern,
   validateRevision,
   validateFiles,
   isSafeLink,
@@ -41,7 +43,7 @@ import { MissingBook } from './LibraryScreens';
 import { requestLogin } from '../PlatformApp';
 import { JsonImport } from '../JsonImport';
 
-const consonants = [...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'];
+const consonants = [...BLANK_KEYS];
 export function EditorScreen({ id }: { id?: string }) {
   const { state, commit, notify } = useStore();
   const router = useRouter();
@@ -590,7 +592,7 @@ export function EditorScreen({ id }: { id?: string }) {
                 maxLength={1000}
                 placeholder={
                   question.type === 'blank'
-                    ? '(ㄱ), (ㄴ) 형식으로 빈칸을 표시해주세요'
+                    ? '(ㄱ)부터 (ㅎ)까지 기본 자음 14개로 표시해주세요'
                     : '긴 설명이나 코드를 입력할 수 있어요'
                 }
                 onChange={(event) => changeQuestion({ passage: event.target.value })}
@@ -604,7 +606,7 @@ export function EditorScreen({ id }: { id?: string }) {
                 onClick={() => {
                   const ids = [
                     ...new Set(
-                      [...question.passage.matchAll(/\(([ㄱ-ㅎ])\)/g)].map((match) => match[1]),
+                      [...question.passage.matchAll(blankTokenPattern)].map((match) => match[1]),
                     ),
                   ];
                   if (!ids.length) {

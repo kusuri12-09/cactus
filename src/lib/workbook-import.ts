@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { newQuestion, validateRevision, type Revision } from './domain';
+import { BLANK_KEYS, newQuestion, validateRevision, type Revision } from './domain';
 
 const text = z.string().trim().min(1).max(256);
 const key = text.max(128).regex(/^[A-Za-z0-9ㄱ-ㅎ_-]+$/);
@@ -43,7 +43,10 @@ export const workbookImportSchema = z.strictObject({
         z.strictObject({
           ...common,
           type: z.literal('blank'),
-          fields: z.array(field).min(1).max(30),
+          fields: z
+            .array(field.extend({ key: z.enum(BLANK_KEYS) }))
+            .min(1)
+            .max(BLANK_KEYS.length),
         }),
       ]),
     )
