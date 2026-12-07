@@ -75,6 +75,7 @@
 }
 .docs-article .rich-text h2 {
   margin-top: 36px;
+  font-size: 1.4rem;
 }
 .docs-shell .docs-toc {
   display: grid;
@@ -93,6 +94,20 @@
 }
 .docs-schema-link {
   margin-top: 24px;
+}
+.docs-article[data-document='mcp'] > .rich-text table:first-of-type :is(th, td):first-child {
+  min-width: 92px;
+  white-space: nowrap;
+}
+.document-editor-slot:not(:empty) {
+  margin-top: 12px;
+}
+.document-editor {
+  display: grid;
+  gap: 12px;
+}
+.document-editor textarea {
+  font-family: monospace;
 }
 .docs-article h2 {
   scroll-margin-top: 24px;
