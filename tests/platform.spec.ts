@@ -312,7 +312,15 @@ test('author formats blank questions and accepts comma-separated answers without
   await expect(page.locator('.question-title strong')).toHaveText('평균');
   await expect(page.locator('.question-passage .katex')).toBeVisible();
   await expect(page.locator('.question-passage pre code')).toBeVisible();
-  await page.getByRole('textbox', { name: 'ㄱ 빈칸 답안' }).fill(' 산술평 균 ');
+  const blankAnswers = page.getByRole('textbox', { name: 'ㄱ 빈칸 답안' });
+  await expect(blankAnswers).toHaveCount(1);
+  for (const blankAnswer of await blankAnswers.all()) {
+    await blankAnswer.fill('');
+    await blankAnswer.pressSequentially('mean');
+    await expect(blankAnswer).toHaveValue('mean');
+    await expect(blankAnswer).toBeFocused();
+  }
+  await blankAnswers.first().fill(' 산술평 균 ');
   await page.getByRole('button', { name: '제출', exact: true }).click();
   await page.getByRole('button', { name: '제출하고 채점하기' }).click();
   await expect(page.locator('.score-circle')).toContainText('100');
@@ -322,6 +330,32 @@ test('author formats blank questions and accepts comma-separated answers without
   await expect(summary.locator('.result-question-number')).toHaveText('1.');
   await expect(summary.locator('small')).toHaveCount(0);
   await expect(page.locator('.explanation-text code')).toHaveText('mean()');
+});
+
+test('short answers keep keyboard focus and persist after reload', async ({ page }) => {
+  await page.goto('/profile');
+  await page.getByRole('button', { name: '로그인하고 시작하기' }).click();
+  await page.getByRole('button', { name: '미리보기로 계속하기' }).click();
+  await page.goto('/new');
+  await page.getByRole('textbox', { name: '문제집 제목' }).fill('단답 입력 확인');
+  await page.getByRole('tab', { name: /문제 만들기/ }).click();
+  await page.getByRole('combobox', { name: '문제 유형' }).selectOption('short');
+  await page.getByRole('textbox', { name: '문제 내용' }).fill('평균을 구하는 함수는?');
+  await page.getByRole('textbox', { name: '허용 정답' }).fill('mean');
+  await page.getByRole('textbox', { name: '해설' }).fill('평균 함수는 mean입니다.');
+  await page.getByRole('button', { name: '문제집 만들기', exact: true }).last().click();
+  await page.getByRole('button', { name: '문제풀기', exact: true }).click();
+  await page.getByRole('button', { name: '문제풀기 시작' }).click();
+  const answer = page.getByPlaceholder('답안을 입력해주세요');
+  await answer.click();
+  await answer.pressSequentially('mean');
+  await expect(answer).toHaveValue('mean');
+  await expect(answer).toBeFocused();
+  const practiceUrl = page.url();
+  await page.getByRole('link', { name: '저장하고 나가기' }).click();
+  await expect(page).toHaveURL(/\/progress$/);
+  await page.goto(practiceUrl);
+  await expect(answer).toHaveValue('mean');
 });
 
 test('profile photo and nickname edit inline without horizontal overflow', async ({ page }) => {

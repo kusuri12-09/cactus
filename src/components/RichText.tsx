@@ -1,13 +1,50 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import Markdown from 'react-markdown';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import Markdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import type { Root } from 'mdast';
 import { visit } from 'unist-util-visit';
 import { CopyableCodeBlock, JsonCode } from './CopyCode';
+
+const RenderContext = createContext<{
+  blank?: (id: string) => ReactNode;
+  inline: boolean;
+  document: boolean;
+}>({ inline: false, document: false });
+
+function BlankLink({ href, children }: { href?: string; children?: ReactNode }) {
+  const { blank, inline } = useContext(RenderContext);
+  const field = /^#moa-blank-(\d+)$/.exec(href ?? '');
+  return blank && field ? (
+    blank(String.fromCharCode(Number(field[1])))
+  ) : inline ? (
+    <span>{children}</span>
+  ) : (
+    <a href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  );
+}
+
+function BlankCode({ children, className }: { children?: ReactNode; className?: string }) {
+  const { blank, document } = useContext(RenderContext);
+  return document && className === 'language-json' && typeof children === 'string' ? (
+    <JsonCode value={children} />
+  ) : (
+    <code className={className}>
+      {blank && typeof children === 'string'
+        ? children
+            .split(/(\([ㄱ-ㅎ]\))/g)
+            .map((part, index) => (
+              <span key={index}>{/^\([ㄱ-ㅎ]\)$/.test(part) ? blank(part[1]) : part}</span>
+            ))
+        : children}
+    </code>
+  );
+}
 
 function remarkBlanks() {
   return (tree: Root) => {
@@ -43,6 +80,24 @@ export function RichText({
   blank?: (id: string) => ReactNode;
   document?: boolean;
 }) {
+  const components = useMemo<Components>(
+    () => ({
+      ...(document
+        ? {
+            h2: ({ children }: { children?: ReactNode }) => (
+              <h2 id={String(children).replace(/\s+/g, '-')}>{children}</h2>
+            ),
+            pre: ({ children }: { children?: ReactNode }) => (
+              <CopyableCodeBlock>{children}</CopyableCodeBlock>
+            ),
+          }
+        : {}),
+      p: ({ children }) => (inline ? <span>{children}</span> : <p>{children}</p>),
+      a: BlankLink,
+      code: BlankCode,
+    }),
+    [inline, document],
+  );
   const content = (
     <Markdown
       remarkPlugins={[remarkGfm, remarkMath, ...(blank ? [remarkBlanks] : [])]}
@@ -74,52 +129,18 @@ export function RichText({
           : undefined
       }
       unwrapDisallowed
-      components={{
-        ...(document
-          ? {
-              h2: ({ children }: { children?: ReactNode }) => (
-                <h2 id={String(children).replace(/\s+/g, '-')}>{children}</h2>
-              ),
-              pre: ({ children }: { children?: ReactNode }) => (
-                <CopyableCodeBlock>{children}</CopyableCodeBlock>
-              ),
-            }
-          : {}),
-        p: ({ children }) => (inline ? <span>{children}</span> : <p>{children}</p>),
-        a: ({ href, children }) => {
-          const field = /^#moa-blank-(\d+)$/.exec(href ?? '');
-          return blank && field ? (
-            blank(String.fromCharCode(Number(field[1])))
-          ) : inline ? (
-            <span>{children}</span>
-          ) : (
-            <a href={href} target="_blank" rel="noreferrer">
-              {children}
-            </a>
-          );
-        },
-        code: ({ children, className }) =>
-          document && className === 'language-json' && typeof children === 'string' ? (
-            <JsonCode value={children} />
-          ) : (
-            <code className={className}>
-              {blank && typeof children === 'string'
-                ? children
-                    .split(/(\([ㄱ-ㅎ]\))/g)
-                    .map((part, index) => (
-                      <span key={index}>{/^\([ㄱ-ㅎ]\)$/.test(part) ? blank(part[1]) : part}</span>
-                    ))
-                : children}
-            </code>
-          ),
-      }}
+      components={components}
     >
       {children}
     </Markdown>
   );
-  return inline ? (
-    <span className="rich-text rich-inline">{content}</span>
-  ) : (
-    <div className="rich-text">{content}</div>
+  return (
+    <RenderContext.Provider value={{ blank, inline, document }}>
+      {inline ? (
+        <span className="rich-text rich-inline">{content}</span>
+      ) : (
+        <div className="rich-text">{content}</div>
+      )}
+    </RenderContext.Provider>
   );
 }
