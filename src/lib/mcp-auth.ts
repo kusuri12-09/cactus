@@ -40,5 +40,5 @@ export async function mcpIdentity(request: Request) {
   const { data, error } = await db.auth.getUser(token);
   if (error || !data.user || data.user.id !== subject)
     throw new ApiError('유효한 사용자 세션이 필요합니다.', 401);
-  return profileForUser(data.user);
+  return { ...(await profileForUser(data.user)), clientId };
 }

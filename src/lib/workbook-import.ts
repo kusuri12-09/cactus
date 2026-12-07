@@ -67,15 +67,19 @@ export const workbookExample = {
   ],
 };
 
+export const workbookUpdateSchema = workbookImportSchema.extend({
+  questions: workbookImportSchema.shape.questions.optional(),
+});
+
 export function importWorkbook(input: unknown, draft?: Revision): Revision {
-  const parsed = workbookImportSchema.safeParse(input);
+  const parsed = (draft ? workbookUpdateSchema : workbookImportSchema).safeParse(input);
   if (!parsed.success)
     throw new Error(
       parsed.error.issues
         .map((issue) => `${issue.path.join('.') || '문제집'}: ${issue.message}`)
         .join('\n'),
     );
-  const data = parsed.data;
+  const data = { ...parsed.data, questions: parsed.data.questions ?? [] };
   const numbers = data.questions.flatMap(({ number }) => (number === undefined ? [] : [number]));
   if (new Set(numbers).size !== numbers.length)
     throw new Error('같은 문제 번호를 두 번 지정할 수 없어요.');
@@ -136,7 +140,10 @@ export function importWorkbook(input: unknown, draft?: Revision): Revision {
     createdAt: '',
     summary: 'JSON으로 문제집을 만들었어요.',
   };
-  const error = validateRevision(revision);
+  const error = validateRevision({
+    ...revision,
+    questions: questions.length ? questions : (draft?.questions ?? []),
+  });
   if (error) throw new Error(error);
   if (!draft) return revision;
   const replacements = new Map(

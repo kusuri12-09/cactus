@@ -9,8 +9,9 @@ import {
 } from '@/lib/workbook-import';
 import { createImportedWorkbook } from '@/lib/create-workbook';
 import { mcpIdentity, mcpResource } from '@/lib/mcp-auth';
-import { latest, type Workbook } from '@/lib/domain';
-import { adminClient, ApiError, cloudConfigured } from '@/lib/supabase/server';
+import { latest } from '@/lib/domain';
+import { ApiError, cloudConfigured } from '@/lib/supabase/server';
+import { getPublicWorkbook, registerWorkbookTools } from '@/lib/mcp-workbook-tools';
 
 export const runtime = 'nodejs';
 function toolResult(value: object) {
@@ -18,14 +19,7 @@ function toolResult(value: object) {
 }
 
 async function readWorkbookQuestions(bookId: string, start: number, limit: number) {
-  const { data, error } = await adminClient()
-    .from('moa_books')
-    .select('data')
-    .eq('id', bookId)
-    .maybeSingle();
-  if (error) throw new ApiError('문제집을 불러오지 못했어요.', 503);
-  const book = data?.data as Workbook | undefined;
-  if (!book || book.deleted) throw new ApiError('공개 문제집을 찾을 수 없어요.', 404);
+  const book = await getPublicWorkbook(bookId);
   const revision = latest(book);
   const { title, number: version, questions } = revision;
   if (start > questions.length) throw new ApiError('시작 문항 번호가 범위를 벗어났어요.');
@@ -35,21 +29,19 @@ async function readWorkbookQuestions(bookId: string, start: number, limit: numbe
     version,
     questionCount: questions.length,
     nextStart: start + limit <= questions.length ? start + limit : null,
-    questions: questions
-      .slice(start - 1, start - 1 + limit)
-      .map((question, index) => ({
-        number: start + index,
-        type: question.type,
-        title: question.title,
-        passage: question.passage,
-        material: question.material,
-        image: question.image ? new URL(question.image, mcpResource()).href : '',
-        imageAlt: question.imageAlt,
-        options: question.options,
-        correct: question.correct,
-        fields: question.fields,
-        explanation: question.explanation,
-      })),
+    questions: questions.slice(start - 1, start - 1 + limit).map((question, index) => ({
+      number: start + index,
+      type: question.type,
+      title: question.title,
+      passage: question.passage,
+      material: question.material,
+      image: question.image ? new URL(question.image, mcpResource()).href : '',
+      imageAlt: question.imageAlt,
+      options: question.options,
+      correct: question.correct,
+      fields: question.fields,
+      explanation: question.explanation,
+    })),
   };
 }
 export async function POST(request: Request) {
@@ -154,6 +146,7 @@ export async function POST(request: Request) {
         }
       },
     );
+    registerWorkbookTools(server, user);
     const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
     await server.connect(transport);
     try {

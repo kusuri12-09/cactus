@@ -189,8 +189,10 @@ function BookCard({ book }: { book: Workbook }) {
 export function DetailScreen({ id }: { id: string }) {
   const { state, commit, notify } = useStore();
   const router = useRouter();
+  const deleteVersion = useSearchParams().get('confirmDelete');
+  const [requestedDeleteVersion, setRequestedDeleteVersion] = useState(deleteVersion);
   const [startOpen, setStartOpen] = useState(false);
-  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(deleteVersion !== null);
   const [tab, setTab] = useState('소개');
   const book = state.books.find((item) => item.id === id && !item.deleted);
   if (!book) return <MissingBook />;
@@ -268,7 +270,13 @@ export function DetailScreen({ id }: { id: string }) {
                   역사
                 </Link>
                 {state.user?.id === book.authorId && (
-                  <button className="danger-text" onClick={() => setDeleteOpen(true)}>
+                  <button
+                    className="danger-text"
+                    onClick={() => {
+                      setRequestedDeleteVersion(null);
+                      setDeleteOpen(true);
+                    }}
+                  >
                     <Trash2 size={16} />
                     문제집 삭제
                   </button>
@@ -387,7 +395,11 @@ export function DetailScreen({ id }: { id: string }) {
       </section>
       <StartModal open={startOpen} onOpenChange={setStartOpen} book={book} />
       <Modal
-        open={deleteOpen}
+        open={
+          deleteOpen &&
+          state.user?.id === book.authorId &&
+          (requestedDeleteVersion === null || requestedDeleteVersion === revision.id)
+        }
         onOpenChange={setDeleteOpen}
         title="이 문제집을 삭제할까요?"
         description={`‘${revision.title}’은 검색과 목록에서 사라져요. 기존 개인 풀이와 결과는 보존되며 새 풀이는 시작할 수 없어요.`}
@@ -402,9 +414,12 @@ export function DetailScreen({ id }: { id: string }) {
               try {
                 await commit((current) => ({
                   ...current,
-                  books: current.books.map((item) =>
-                    item.id === id ? { ...item, deleted: true } : item,
-                  ),
+                  books: current.books.map((item) => {
+                    if (item.id !== id) return item;
+                    if (latest(item).id !== revision.id)
+                      throw new Error('문제집이 변경됐어요. 최신 버전을 확인해주세요.');
+                    return { ...item, deleted: true };
+                  }),
                 }));
                 notify('문제집을 삭제했어요.');
                 router.push('/');
