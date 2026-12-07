@@ -51,6 +51,12 @@ Gemini의 일반 사용자용 Custom apps는 Google이 지역·나이·계정 �
 | --- | --- |
 | `get_workbook_schema` | JSON Schema와 예제 제공 |
 | `read_workbook_questions` | 공개 문제집 최신 버전의 문항·정답·해설 조회 |
+| `list_workbooks` | 공개 문제집 목록과 제목·소개·태그 검색 |
+| `get_workbook_metadata` | 작성자 표시 이름, 인증 여부, 최신 버전, 수정일, 유형별 문항 수 조회 |
+| `update_workbook` | 수정안을 검토한 뒤 새 버전으로 저장 |
+| `delete_workbook` | 최초 작성자에게 MOA 삭제 확인 링크 제공 |
+| `list_my_attempts` | 연결한 계정의 풀이 목록·완료 점수 조회 |
+| `list_my_incorrect_answers` | 선택한 완료 풀이에서 제출한 오답과 당시 정답·해설 조회 |
 | `validate_workbook` | 저장 없이 검증하고 제목·문항 수 제공 |
 | `create_workbook` | 내 계정으로 공개 문제집 생성 |
 
@@ -60,7 +66,13 @@ AI에게 문제집을 요청하면 먼저 규격을 읽고 JSON을 검증하도�
 
 `read_workbook_questions`의 `bookId`는 문제집 주소의 `/books/` 뒤에 있는 값입니다. 예를 들어 `{"bookId":"bigdata","start":1,"limit":10}`은 첫 10문항을 조회합니다. `start`는 1부터 시작하고, `limit`은 기본 20문항이며 한 번에 최대 25문항까지 읽을 수 있습니다. `nextStart`가 있으면 다음 호출의 `start`로 사용하세요.
 
-기존 문제집 수정·삭제, 인증 마크 부여, 개인 풀이·결과 조회 권한은 제공하지 않습니다. 이미지·문서 첨부는 생성 후 웹 제작 화면에서 추가하세요.
+`list_workbooks`의 `query`를 생략하면 공개 목록을 조회합니다. 반환된 `bookId`를 메타데이터·문항 조회에 사용하세요. 목록 도구의 응답에 `nextOffset`이 있으면 다음 호출의 `offset`으로 사용합니다.
+
+`update_workbook`에는 최신 버전 번호 `expectedVersion`, 수정 이유 `summary`, 변경 항목 `changes`를 입력합니다. 예를 들어 `{"bookId":"bigdata","expectedVersion":1,"summary":"태그 정리","changes":{"tags":["빅데이터"]}}`는 태그만 바꿉니다. 문항의 `number`를 지정하면 해당 문항을 교체하고, 생략하면 뒤에 추가합니다. 삭제는 최초 작성자가 반환된 링크에서 직접 확인하며 기존 풀이와 결과는 보존됩니다.
+
+학습 기록을 조회하려면 [AI 연결 관리](/oauth/connections)에서 해당 앱의 **학습 기록 공유 허용**을 누르세요. `list_my_attempts`에서 `attemptId`를 찾은 뒤 `list_my_incorrect_answers`에 전달하면 완료한 풀이의 오답을 볼 수 있습니다. 미응답 문항은 오답 목록에서 제외합니다. 같은 화면에서 언제든 공유를 중단할 수 있습니다.
+
+인증 마크 부여와 파일 업로드는 웹에서 처리하세요.
 
 ## 운영자 연결 설정
 
