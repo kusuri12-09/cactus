@@ -17,12 +17,13 @@ export async function GET() {
     if (!cloudConfigured()) throw new ApiError('Supabase 환경변수를 확인해주세요.', 503);
     const user = await identity();
     const db = adminClient();
-    const [books, attempts, votes] = await Promise.all([
+    const [books, attempts, votes, avatars] = await Promise.all([
       db.from('moa_books').select('data'),
       user
         ? db.from('moa_attempts').select('data').eq('owner_id', user.id)
         : Promise.resolve({ data: [], error: null }),
       db.from('moa_votes').select('book_id,user_id,value'),
+      db.rpc('moa_workbook_author_avatars'),
     ]);
     if (books.error || attempts.error || votes.error)
       throw new ApiError('Supabase 테이블 연결을 확인해주세요.', 503);
@@ -30,6 +31,12 @@ export async function GET() {
     for (const vote of votes.data ?? [])
       voteMap[vote.book_id] = { ...voteMap[vote.book_id], [vote.user_id]: vote.value };
     const state: AppState = {
+      authorAvatars: Object.fromEntries(
+        (avatars.data ?? []).map((row: { author_id: string; avatar: string }) => [
+          row.author_id,
+          row.avatar,
+        ]),
+      ),
       books: (books.data ?? []).map((row) => row.data as Workbook).filter((book) => !book.deleted),
       attempts: (attempts.data ?? []).map((row) => row.data as Attempt),
       user,

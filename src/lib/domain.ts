@@ -90,6 +90,7 @@ export type Attempt = {
   updatedAt: string;
 };
 export type AppState = {
+  authorAvatars?: Record<string, string>;
   appearance?: 'light' | 'dark';
   books: Workbook[];
   attempts: Attempt[];

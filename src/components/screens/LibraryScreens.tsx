@@ -173,7 +173,14 @@ function BookCard({ book }: { book: Workbook }) {
         </div>
         <div className="book-card-footer">
           <span>
-            <Avatar name={book.author} />
+            <Avatar
+              name={book.author}
+              image={
+                state.user?.id === book.authorId
+                  ? state.user.avatar
+                  : state.authorAvatars?.[book.authorId]
+              }
+            />
             {book.author}
           </span>
           <span>
@@ -293,7 +300,14 @@ export function DetailScreen({ id }: { id: string }) {
             ))}
           </div>
           <div className="author-line">
-            <Avatar name={book.author} />
+            <Avatar
+              name={book.author}
+              image={
+                state.user?.id === book.authorId
+                  ? state.user.avatar
+                  : state.authorAvatars?.[book.authorId]
+              }
+            />
             <span>{book.author}</span>
             <span className="muted">{formatDate(revision.createdAt)}</span>
           </div>

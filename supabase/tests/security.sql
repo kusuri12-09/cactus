@@ -21,9 +21,15 @@ begin
   if not public.moa_can_read_image(image_id, actor) or public.moa_can_read_image(image_id, other_actor) or public.moa_can_read_image(image_id, null) then raise exception 'Staged image access exposed'; end if;
   perform public.moa_apply_changes(actor, false, jsonb_build_object('profile', jsonb_build_object('nickname', 'test', 'avatar', '/api/files/' || image_id::text || '?inline=1')));
   if not public.moa_can_read_image(image_id, null) then raise exception 'Published avatar unavailable'; end if;
+  if has_function_privilege('anon', 'public.moa_workbook_author_avatars()', 'EXECUTE')
+    or exists(select 1 from public.moa_workbook_author_avatars() where author_id = actor)
+    then raise exception 'Non-author profile exposed'; end if;
   fixture := (select data from public.moa_books where id = 'bigdata') || jsonb_build_object('id', book_id, 'authorId', actor::text, 'certified', false, 'deleted', false);
   if fixture is null then raise exception 'Run db:seed before db:check'; end if;
   perform public.moa_apply_changes(actor, false, jsonb_build_object('books', jsonb_build_array(jsonb_build_object('id', book_id, 'expected', null, 'data', fixture))));
+  if not exists(select 1 from public.moa_workbook_author_avatars()
+    where author_id = actor and avatar = '/api/files/' || image_id::text || '?inline=1')
+    then raise exception 'Public author avatar unavailable'; end if;
 
   altered := jsonb_set(fixture, array['revisions', (jsonb_array_length(fixture->'revisions')-1)::text, 'references'], jsonb_build_array(jsonb_build_object('id', document_id, 'kind', 'file', 'title', 'note', 'name', 'note.md', 'size', 1, 'url', '')));
   failed := false;
