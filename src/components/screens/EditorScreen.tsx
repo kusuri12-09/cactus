@@ -42,6 +42,7 @@ import { QuestionView } from './PracticeScreens';
 import { MissingBook } from './LibraryScreens';
 import { requestLogin } from '../PlatformApp';
 import { JsonImport } from '../JsonImport';
+import { coverSource } from '@/lib/covers';
 
 const consonants = [...BLANK_KEYS];
 export function EditorScreen({ id }: { id?: string }) {
@@ -440,15 +441,8 @@ export function EditorScreen({ id }: { id?: string }) {
               커버 이미지 <span className="optional">선택</span>
             </h2>
             <label className="upload-area">
-              {draft.cover ? (
-                <img src={draft.cover} alt="커버 미리보기" />
-              ) : (
-                <>
-                  <ImagePlus size={30} strokeWidth={1.3} />
-                  <strong>문제집의 표지를 골라주세요</strong>
-                  <span>이미지 5MB 미만</span>
-                </>
-              )}
+              <img src={coverSource(draft.cover, draft.subject)} alt="커버 미리보기" />
+              <span>클릭하여 이미지 변경 · 5MB 미만</span>
               <input
                 className="sr-only"
                 type="file"

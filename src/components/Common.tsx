@@ -14,6 +14,7 @@ import { useEffect, useId, useRef } from 'react';
 import { readFile } from '@/lib/storage';
 import { useStore } from './StoreProvider';
 import type { Reference, Revision } from '@/lib/domain';
+import { coverSource } from '@/lib/covers';
 
 export function Verified() {
   const id = useId();
@@ -132,8 +133,7 @@ export function Cover({ revision, compact = false }: { revision: Revision; compa
   return (
     <div className={`book-cover cover-${revision.subject} ${compact ? 'cover-compact' : ''}`}>
       <img
-        className={revision.cover ? undefined : 'default-cover'}
-        src={revision.cover || '/cactus.svg'}
+        src={coverSource(revision.cover, revision.subject)}
         alt={`${revision.title} 표지`}
       />
     </div>

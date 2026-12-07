@@ -986,11 +986,6 @@ summary::-webkit-details-marker {
   height: 100%;
   object-fit: cover;
 }
-.book-cover > img.default-cover {
-  object-fit: contain;
-  padding: 24px;
-  background: var(--surface);
-}
 .cover-rule {
   position: absolute;
   left: 12px;
