@@ -400,6 +400,16 @@ test('profile photo and nickname edit inline without horizontal overflow', async
     ),
   });
   await expect(page.locator('.profile-avatar-edit img')).toHaveAttribute('src', /^data:image/);
+  const avatarControl = page.locator('.profile-avatar-edit');
+  const controlBounds = (await avatarControl.boundingBox())!;
+  const imageBounds = (await avatarControl.locator('.avatar').boundingBox())!;
+  const iconBounds = (await page.locator('.avatar-edit-icon').boundingBox())!;
+  expect(controlBounds.width).toBe(imageBounds.width);
+  expect(controlBounds.height).toBe(imageBounds.height);
+  expect(iconBounds.width).toBe(iconBounds.height);
+  await page.getByLabel('프로필 사진 변경', { exact: true }).press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(avatarControl).toHaveCSS('outline-style', 'solid');
   await page.reload();
   await expect(page.locator('.profile-name h1')).toHaveText(nickname);
   await expect(page.locator('.profile-avatar-edit img')).toHaveAttribute('src', /^data:image/);

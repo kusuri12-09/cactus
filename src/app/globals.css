@@ -4938,23 +4938,28 @@ select:focus {
   gap: 16px;
 }
 .profile-avatar-edit {
+  display: inline-flex;
   position: relative;
   flex-shrink: 0;
   cursor: pointer;
   border-radius: 50%;
 }
-.profile-avatar-edit:focus-within {
+.profile-avatar-edit:has(:focus-visible) {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
 .avatar-edit-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   position: absolute;
   bottom: 0;
   right: 0;
   background: var(--raised);
   border: 1px solid var(--border);
   border-radius: 50%;
-  padding: 4px;
+  padding: 0;
 }
 .profile-summary .profile-identity {
   min-width: 0;
