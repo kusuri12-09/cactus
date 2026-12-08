@@ -35,6 +35,7 @@ import {
 } from '../Common';
 import {
   latest,
+  workbookAuthor,
   searchBooks,
   QUESTION_TYPES,
   getScore,
@@ -174,14 +175,14 @@ function BookCard({ book }: { book: Workbook }) {
         <div className="book-card-footer">
           <span>
             <Avatar
-              name={book.author}
+              name={workbookAuthor(book, state)}
               image={
                 state.user?.id === book.authorId
                   ? state.user.avatar
                   : state.authorAvatars?.[book.authorId]
               }
             />
-            {book.author}
+            {workbookAuthor(book, state)}
           </span>
           <span>
             <ThumbsUp size={14} />
@@ -301,14 +302,14 @@ export function DetailScreen({ id }: { id: string }) {
           </div>
           <div className="author-line">
             <Avatar
-              name={book.author}
+              name={workbookAuthor(book, state)}
               image={
                 state.user?.id === book.authorId
                   ? state.user.avatar
                   : state.authorAvatars?.[book.authorId]
               }
             />
-            <span>{book.author}</span>
+            <span>{workbookAuthor(book, state)}</span>
             <span className="muted">{formatDate(revision.createdAt)}</span>
           </div>
           <div className={ongoing ? 'detail-actions detail-actions-resume' : 'detail-actions'}>

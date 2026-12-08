@@ -1,6 +1,7 @@
 import { changeSchema } from '@/lib/cloud-schema';
 import { prepareAttempt, prepareBook } from '@/lib/cloud-policy';
 import { latest, type AppState, type Attempt, type Workbook } from '@/lib/domain';
+import { getAuthorNames } from '@/lib/workbook-authors';
 import {
   adminClient,
   apiFailure,
@@ -31,6 +32,9 @@ export async function GET() {
     for (const vote of votes.data ?? [])
       voteMap[vote.book_id] = { ...voteMap[vote.book_id], [vote.user_id]: vote.value };
     const state: AppState = {
+      authorNames: await getAuthorNames(
+        (books.data ?? []).map((row) => row.data as Workbook).filter((book) => !book.deleted),
+      ),
       authorAvatars: Object.fromEntries(
         (avatars.data ?? []).map((row: { author_id: string; avatar: string }) => [
           row.author_id,

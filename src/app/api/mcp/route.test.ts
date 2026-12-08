@@ -1,4 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest';
+vi.mock('@/lib/workbook-authors', () => ({ getAuthorNames: async () => ({}) }));
 const mocks = vi.hoisted(() => ({
   identity: vi.fn(),
   create: vi.fn(),

@@ -94,6 +94,7 @@ export type Attempt = {
 };
 export type AppState = {
   authorAvatars?: Record<string, string>;
+  authorNames?: Record<string, string>;
   appearance?: 'light' | 'dark';
   books: Workbook[];
   attempts: Attempt[];
@@ -131,6 +132,11 @@ export const IMAGE_EXTENSIONS = ['jpg', 'png', 'webp', 'jpeg', 'svg'];
 
 export function latest(book: Workbook) {
   return book.revisions[book.revisions.length - 1];
+}
+export function workbookAuthor(book: Workbook, state: Pick<AppState, 'user' | 'authorNames'>) {
+  return state.user?.id === book.authorId
+    ? state.user.nickname
+    : (state.authorNames?.[book.authorId] ?? book.author);
 }
 export function newQuestion(type: QuestionType = 'ox'): Question {
   return {

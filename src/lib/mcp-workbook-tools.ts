@@ -15,6 +15,7 @@ import {
 import { mcpResource } from './mcp-auth';
 import { adminClient, ApiError } from './supabase/server';
 import { importWorkbook, workbookUpdateSchema } from './workbook-import';
+import { getAuthorNames } from './workbook-authors';
 
 const bookId = z.string().trim().min(1).max(128);
 const paging = {
@@ -39,14 +40,15 @@ export async function getPublicWorkbook(id: string) {
   return book;
 }
 
-function metadata(book: Workbook) {
+async function metadata(book: Workbook) {
+  const names = await getAuthorNames([book]);
   const revision = latest(book);
   return {
     bookId: book.id,
     title: revision.title,
     description: revision.description,
     tags: revision.tags,
-    author: book.author,
+    author: names[book.authorId] ?? book.author,
     certified: book.certified,
     version: revision.number,
     updatedAt: revision.createdAt,

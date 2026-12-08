@@ -61,7 +61,15 @@ test('JSON imports only after validation and explicit review, then publishes', a
   await expect(
     page.getByRole('heading', { name: workbookExample.title, exact: true }),
   ).toBeVisible();
+  const bookUrl = page.url();
+  await page.goto('/profile');
+  await page.getByRole('button', { name: '닉네임 수정' }).click();
+  await page.getByRole('textbox', { name: '닉네임', exact: true }).fill('바뀐 작성자');
+  await page.getByRole('button', { name: '저장', exact: true }).click();
+  await page.goto(bookUrl);
+  await expect(page.locator('.author-line')).toContainText('바뀐 작성자');
   await page.reload();
+  await expect(page.locator('.author-line')).toContainText('바뀐 작성자');
   await expect(
     page.getByRole('heading', { name: workbookExample.title, exact: true }),
   ).toBeVisible();

@@ -8,10 +8,21 @@ import {
   selectQuestions,
   validateFiles,
   validateRevision,
+  workbookAuthor,
   type Workbook,
 } from './domain';
 
 describe('grading', () => {
+  it('uses the current author profile while preserving the workbook snapshot as a fallback', () => {
+    const book = { ...seed[0], authorId: 'owner', author: '이전 이름' } as Workbook;
+    const user = { id: 'owner', nickname: '바뀐 이름', avatar: '', email: '', isAdmin: false };
+    expect(workbookAuthor(book, { user })).toBe('바뀐 이름');
+    expect(workbookAuthor(book, { user: null, authorNames: { owner: '공개 이름' } })).toBe(
+      '공개 이름',
+    );
+    expect(workbookAuthor(book, { user: null })).toBe('이전 이름');
+    expect(book.author).toBe('이전 이름');
+  });
   it('requires the exact multi-select set and rejects extra choices', () => {
     const question = { ...newQuestion('choice'), correct: ['a', 'b'] };
     expect(gradeQuestion(question, { selection: ['b', 'a'] })).toBe(true);
