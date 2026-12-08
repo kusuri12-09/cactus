@@ -1,7 +1,7 @@
 import { changeSchema } from '@/lib/cloud-schema';
 import { prepareAttempt, prepareBook } from '@/lib/cloud-policy';
-import { latest, type AppState, type Attempt, type Workbook } from '@/lib/domain';
-import { getAuthorNames } from '@/lib/workbook-authors';
+import { latest, type AppState, type Workbook } from '@/lib/domain';
+import seed from '@/lib/seed.json';
 import {
   adminClient,
   apiFailure,
@@ -13,41 +13,44 @@ import {
 
 export async function GET() {
   if (process.env.MOA_PREVIEW_MODE === 'true')
-    return Response.json({ mode: 'preview' }, { headers: { 'Cache-Control': 'no-store' } });
+    return Response.json(
+      {
+        mode: 'preview',
+        state: { books: seed, attempts: [], user: null, profile: null, votes: {} },
+      },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
   try {
     if (!cloudConfigured()) throw new ApiError('Supabase 환경변수를 확인해주세요.', 503);
     const user = await identity();
     const db = adminClient();
-    const [books, attempts, votes, avatars] = await Promise.all([
-      db.from('moa_books').select('data'),
-      user
-        ? db.from('moa_attempts').select('data').eq('owner_id', user.id)
-        : Promise.resolve({ data: [], error: null }),
+    const [votes, avatars] = await Promise.all([
       db.from('moa_votes').select('book_id,user_id,value'),
       db.rpc('moa_workbook_author_avatars'),
     ]);
-    if (books.error || attempts.error || votes.error)
-      throw new ApiError('Supabase 테이블 연결을 확인해주세요.', 503);
+    if (votes.error || avatars.error) throw new ApiError('사용자 정보를 불러오지 못했어요.', 503);
     const voteMap: AppState['votes'] = {};
     for (const vote of votes.data ?? [])
       voteMap[vote.book_id] = { ...voteMap[vote.book_id], [vote.user_id]: vote.value };
-    const state: AppState = {
-      authorNames: await getAuthorNames(
-        (books.data ?? []).map((row) => row.data as Workbook).filter((book) => !book.deleted),
-      ),
-      authorAvatars: Object.fromEntries(
-        (avatars.data ?? []).map((row: { author_id: string; avatar: string }) => [
-          row.author_id,
-          row.avatar,
-        ]),
-      ),
-      books: (books.data ?? []).map((row) => row.data as Workbook).filter((book) => !book.deleted),
-      attempts: (attempts.data ?? []).map((row) => row.data as Attempt),
-      user,
-      profile: user,
-      votes: voteMap,
-    };
-    return Response.json({ mode: 'cloud', state }, { headers: { 'Cache-Control': 'no-store' } });
+    return Response.json(
+      {
+        mode: 'cloud',
+        state: {
+          books: [],
+          attempts: [],
+          user,
+          profile: user,
+          votes: voteMap,
+          authorAvatars: Object.fromEntries(
+            (avatars.data ?? []).map((row: { author_id: string; avatar: string }) => [
+              row.author_id,
+              row.avatar,
+            ]),
+          ),
+        },
+      },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
   } catch (error) {
     return apiFailure(error);
   }
@@ -103,7 +106,18 @@ export async function POST(request: Request) {
         (savedBook.data?.data as Workbook | undefined);
       if (!book) throw new ApiError('문제집을 찾을 수 없어요.', 404);
       try {
-        const attempt = prepareAttempt(oldAttempt.data?.data ?? null, change.attempt, book, user);
+        const { revisionId, ...submission } =
+          'revisionId' in change.attempt
+            ? change.attempt
+            : { ...change.attempt, revisionId: change.attempt.revision.id };
+        const revision = book.revisions.find((r) => r.id === revisionId);
+        if (!revision) throw new Error('문제집 버전을 찾을 수 없어요.');
+        const attempt = prepareAttempt(
+          oldAttempt.data?.data ?? null,
+          { ...submission, revision },
+          book,
+          user,
+        );
         attempts.push({
           id: attempt.id,
           expectedUpdatedAt: change.expectedUpdatedAt,
