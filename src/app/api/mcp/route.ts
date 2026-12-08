@@ -12,13 +12,19 @@ import { mcpIdentity, mcpResource } from '@/lib/mcp-auth';
 import { latest } from '@/lib/domain';
 import { ApiError, cloudConfigured } from '@/lib/supabase/server';
 import { getPublicWorkbook, registerWorkbookTools } from '@/lib/mcp-workbook-tools';
+import { publicQuestion } from '@/lib/public-data';
 
 export const runtime = 'nodejs';
 function toolResult(value: object) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(value) }] };
 }
 
-async function readWorkbookQuestions(bookId: string, start: number, limit: number) {
+async function readWorkbookQuestions(
+  bookId: string,
+  start: number,
+  limit: number,
+  forEditing: boolean,
+) {
   const book = await getPublicWorkbook(bookId);
   const revision = latest(book);
   const { title, number: version, questions } = revision;
@@ -38,9 +44,11 @@ async function readWorkbookQuestions(bookId: string, start: number, limit: numbe
       image: question.image ? new URL(question.image, mcpResource()).href : '',
       imageAlt: question.imageAlt,
       options: question.options,
-      correct: question.correct,
-      fields: question.fields,
-      explanation: question.explanation,
+      fields: publicQuestion(question).fields,
+      multiple: question.type === 'choice' && question.correct.length > 1,
+      ...(forEditing
+        ? { correct: question.correct, fields: question.fields, explanation: question.explanation }
+        : {}),
       tableStyle: question.tableStyle,
     })),
   };
@@ -126,17 +134,18 @@ export async function POST(request: Request) {
       'read_workbook_questions',
       {
         description:
-          '공개 문제집 최신 버전의 문항, 정답, 해설을 읽습니다. 문제집 상세 주소 /books/ 뒤의 값이 bookId이며, start는 1부터 시작하는 문항 번호입니다. 남은 문항은 nextStart로 조회하세요.',
+          '공개 문제집 최신 버전의 문제만 읽습니다. 공동 편집을 위해 정답이 필요하면 forEditing을 true로 명시하세요. 일반 조회에서는 정답·해설을 제외합니다. start는 1부터 시작하는 문항 번호이며 남은 문항은 nextStart로 조회하세요.',
         inputSchema: z.object({
           bookId: z.string().trim().min(1).max(128),
           start: z.number().int().min(1).max(100).default(1),
           limit: z.number().int().min(1).max(25).default(20),
+          forEditing: z.boolean().default(false),
         }),
         annotations: { readOnlyHint: true, openWorldHint: false },
       },
-      async ({ bookId, start, limit }) => {
+      async ({ bookId, start, limit, forEditing }) => {
         try {
-          return toolResult(await readWorkbookQuestions(bookId, start, limit));
+          return toolResult(await readWorkbookQuestions(bookId, start, limit, forEditing));
         } catch (error) {
           return {
             ...toolResult({

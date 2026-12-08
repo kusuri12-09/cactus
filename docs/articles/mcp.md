@@ -50,7 +50,7 @@ Gemini의 일반 사용자용 Custom apps는 Google이 지역·나이·계정 �
 | 도구 | 동작 |
 | --- | --- |
 | `get_workbook_schema` | JSON Schema와 예제 제공 |
-| `read_workbook_questions` | 공개 문제집 최신 버전의 문항·정답·해설 조회 |
+| `read_workbook_questions` | 기본은 정답·해설 없는 문제 조회. 공동 편집 시 `forEditing: true`를 명시하면 정답 열람 |
 | `list_workbooks` | 공개 문제집 목록과 제목·소개·태그 검색 |
 | `get_workbook_metadata` | 작성자 표시 이름, 인증 여부, 최신 버전, 수정일, 유형별 문항 수 조회 |
 | `update_workbook` | 수정안을 검토한 뒤 새 버전으로 저장 |

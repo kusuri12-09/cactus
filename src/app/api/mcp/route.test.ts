@@ -189,7 +189,7 @@ it('blocks private reads without app permission and reads only the signed-in own
   ]);
 });
 
-it('reads the latest public revision with question positions, answers and pagination', async () => {
+it('reads public questions with pagination without revealing answers or explanations', async () => {
   const old = importWorkbook(workbookExample);
   const latest = {
     ...old,
@@ -212,13 +212,20 @@ it('reads the latest public revision with question positions, answers and pagina
       {
         number: 2,
         title: '두 번째 문항',
-        correct: ['O'],
-        explanation: old.questions[0].explanation,
         image: 'https://moa.example/api/files/example?inline=1',
       },
     ],
   });
   expect(page.questions[0]).not.toHaveProperty('id');
+  expect(page.questions[0]).not.toHaveProperty('correct');
+  expect(page.questions[0]).not.toHaveProperty('explanation');
+  const editing = await (
+    await readQuestions({ bookId: 'bigdata', start: 2, limit: 1, forEditing: true })
+  ).json();
+  expect(JSON.parse(editing.result.content[0].text).questions[0]).toMatchObject({
+    correct: ['O'],
+    explanation: old.questions[0].explanation,
+  });
   const last = await (await readQuestions({ bookId: 'bigdata', start: page.nextStart })).json();
   expect(JSON.parse(last.result.content[0].text).nextStart).toBeNull();
   const outside = await (await readQuestions({ bookId: 'bigdata', start: 4 })).json();
