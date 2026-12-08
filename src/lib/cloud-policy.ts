@@ -1,5 +1,12 @@
 import { isDeepStrictEqual } from 'node:util';
-import { latest, validateRevision, type Attempt, type Profile, type Workbook } from './domain';
+import {
+  getScore,
+  latest,
+  validateRevision,
+  type Attempt,
+  type Profile,
+  type Workbook,
+} from './domain';
 
 export function prepareBook(
   previous: Workbook | null,
@@ -86,8 +93,8 @@ export function prepareAttempt(
     previous &&
     previous.revision.id === incoming.revision.id &&
     isDeepStrictEqual(
-      { ...previous, revision: incoming.revision },
-      { ...incoming, ownerId: user.id },
+      { ...previous, revision: incoming.revision, score: undefined },
+      { ...incoming, ownerId: user.id, score: undefined },
     )
   )
     return previous;
@@ -146,5 +153,10 @@ export function prepareAttempt(
     )
       throw new Error('입력한 답안을 확인해주세요.');
   }
-  return { ...incoming, ownerId: user.id, revision };
+  return {
+    ...incoming,
+    ownerId: user.id,
+    revision,
+    ...(incoming.completed ? { score: getScore({ ...incoming, revision, summary: false }) } : {}),
+  };
 }

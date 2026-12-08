@@ -39,6 +39,7 @@ export type Question = {
   correct: string[];
   fields: AnswerField[];
   tableStyle?: TableStyle;
+  multiple?: boolean;
 };
 export type Reference = {
   id: string;
@@ -49,6 +50,8 @@ export type Reference = {
   name: string;
 };
 export type Revision = {
+  questionCount?: number;
+  questionTypes?: Partial<Record<QuestionType, number>>;
   id: string;
   number: number;
   title: string;
@@ -64,6 +67,7 @@ export type Revision = {
   rollbackFrom?: number;
 };
 export type Workbook = {
+  content?: 'metadata' | 'questions' | 'editor';
   id: string;
   authorId: string;
   author: string;
@@ -79,6 +83,9 @@ export type Profile = {
   isAdmin: boolean;
 };
 export type Attempt = {
+  score?: { correct: number; total: number; unanswered: number; percent: number };
+  answeredCount?: number;
+  summary?: boolean;
   id: string;
   ownerId: string | null;
   workbookId: string;
@@ -93,6 +100,8 @@ export type Attempt = {
   updatedAt: string;
 };
 export type AppState = {
+  ownCatalogFor?: string;
+  catalog?: { ids: string[]; total: number; page: number; query: string; sort: string };
   authorAvatars?: Record<string, string>;
   authorNames?: Record<string, string>;
   appearance?: 'light' | 'dark';
@@ -132,6 +141,15 @@ export const IMAGE_EXTENSIONS = ['jpg', 'png', 'webp', 'jpeg', 'svg'];
 
 export function latest(book: Workbook) {
   return book.revisions[book.revisions.length - 1];
+}
+export function questionCount(revision: Revision) {
+  return revision.questionCount ?? revision.questions.length;
+}
+export function questionTypeCount(revision: Revision, type: QuestionType) {
+  return (
+    revision.questionTypes?.[type] ??
+    revision.questions.filter((question) => question.type === type).length
+  );
 }
 export function workbookAuthor(book: Workbook, state: Pick<AppState, 'user' | 'authorNames'>) {
   return state.user?.id === book.authorId
@@ -197,6 +215,15 @@ export function getAttemptQuestions(attempt: Attempt) {
     .filter((question): question is Question => !!question);
 }
 export function getScore(attempt: Attempt) {
+  if (attempt.summary)
+    return (
+      attempt.score ?? {
+        correct: 0,
+        total: attempt.questionIds.length,
+        unanswered: attempt.questionIds.length - (attempt.answeredCount ?? 0),
+        percent: 0,
+      }
+    );
   const questions = getAttemptQuestions(attempt);
   const correct = questions.filter((question) =>
     gradeQuestion(question, attempt.answers[question.id]),

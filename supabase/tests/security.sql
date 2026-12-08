@@ -26,6 +26,12 @@ begin
     then raise exception 'Non-author profile exposed'; end if;
   fixture := (select data from public.moa_books where id = 'bigdata') || jsonb_build_object('id', book_id, 'authorId', actor::text, 'certified', false, 'deleted', false);
   if fixture is null then raise exception 'Run db:seed before db:check'; end if;
+  if public.moa_revision_metadata(fixture->'revisions'->-1) ? 'questions'
+    or (public.moa_revision_metadata(fixture->'revisions'->-1)->>'questionCount')::integer <> jsonb_array_length(fixture->'revisions'->-1->'questions')
+    then raise exception 'Revision metadata contains questions or has incorrect counts'; end if;
+  if has_function_privilege('anon', 'public.moa_book_catalog(text,text,integer,integer)', 'EXECUTE')
+    or has_function_privilege('authenticated', 'public.moa_attempt_index(uuid)', 'EXECUTE')
+    then raise exception 'Internal lazy loading functions exposed'; end if;
   perform public.moa_apply_changes(actor, false, jsonb_build_object('books', jsonb_build_array(jsonb_build_object('id', book_id, 'expected', null, 'data', fixture))));
   if not exists(select 1 from public.moa_workbook_author_avatars()
     where author_id = actor and avatar = '/api/files/' || image_id::text || '?inline=1')
