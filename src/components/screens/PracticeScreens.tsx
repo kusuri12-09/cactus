@@ -28,6 +28,8 @@ import {
   getScore,
   hasAnswer,
   selectQuestions,
+  questionCount,
+  questionTypeCount,
   type Answer,
   type Attempt,
   type Question,
@@ -35,6 +37,8 @@ import {
   type Workbook,
 } from '@/lib/domain';
 import { RichText } from '../RichText';
+import { api } from '@/lib/cloud';
+import { hydrateBook } from '@/lib/public-data';
 
 export function StartModal({
   open,
@@ -45,26 +49,42 @@ export function StartModal({
   onOpenChange: (open: boolean) => void;
   book: Workbook;
 }) {
-  const { state, update, notify } = useStore();
+  const { state, update, notify, cloud } = useStore();
   const router = useRouter();
   const [mode, setMode] = useState<'instant' | 'batch'>('batch');
   const [types, setTypes] = useState<QuestionType[]>(['ox', 'choice', 'short', 'blank']);
   const [count, setCount] = useState('all');
+  const [starting, setStarting] = useState(false);
   const revision = latest(book);
-  const eligible = revision.questions.filter((question) => types.includes(question.type));
-  function start() {
+  const eligible = types.reduce((sum, type) => sum + questionTypeCount(revision, type), 0);
+  async function start() {
+    setStarting(true);
     try {
+      const source = cloud
+        ? hydrateBook(
+            (
+              await api<{ book: Workbook }>(
+                `/api/books/${encodeURIComponent(book.id)}?view=questions`,
+              )
+            ).book,
+          )
+        : book;
+      const selectedRevision = latest(source);
+      const ids = selectQuestions(
+        selectedRevision.questions,
+        types,
+        count === 'all' ? eligible : Number(count),
+      );
       const now = new Date().toISOString();
       const attempt: Attempt = {
         id: crypto.randomUUID(),
         ownerId: state.user?.id ?? null,
         workbookId: book.id,
-        revision: structuredClone(revision),
-        questionIds: selectQuestions(
-          revision.questions,
-          types,
-          count === 'all' ? eligible.length : Number(count),
-        ),
+        revision: {
+          ...selectedRevision,
+          questions: selectedRevision.questions.filter((q) => ids.includes(q.id)),
+        },
+        questionIds: ids,
         answers: {},
         checked: [],
         mode,
@@ -78,6 +98,8 @@ export function StartModal({
       router.push(`/practice/${attempt.id}`);
     } catch (error) {
       notify((error as Error).message);
+    } finally {
+      setStarting(false);
     }
   }
   return (
@@ -91,7 +113,7 @@ export function StartModal({
         <BookOpen size={21} />
         <span>
           {revision.title}
-          <small>총 {revision.questions.length}문항</small>
+          <small>총 {questionCount(revision)}문항</small>
         </span>
       </div>
       <fieldset className="setting-fieldset">
@@ -124,9 +146,7 @@ export function StartModal({
         <legend>문제 유형</legend>
         <div className="type-chips">
           {Object.entries(QUESTION_TYPES).map(([type, label]) => {
-            const available = revision.questions.filter(
-              (question) => question.type === type,
-            ).length;
+            const available = questionTypeCount(revision, type as QuestionType);
             return available ? (
               <label
                 key={type}
@@ -157,10 +177,10 @@ export function StartModal({
           <input
             type="number"
             min={1}
-            max={eligible.length}
+            max={eligible}
             step={1}
             disabled={count === 'all'}
-            value={count === 'all' ? eligible.length : count}
+            value={count === 'all' ? eligible : count}
             onChange={(event) => setCount(event.target.value)}
           />
         </label>
@@ -169,13 +189,13 @@ export function StartModal({
             type="checkbox"
             checked={count === 'all'}
             onChange={(event) =>
-              setCount(event.target.checked ? 'all' : String(Math.min(10, eligible.length)))
+              setCount(event.target.checked ? 'all' : String(Math.min(10, eligible)))
             }
           />
           모든 문항
         </label>
       </div>
-      {!eligible.length && (
+      {!eligible && (
         <p role="alert" className="error-text">
           출제할 문제 유형을 하나 이상 선택해주세요.
         </p>
@@ -183,11 +203,10 @@ export function StartModal({
       <Button
         className="full-width"
         disabled={
-          !eligible.length ||
+          starting ||
+          !eligible ||
           (count !== 'all' &&
-            (!Number.isInteger(Number(count)) ||
-              Number(count) < 1 ||
-              Number(count) > eligible.length))
+            (!Number.isInteger(Number(count)) || Number(count) < 1 || Number(count) > eligible))
         }
         onClick={start}
       >
@@ -262,7 +281,7 @@ function AnswerInput({
                 onChange({
                   selection: checked
                     ? (answer.selection ?? []).filter((value) => value !== option.id)
-                    : question.correct.length > 1
+                    : (question.multiple ?? question.correct.length > 1)
                       ? [...(answer.selection ?? []), option.id]
                       : [option.id],
                 })
@@ -317,7 +336,7 @@ export function QuestionView({
     <>
       <div className="inline-meta">
         <span className="badge">{QUESTION_TYPES[question.type]}</span>
-        {question.type === 'choice' && question.correct.length > 1 && (
+        {question.type === 'choice' && (question.multiple ?? question.correct.length > 1) && (
           <span className="badge">복수선택</span>
         )}
       </div>
@@ -412,7 +431,8 @@ function CompletedAttemptRedirect({ id }: { id: string }) {
 }
 
 export function PracticeScreen({ id }: { id: string }) {
-  const { state, update, saveError, cloud } = useStore();
+  const { state, update, saveError, cloud, notify } = useStore();
+  const [grading, setGrading] = useState(false);
   const [submitOpen, setSubmitOpen] = useState(false);
   const [checkEmptyOpen, setCheckEmptyOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
@@ -475,13 +495,50 @@ export function PracticeScreen({ id }: { id: string }) {
       ),
     }));
   }
+  async function grade(ids: string[], complete: boolean) {
+    if (grading) return;
+    setGrading(true);
+    try {
+      const results = cloud
+        ? (
+            await api<{ results: { question: Question; correct: boolean }[] }>('/api/grade', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                bookId: attempt!.workbookId,
+                revisionId: attempt!.revision.id,
+                questionIds: ids,
+                answers: attempt!.answers,
+              }),
+            })
+          ).results
+        : [];
+      change({
+        revision: {
+          ...attempt!.revision,
+          questions: attempt!.revision.questions.map(
+            (q) => results.find((r) => r.question.id === q.id)?.question ?? q,
+          ),
+        },
+        checked: [...new Set([...attempt!.checked, ...ids])],
+        completed: complete,
+      });
+      setCheckEmptyOpen(false);
+      setSubmitOpen(false);
+    } catch (error) {
+      notify(error instanceof Error ? error.message : '채점하지 못했어요.', 'error');
+    } finally {
+      setGrading(false);
+    }
+  }
   function check() {
-    change({ checked: [...new Set([...attempt!.checked, question.id])] });
-    setCheckEmptyOpen(false);
+    void grade([question.id], false);
   }
   function finish() {
-    change({ completed: true, checked: questions.map((item) => item.id) });
-    setSubmitOpen(false);
+    void grade(
+      questions.map((item) => item.id),
+      true,
+    );
   }
   function jump(index: number) {
     change({ current: index });
@@ -560,7 +617,7 @@ export function PracticeScreen({ id }: { id: string }) {
             <QuestionView
               question={question}
               answer={attempt.answers[question.id] ?? {}}
-              disabled={isChecked}
+              disabled={isChecked || grading}
               onChange={(answer) =>
                 change({ answers: { ...attempt.answers, [question.id]: answer } })
               }
@@ -580,11 +637,12 @@ export function PracticeScreen({ id }: { id: string }) {
               <div>
                 {attempt.mode === 'instant' && !isChecked ? (
                   <Button
+                    disabled={grading}
                     onClick={() =>
                       hasAnswer(attempt.answers[question.id]) ? check() : setCheckEmptyOpen(true)
                     }
                   >
-                    확인
+                    {grading ? '채점 중…' : '확인'}
                     <Check size={16} />
                   </Button>
                 ) : attempt.current < questions.length - 1 ? (
@@ -651,7 +709,9 @@ export function PracticeScreen({ id }: { id: string }) {
           <Button variant="outline" onClick={() => setSubmitOpen(false)}>
             돌아가기
           </Button>
-          <Button onClick={finish}>제출하고 채점하기</Button>
+          <Button onClick={finish} disabled={grading}>
+            {grading ? '채점 중…' : '제출하고 채점하기'}
+          </Button>
         </div>
       </Modal>
       <Modal
@@ -664,7 +724,9 @@ export function PracticeScreen({ id }: { id: string }) {
           <Button variant="outline" onClick={() => setCheckEmptyOpen(false)}>
             답안 작성하기
           </Button>
-          <Button onClick={check}>확인</Button>
+          <Button onClick={check} disabled={grading}>
+            확인
+          </Button>
         </div>
       </Modal>
       <Modal open={referenceOpen} onOpenChange={setReferenceOpen} title="참고자료">

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { AppState } from '../src/lib/domain';
+import seed from '../src/lib/seed.json' with { type: 'json' };
 
 test('theme choice persists and reaches the login dialog', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
@@ -204,7 +205,7 @@ test('reference files download without a preview and are removed from old versio
 
 test('minimal library submits searches and paginates twelve whole-card links', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.book-card')).toHaveCount(6);
+  await expect(page.locator('.book-card')).toHaveCount(seed.length);
   await expect(page).toHaveTitle('MOA');
   await expect(page.getByRole('link', { name: '문제집 만들기', exact: true })).toHaveCount(0);
   await expect(

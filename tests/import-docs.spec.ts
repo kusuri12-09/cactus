@@ -73,6 +73,11 @@ test('JSON imports only after validation and explicit review, then publishes', a
   await expect(
     page.getByRole('heading', { name: workbookExample.title, exact: true }),
   ).toBeVisible();
+  await page.goto('/profile');
+  await page.getByRole('button', { name: '로그아웃', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: '로그아웃', exact: true }).click();
+  await page.goto(bookUrl);
+  await expect(page.locator('.author-line')).toContainText('바뀐 작성자');
 });
 
 test('public docs and machine schema are accessible without signing in', async ({

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -36,6 +36,9 @@ import {
 import {
   latest,
   workbookAuthor,
+  questionCount,
+  questionTypeCount,
+  type QuestionType,
   searchBooks,
   QUESTION_TYPES,
   getScore,
@@ -48,13 +51,65 @@ import { formatDate } from '@/lib/utils';
 import { readImage } from '@/lib/storage';
 import { requestLogin } from '../PlatformApp';
 import { StartModal } from './PracticeScreens';
+import { api } from '@/lib/cloud';
+import { hydrateBook } from '@/lib/public-data';
 
 export function HomeScreen() {
-  const { state } = useStore();
+  const { state, cloud, hydrate } = useStore();
   const [input, setInput] = useState('');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('recommended');
   const [page, setPage] = useState(1);
+  const requestKey = JSON.stringify([page, query, sort]);
+  const [failure, setFailure] = useState<{ key: string; message: string } | null>(null);
+  const loadError = failure?.key === requestKey ? failure.message : '';
+  const loading =
+    cloud &&
+    !(state.catalog?.page === page && state.catalog.query === query && state.catalog.sort === sort);
+  useEffect(() => {
+    if (
+      !cloud ||
+      (state.catalog?.page === page && state.catalog.query === query && state.catalog.sort === sort)
+    )
+      return;
+    let active = true;
+    void api<{ books: Workbook[]; total: number; authorNames: Record<string, string> }>(
+      `/api/books?${new URLSearchParams({ page: String(page), query, sort })}`,
+    )
+      .then((result) => {
+        if (!active) return;
+        const ids = result.books.map((b) => b.id);
+        hydrate({
+          books: [
+            ...state.books.filter((b) => !ids.includes(b.id)),
+            ...result.books.map(hydrateBook),
+          ],
+          authorNames: { ...state.authorNames, ...result.authorNames },
+          catalog: { ids, total: result.total, page, query, sort },
+        });
+      })
+      .catch((e: unknown) => {
+        if (active) {
+          setFailure({
+            key: requestKey,
+            message: e instanceof Error ? e.message : '목록을 불러오지 못했어요.',
+          });
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [
+    cloud,
+    state.catalog,
+    state.books,
+    state.authorNames,
+    page,
+    query,
+    sort,
+    hydrate,
+    requestKey,
+  ]);
   const books = searchBooks(state.books, query);
   const voteScore = (book: Workbook) =>
     Object.values(state.votes[book.id] ?? {}).reduce<number>((sum, value) => sum + value, 0);
@@ -65,13 +120,17 @@ export function HomeScreen() {
         voteScore(b) - voteScore(a) ||
         latest(b).createdAt.localeCompare(latest(a).createdAt),
   );
-  const pages = Math.max(1, Math.ceil(sorted.length / 12));
+  const visible = cloud
+    ? (state.catalog?.ids ?? []).flatMap((id) => state.books.find((b) => b.id === id) ?? [])
+    : sorted;
+  const total = cloud ? (state.catalog?.total ?? 0) : sorted.length;
+  const pages = Math.max(1, Math.ceil(total / 12));
   const currentPage = Math.min(page, pages);
   return (
     <section className="library-section" aria-labelledby="library-title">
       <div className="section-heading">
         <h1 id="library-title">
-          문제집 <span>{books.length}</span>
+          문제집 <span>{total}</span>
         </h1>
         <label className="sort-control">
           <span className="sr-only">문제집 정렬</span>
@@ -104,13 +163,19 @@ export function HomeScreen() {
           onChange={(event) => setInput(event.target.value)}
         />
       </form>
-      {!sorted.length ? (
+      {loading && !loadError ? (
+        <p role="status">문제집을 불러오고 있어요.</p>
+      ) : loadError ? (
+        <p role="alert">{loadError}</p>
+      ) : !visible.length ? (
         <EmptyState title="일치하는 문제집이 없어요" description="다른 검색어로 다시 찾아보세요." />
       ) : (
         <div className="book-grid">
-          {sorted.slice((currentPage - 1) * 12, currentPage * 12).map((book) => (
-            <BookCard key={book.id} book={book} />
-          ))}
+          {(cloud ? visible : visible.slice((currentPage - 1) * 12, currentPage * 12)).map(
+            (book) => (
+              <BookCard key={book.id} book={book} />
+            ),
+          )}
         </div>
       )}
       {pages > 1 && (
@@ -159,7 +224,7 @@ function BookCard({ book }: { book: Workbook }) {
           {book.certified && <Verified />}
           <span className="card-subject">
             <BookOpen size={14} />
-            {revision.questions.length}문항
+            {questionCount(revision)}문항
           </span>
         </div>
         <h3 className="workbook-heading">
@@ -244,10 +309,10 @@ export function DetailScreen({ id }: { id: string }) {
           <div className="detail-cover-meta">
             <span>
               <BookOpen size={15} />
-              {revision.questions.length}문항
+              {questionCount(revision)}문항
             </span>
             <span>
-              <Clock3 size={15} />약 {Math.max(5, Math.ceil(revision.questions.length * 1.4))}분
+              <Clock3 size={15} />약 {Math.max(5, Math.ceil(questionCount(revision) * 1.4))}분
             </span>
           </div>
         </div>
@@ -384,9 +449,7 @@ export function DetailScreen({ id }: { id: string }) {
           <>
             <div className="type-breakdown">
               {Object.entries(QUESTION_TYPES).map(([type, label]) => {
-                const count = revision.questions.filter(
-                  (question) => question.type === type,
-                ).length;
+                const count = questionTypeCount(revision, type as QuestionType);
                 return count ? (
                   <div key={type}>
                     <span>{label}</span>
@@ -794,11 +857,13 @@ export function ProgressScreen() {
         <div className="attempt-list">
           {filtered.map((attempt) => {
             const score = getScore(attempt);
-            const answered = getAttemptQuestions(attempt).filter((question) =>
-              Object.values(attempt.answers[question.id] ?? {}).some((values) =>
-                values.some((value) => value.trim()),
-              ),
-            ).length;
+            const answered =
+              attempt.answeredCount ??
+              getAttemptQuestions(attempt).filter((question) =>
+                Object.values(attempt.answers[question.id] ?? {}).some((values) =>
+                  values.some((value) => value.trim()),
+                ),
+              ).length;
             return (
               <article key={attempt.id} className="attempt-row">
                 <Link
@@ -821,20 +886,22 @@ export function ProgressScreen() {
                     <div className="progress-track">
                       <span
                         style={{
-                          width: `${((attempt.completed ? score.correct : answered) / score.total) * 100}%`,
+                          width: `${((attempt.completed ? (attempt.summary && !attempt.score ? score.total : score.correct) : answered) / score.total) * 100}%`,
                         }}
                       />
                     </div>
                     <span>
                       {attempt.completed
-                        ? `${score.correct} / ${score.total} 정답`
+                        ? attempt.summary && !attempt.score
+                          ? `${score.total}문항 채점 완료`
+                          : `${score.correct} / ${score.total} 정답`
                         : `${answered} / ${score.total}문항 작성`}
                     </span>
                   </div>
                 </div>
                 {attempt.completed && (
                   <strong className="attempt-score">
-                    {score.percent}
+                    {attempt.summary && !attempt.score ? '결과 보기' : score.percent}
                     <small>점</small>
                   </strong>
                 )}
@@ -965,7 +1032,12 @@ export function ProfileScreen() {
             try {
               if (!nickname.trim()) return;
               const next = { ...user, nickname: nickname.trim() };
-              await commit((current) => ({ ...current, user: next, profile: next }));
+              await commit((current) => ({
+                ...current,
+                user: next,
+                profile: next,
+                authorNames: { ...current.authorNames, [user.id]: next.nickname },
+              }));
               setNicknameOpen(false);
               notify('닉네임을 변경했어요.');
             } catch (error) {
