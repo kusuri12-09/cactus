@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { tableStyleSchema } from './table-style';
 
 const id = z.string().min(1).max(128);
 const text = z.string().max(256);
@@ -30,6 +31,7 @@ export const revisionSchema = z.object({
         image,
         imageAlt: text,
         explanation: z.string().max(1000),
+        tableStyle: tableStyleSchema.optional(),
         options: z.array(z.object({ id, text })).max(100),
         correct: z.array(id).max(100),
         fields: z

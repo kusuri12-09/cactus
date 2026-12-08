@@ -279,6 +279,7 @@ export function registerWorkbookTools(server: McpServer, user: McpUser) {
               correct: question.correct,
               fields: question.fields,
               explanation: question.explanation,
+              tableStyle: question.tableStyle,
             },
           ];
         });

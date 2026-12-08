@@ -3,6 +3,25 @@ import { importWorkbook, parseWorkbookJson, workbookExample } from './workbook-i
 import { gradeQuestion } from './domain';
 
 describe('workbook JSON import', () => {
+  it('preserves table options through import and server validation, and rejects unknown styles', async () => {
+    const { revisionSchema } = await import('./cloud-schema');
+    const tableStyle = { header: false, firstColumn: true, tone: 'green' };
+    const revision = importWorkbook({
+      questions: [{ ...workbookExample.questions[0], tableStyle }],
+    });
+    expect(revision.questions[0].tableStyle).toEqual(tableStyle);
+    expect(
+      revisionSchema.parse({ ...revision, createdAt: new Date().toISOString() }).questions[0]
+        .tableStyle,
+    ).toEqual(tableStyle);
+    expect(() =>
+      importWorkbook({
+        questions: [
+          { ...workbookExample.questions[0], tableStyle: { ...tableStyle, tone: 'invalid' } },
+        ],
+      }),
+    ).toThrow();
+  });
   it('accepts ㅎ and rejects compound or repeated consonant markers', () => {
     const question = {
       type: 'blank',

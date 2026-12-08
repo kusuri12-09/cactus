@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { BLANK_KEYS, newQuestion, validateRevision, type Revision } from './domain';
+import { tableStyleSchema } from './table-style';
 
 const text = z.string().trim().min(1).max(256);
 const key = text.max(128).regex(/^[A-Za-z0-9ㄱ-ㅎ_-]+$/);
@@ -12,9 +13,16 @@ const field = z.strictObject({
 const common = {
   number: z.number().int().min(1).max(100).optional(),
   title: text,
-  passage: z.string().max(1000).default(''),
+  passage: z
+    .string()
+    .max(1000)
+    .default('')
+    .describe(
+      'Markdown 지문. 표의 시각·단계는 세로 행으로 배치하고 합계·긴 답은 표 밖에 작성하세요. 서로 다른 기준의 표는 나눠 작성하세요.',
+    ),
   material: z.string().max(1000).default(''),
   explanation: z.string().trim().min(1).max(1000),
+  tableStyle: tableStyleSchema.optional(),
 };
 export const WORKBOOK_IMPORT_VERSION = 1;
 export const workbookImportSchema = z.strictObject({
@@ -184,6 +192,7 @@ function commonValues(item: z.infer<typeof workbookImportSchema>['questions'][nu
     passage: item.passage,
     material: item.material,
     explanation: item.explanation,
+    tableStyle: item.tableStyle,
   };
 }
 

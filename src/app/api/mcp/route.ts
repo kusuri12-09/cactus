@@ -41,6 +41,7 @@ async function readWorkbookQuestions(bookId: string, start: number, limit: numbe
       correct: question.correct,
       fields: question.fields,
       explanation: question.explanation,
+      tableStyle: question.tableStyle,
     })),
   };
 }

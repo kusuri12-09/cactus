@@ -1,3 +1,5 @@
+import type { TableStyle } from './table-style';
+
 export const QUESTION_TYPES = {
   ox: 'OX',
   choice: '선택형',
@@ -36,6 +38,7 @@ export type Question = {
   options: { id: string; text: string }[];
   correct: string[];
   fields: AnswerField[];
+  tableStyle?: TableStyle;
 };
 export type Reference = {
   id: string;
