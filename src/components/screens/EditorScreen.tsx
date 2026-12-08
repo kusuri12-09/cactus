@@ -43,6 +43,7 @@ import { MissingBook } from './LibraryScreens';
 import { requestLogin } from '../PlatformApp';
 import { JsonImport } from '../JsonImport';
 import { coverSource } from '@/lib/covers';
+import { defaultTableStyle, type TableStyle } from '@/lib/table-style';
 
 const consonants = [...BLANK_KEYS];
 export function EditorScreen({ id }: { id?: string }) {
@@ -120,6 +121,7 @@ export function EditorScreen({ id }: { id?: string }) {
     );
   const user = state.user;
   const question = draft.questions[current];
+  const tableStyle = question.tableStyle ?? defaultTableStyle;
   async function uploadImage(file: File | undefined, target: 'cover' | 'question') {
     if (!file) return;
     try {
@@ -552,6 +554,7 @@ export function EditorScreen({ id }: { id?: string }) {
                     explanation: question.explanation,
                     image: question.image,
                     imageAlt: question.imageAlt,
+                    tableStyle: question.tableStyle,
                   });
                 }}
               >
@@ -624,6 +627,50 @@ export function EditorScreen({ id }: { id?: string }) {
                 지문에서 빈칸 항목 가져오기
               </Button>
             )}
+            <details className="optional-fields">
+              <summary>표 표시 옵션</summary>
+              <p className="muted">
+                이 문항의 지문·보기·해설에 있는 표에 적용됩니다. 시각·단계가 많으면 세로 행으로
+                배치하고, 합계 질문은 표 밖에 두세요.
+              </p>
+              <label className="table-style-toggle">
+                <input
+                  type="checkbox"
+                  checked={tableStyle.header}
+                  onChange={(event) =>
+                    changeQuestion({ tableStyle: { ...tableStyle, header: event.target.checked } })
+                  }
+                />
+                머리행 강조
+              </label>
+              <label className="table-style-toggle">
+                <input
+                  type="checkbox"
+                  checked={tableStyle.firstColumn}
+                  onChange={(event) =>
+                    changeQuestion({
+                      tableStyle: { ...tableStyle, firstColumn: event.target.checked },
+                    })
+                  }
+                />
+                첫 열 강조
+              </label>
+              <label className="field">
+                강조 색상
+                <select
+                  value={tableStyle.tone}
+                  onChange={(event) =>
+                    changeQuestion({
+                      tableStyle: { ...tableStyle, tone: event.target.value as TableStyle['tone'] },
+                    })
+                  }
+                >
+                  <option value="blue">블루</option>
+                  <option value="green">그린</option>
+                  <option value="neutral">그레이</option>
+                </select>
+              </label>
+            </details>
             <details className="optional-fields">
               <summary>보기 자료·이미지 추가</summary>
               <label className="field">

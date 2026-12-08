@@ -8,6 +8,7 @@ import rehypeKatex from 'rehype-katex';
 import type { Root } from 'mdast';
 import { visit } from 'unist-util-visit';
 import { CopyableCodeBlock, JsonCode } from './CopyCode';
+import { defaultTableStyle, type TableStyle } from '@/lib/table-style';
 
 const RenderContext = createContext<{
   blank?: (id: string) => ReactNode;
@@ -74,11 +75,13 @@ export function RichText({
   inline = false,
   blank,
   document = false,
+  tableStyle = defaultTableStyle,
 }: {
   children: string;
   inline?: boolean;
   blank?: (id: string) => ReactNode;
   document?: boolean;
+  tableStyle?: TableStyle;
 }) {
   const components = useMemo<Components>(
     () => ({
@@ -93,6 +96,15 @@ export function RichText({
           }
         : {}),
       p: ({ children }) => (inline ? <span>{children}</span> : <p>{children}</p>),
+      ...(!document && !inline
+        ? {
+            table: ({ children }: { children?: ReactNode }) => (
+              <div className="rich-table-scroll" role="region" aria-label="문제 표" tabIndex={0}>
+                <table>{children}</table>
+              </div>
+            ),
+          }
+        : {}),
       a: BlankLink,
       code: BlankCode,
     }),
@@ -139,7 +151,14 @@ export function RichText({
       {inline ? (
         <span className="rich-text rich-inline">{content}</span>
       ) : (
-        <div className="rich-text">{content}</div>
+        <div
+          className="rich-text"
+          data-table-style={document ? undefined : tableStyle.tone}
+          data-table-header={tableStyle.header}
+          data-table-first-column={tableStyle.firstColumn}
+        >
+          {content}
+        </div>
       )}
     </RenderContext.Provider>
   );

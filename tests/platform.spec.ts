@@ -299,7 +299,12 @@ test('author formats blank questions and accepts comma-separated answers without
   await page.getByRole('textbox', { name: '문제 내용' }).fill('**평균**을 구하는 `mean()`');
   await page
     .getByRole('textbox', { name: /^지문/ })
-    .fill('**함수** $x^2$\n\n```python\nanswer = (ㄱ)\n```');
+    .fill(
+      '**함수** $x^2$\n\n```python\nanswer = mean(values)\n```\n\n| 시각 | 프레임0 |\n|---|---|\n| 1 | (ㄱ) |',
+    );
+  await page.getByText('표 표시 옵션', { exact: true }).click();
+  await page.getByRole('checkbox', { name: '머리행 강조' }).uncheck();
+  await page.getByRole('combobox', { name: '강조 색상' }).selectOption('green');
   await page.getByRole('textbox', { name: '허용 정답' }).fill('평균, 산술 평균');
   await page
     .getByRole('textbox', { name: '해설' })
@@ -312,8 +317,27 @@ test('author formats blank questions and accepts comma-separated answers without
   await expect(page.locator('.question-title strong')).toHaveText('평균');
   await expect(page.locator('.question-passage .katex')).toBeVisible();
   await expect(page.locator('.question-passage pre code')).toBeVisible();
+  await expect(page.locator('.question-passage .rich-text')).toHaveAttribute(
+    'data-table-style',
+    'green',
+  );
+  await expect(page.locator('.question-passage .rich-text')).toHaveAttribute(
+    'data-table-header',
+    'false',
+  );
+  await expect(page.locator('.question-passage .rich-text')).toHaveAttribute(
+    'data-table-first-column',
+    'true',
+  );
+  await page.reload();
+  await expect(page.locator('.question-passage .rich-text')).toHaveAttribute(
+    'data-table-style',
+    'green',
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const blankAnswers = page.getByRole('textbox', { name: 'ㄱ 빈칸 답안' });
   await expect(blankAnswers).toHaveCount(1);
+  expect((await blankAnswers.boundingBox())!.width).toBeLessThan(90);
   for (const blankAnswer of await blankAnswers.all()) {
     await blankAnswer.fill('');
     await blankAnswer.pressSequentially('mean');

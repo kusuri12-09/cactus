@@ -3,6 +3,22 @@ import { describe, expect, it } from 'vitest';
 import { RichText } from './RichText';
 
 describe('problem formatting', () => {
+  it('keeps table blanks and exposes saved table emphasis settings', () => {
+    const html = renderToStaticMarkup(
+      <RichText
+        tableStyle={{ header: false, firstColumn: true, tone: 'green' }}
+        blank={(id) => <input aria-label={id} />}
+      >
+        {'| 시각 | 프레임0 |\n|---|---|\n| 1 | (ㄱ) |'}
+      </RichText>,
+    );
+    expect(html).toContain('data-table-style="green"');
+    expect(html).toContain('data-table-header="false"');
+    expect(html).toContain('data-table-first-column="true"');
+    expect(html).toContain('aria-label="문제 표"');
+    expect(html).toContain('aria-label="ㄱ"');
+    expect(html).toContain('<th>프레임0</th>');
+  });
   it('renders Markdown, inline code, fenced code and LaTeX', () => {
     const html = renderToStaticMarkup(
       <RichText>

@@ -327,6 +327,7 @@ export function QuestionView({
       {question.passage && (
         <div className={`question-passage ${question.type === 'blank' ? 'blank-passage' : ''}`}>
           <RichText
+            tableStyle={question.tableStyle}
             blank={
               question.type === 'blank'
                 ? (fieldId) => (
@@ -348,7 +349,7 @@ export function QuestionView({
       {question.material && (
         <div className="question-material">
           <strong>보기</strong>
-          <RichText>{question.material}</RichText>
+          <RichText tableStyle={question.tableStyle}>{question.material}</RichText>
         </div>
       )}
       {question.image && (
@@ -391,7 +392,7 @@ export function AnswerExplanation({ question, answer }: { question: Question; an
         </RichText>
       </p>
       <div className="explanation-text">
-        <RichText>{question.explanation}</RichText>
+        <RichText tableStyle={question.tableStyle}>{question.explanation}</RichText>
       </div>
     </div>
   );

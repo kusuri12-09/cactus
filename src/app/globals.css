@@ -4828,6 +4828,25 @@ select:focus {
   background: transparent;
   white-space: pre;
 }
+.rich-text[data-table-style] {
+  --table-head: light-dark(#e9effa, #24334d);
+  --table-label: light-dark(#f3f6fc, #202a3a);
+}
+.rich-text[data-table-style='green'] {
+  --table-head: light-dark(#e2f1eb, #203c32);
+  --table-label: light-dark(#f0f7f3, #202f29);
+}
+.rich-text[data-table-style='neutral'] {
+  --table-head: light-dark(#e9e9ed, #353539);
+  --table-label: light-dark(#f5f5f7, #2c2c30);
+}
+.rich-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid var(--control);
+  border-radius: 10px;
+}
 .rich-text table {
   display: block;
   max-width: 100%;
@@ -4841,6 +4860,53 @@ select:focus {
   padding: 6px 10px;
   text-align: left;
 }
+.rich-table-scroll > table {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.rich-table-scroll :is(th, td) {
+  min-width: 54px;
+  padding: 10px 12px;
+  text-align: center;
+  border: 0;
+  border-right: 1px solid var(--control);
+  border-bottom: 1px solid var(--control);
+}
+.rich-table-scroll th,
+.rich-table-scroll tr > :first-child {
+  white-space: nowrap;
+}
+.rich-table-scroll tbody tr:last-child td { border-bottom: 0; }
+.rich-table-scroll tr > :last-child { border-right: 0; }
+.rich-text[data-table-header='true'] .rich-table-scroll th { background: var(--table-head); }
+.rich-text[data-table-first-column='true'] .rich-table-scroll td:first-child {
+  background: var(--table-label);
+  font-weight: 600;
+}
+.rich-text .rich-table-scroll .inline-blank {
+  width: 5.5ch !important;
+  min-width: 52px;
+  max-width: none;
+  min-height: 34px !important;
+  margin: 0;
+  padding: 4px 6px !important;
+  text-align: center;
+  font-size: 14px !important;
+  border: 1px solid var(--muted);
+  border-radius: 7px;
+}
+.table-style-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.table-style-toggle input { width: 16px; height: 16px; }
 .rich-text a {
   text-decoration: underline;
   text-underline-offset: 3px;
