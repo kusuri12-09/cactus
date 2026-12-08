@@ -28,6 +28,43 @@ const attempt: Attempt = {
 };
 
 describe('server mutation policy', () => {
+  it('accepts identical checked answers in a different key order and still rejects edits', () => {
+    const revision = structuredClone(latest(base));
+    const question = revision.questions[0];
+    question.type = 'blank';
+    question.passage = '(ㅅ) (ㄱ)';
+    question.fields = [
+      { id: 'ㅅ', label: '적중', accepted: ['H'], caseSensitive: false },
+      { id: 'ㄱ', label: '페이지', accepted: ['4'], caseSensitive: false },
+    ];
+    const savedBook = { ...base, revisions: [revision] };
+    const saved = {
+      ...attempt,
+      revision,
+      checked: [question.id],
+      answers: { [question.id]: { ㄱ: ['4'], ㅅ: ['H'] } },
+    };
+    const incoming = {
+      ...saved,
+      answers: { [question.id]: { ㅅ: ['H'], ㄱ: ['4'] } },
+      updatedAt: '2026-12-08T00:00:00.000Z',
+    };
+    expect(prepareAttempt(saved, incoming, savedBook, user).answers).toEqual(saved.answers);
+    expect(() =>
+      prepareAttempt(
+        saved,
+        { ...incoming, answers: { [question.id]: { ㅅ: ['F'], ㄱ: ['4'] } } },
+        savedBook,
+        user,
+      ),
+    ).toThrow('이미 확인한');
+    const completed = { ...saved, completed: true };
+    const { id, ...remaining } = completed;
+    const reordered = { ...remaining, id };
+    expect(
+      prepareAttempt(completed, { ...reordered, answers: incoming.answers }, savedBook, user),
+    ).toBe(completed);
+  });
   it('enforces deletion ownership and permanent administrator certification', () => {
     expect(() =>
       prepareBook(base, { ...base, deleted: true }, latest(base).id, { ...user, id: 'other' }),

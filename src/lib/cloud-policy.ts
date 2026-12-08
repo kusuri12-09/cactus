@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { latest, validateRevision, type Attempt, type Profile, type Workbook } from './domain';
 
 export function prepareBook(
@@ -84,8 +85,10 @@ export function prepareAttempt(
   if (
     previous &&
     previous.revision.id === incoming.revision.id &&
-    JSON.stringify({ ...previous, revision: incoming.revision }) ===
-      JSON.stringify({ ...incoming, ownerId: user.id })
+    isDeepStrictEqual(
+      { ...previous, revision: incoming.revision },
+      { ...incoming, ownerId: user.id },
+    )
   )
     return previous;
   if (book.deleted) throw new Error('삭제된 문제집은 이어풀 수 없어요.');
@@ -117,7 +120,7 @@ export function prepareAttempt(
       previous.checked.some(
         (id) =>
           !incoming.checked.includes(id) ||
-          JSON.stringify(previous.answers[id]) !== JSON.stringify(incoming.answers[id]),
+          !isDeepStrictEqual(previous.answers[id], incoming.answers[id]),
       )
     )
       throw new Error('이미 확인한 답안은 바꿀 수 없어요.');
