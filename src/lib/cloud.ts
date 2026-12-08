@@ -1,11 +1,20 @@
 import type { AppState } from './domain';
 import type { CloudChanges } from './cloud-schema';
+import { publicAttempt, hydrateAttempt } from './public-data';
 
+export class HttpError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message);
+  }
+}
 export async function api<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, { ...init, cache: 'no-store', credentials: 'same-origin' });
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new Error(body?.error ?? '서버에 연결하지 못했어요.');
+    throw new HttpError(body?.error ?? '서버에 연결하지 못했어요.', response.status);
   }
   return response.json() as Promise<T>;
 }
@@ -16,6 +25,7 @@ export function changesBetween(before: AppState, after: AppState): CloudChanges 
   const userId = after.user?.id;
   return {
     books: after.books
+      .filter((book) => !book.content || book.content === 'editor')
       .filter((book) =>
         changed(
           before.books.find((item) => item.id === book.id),
@@ -31,13 +41,27 @@ export function changesBetween(before: AppState, after: AppState): CloudChanges 
       .filter(
         (attempt) =>
           attempt.ownerId === userId &&
+          !attempt.summary &&
           changed(
             before.attempts.find((item) => item.id === attempt.id),
             attempt,
           ),
       )
       .map((attempt) => ({
-        attempt,
+        attempt: {
+          id: attempt.id,
+          ownerId: attempt.ownerId,
+          workbookId: attempt.workbookId,
+          revisionId: attempt.revision.id,
+          questionIds: attempt.questionIds,
+          answers: attempt.answers,
+          checked: attempt.checked,
+          mode: attempt.mode,
+          current: attempt.current,
+          completed: attempt.completed,
+          startedAt: attempt.startedAt,
+          updatedAt: attempt.updatedAt,
+        },
         expectedUpdatedAt:
           before.attempts.find((item) => item.id === attempt.id && item.ownerId === userId)
             ?.updatedAt ?? null,
@@ -73,7 +97,7 @@ export async function saveCloudState(before: AppState, after: AppState) {
   });
 }
 
-export type CloudState = { mode: 'cloud'; state: AppState } | { mode: 'preview' };
+export type CloudState = { mode: 'cloud' | 'preview'; state: AppState };
 
 export function preserveCachedAttempts(previous: AppState | undefined, next: AppState): AppState {
   const ids = new Set(next.attempts.map((attempt) => attempt.id));
@@ -96,6 +120,7 @@ export function mergeCloudState(
   const used = new Set(remote.attempts.map((attempt) => attempt.id));
   const drafts = (local?.attempts ?? [])
     .filter((attempt) => {
+      if (attempt.summary) return false;
       if (attempt.ownerId === null || attempt.ownerId === 'demo-student') return true;
       if (attempt.ownerId !== remote.user?.id) return false;
       const saved = remote.attempts.find((item) => item.id === attempt.id);
@@ -111,5 +136,9 @@ export function mergeCloudState(
       used.add(id);
       return { ...attempt, id, ownerId: null };
     });
-  return { ...remote, appearance: local?.appearance, attempts: [...drafts, ...remote.attempts] };
+  return {
+    ...remote,
+    appearance: local?.appearance,
+    attempts: [...drafts.map((a) => hydrateAttempt(publicAttempt(a))), ...remote.attempts],
+  };
 }

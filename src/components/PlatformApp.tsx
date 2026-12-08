@@ -30,6 +30,7 @@ import {
 } from './screens/LibraryScreens';
 import { EditorScreen } from './screens/EditorScreen';
 import { PracticeScreen, ResultScreen } from './screens/PracticeScreens';
+import { RemoteScreen } from './RemoteScreen';
 
 export function requestLogin() {
   window.dispatchEvent(new Event('moa-login'));
@@ -131,6 +132,25 @@ export function PlatformApp() {
       />
     );
 
+  if (ready && segments[1] && ['books', 'practice', 'results'].includes(segments[0])) {
+    const kind =
+      segments[0] !== 'books'
+        ? 'attempt'
+        : ['edit', 'history', 'compare'].includes(segments[2])
+          ? 'edit'
+          : 'metadata';
+    screen = (
+      <RemoteScreen key={`${pathname}-${state.user?.id ?? 'guest'}`} id={segments[1]} kind={kind}>
+        {screen}
+      </RemoteScreen>
+    );
+  }
+  if (ready && segments[0] === 'profile' && state.user)
+    screen = (
+      <RemoteScreen key={`profile-${state.user.id}`} id={state.user.id} kind="profile">
+        {screen}
+      </RemoteScreen>
+    );
   return (
     <div className="app-shell" data-theme={state.appearance ?? 'system'}>
       <a className="skip-link" href="#main">

@@ -69,6 +69,9 @@ it('sends account-owned records only and preserves distinct attempts for the sam
     'one',
     'two',
   ]);
+  const payload = changesBetween(remote, after).attempts[0].attempt;
+  expect(payload).toHaveProperty('revisionId', attempt.revision.id);
+  expect(payload).not.toHaveProperty('revision');
 });
 
 it('retains private cached drafts across expired sessions without undoing guest deletion', () => {

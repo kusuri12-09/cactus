@@ -79,7 +79,15 @@ export const attemptSchema = z.object({
 export const changeSchema = z.object({
   books: z.array(z.object({ book: bookSchema, expectedRevision: z.string().nullable() })).max(1),
   attempts: z
-    .array(z.object({ attempt: attemptSchema, expectedUpdatedAt: z.string().nullable() }))
+    .array(
+      z.object({
+        attempt: z.union([
+          attemptSchema.omit({ revision: true }).extend({ revisionId: id }),
+          attemptSchema,
+        ]),
+        expectedUpdatedAt: z.string().nullable(),
+      }),
+    )
     .max(100),
   votes: z
     .array(z.object({ bookId: id, value: z.union([z.literal(1), z.literal(-1), z.null()]) }))

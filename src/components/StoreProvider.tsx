@@ -9,13 +9,13 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import seed from '@/lib/seed.json';
-import type { AppState, Workbook } from '@/lib/domain';
+import type { AppState, Attempt, Workbook } from '@/lib/domain';
+import { bookMetadata, hydrateBook, hydrateAttempt, publicAttempt } from '@/lib/public-data';
 import { readState, writeState, setCloudStorageMode, backupLocalState } from '@/lib/storage';
 import { api, saveCloudState, mergeCloudState, type CloudState } from '@/lib/cloud';
 
 const initialState: AppState = {
-  books: seed as Workbook[],
+  books: [],
   attempts: [],
   user: null,
   profile: null,
@@ -31,6 +31,7 @@ type StoreValue = {
   ready: boolean;
   notify: (message: string, tone?: 'error') => void;
   saveError: boolean;
+  hydrate: (patch: Partial<AppState>) => void;
 };
 const StoreContext = createContext<StoreValue | null>(null);
 
@@ -51,6 +52,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setState(next);
   }, []);
   const notify = useCallback((message: string, tone?: 'error') => setToast({ message, tone }), []);
+  const hydrate = useCallback(
+    (patch: Partial<AppState>) => {
+      if (persisted.current) persisted.current = { ...persisted.current, ...patch };
+      update((current) => ({ ...current, ...patch }));
+    },
+    [update],
+  );
 
   useEffect(() => {
     document.documentElement.dataset.theme = state.appearance ?? 'system';
@@ -61,10 +69,39 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .then(async ([saved, result]) => {
         if (saved && result.mode === 'cloud')
           await backupLocalState(saved).catch(() => setSaveError(true));
+        if (result.mode === 'cloud') {
+          const [catalog, index] = await Promise.all([
+            api<{ books: Workbook[]; total: number; authorNames: Record<string, string> }>(
+              '/api/books',
+            ),
+            api<{ attempts: Attempt[] }>('/api/attempts'),
+          ]);
+          result.state = {
+            ...result.state,
+            books: catalog.books.map(hydrateBook),
+            attempts: index.attempts.map(hydrateAttempt),
+            authorNames: catalog.authorNames,
+            catalog: {
+              ids: catalog.books.map((b) => b.id),
+              total: catalog.total,
+              page: 1,
+              query: '',
+              sort: 'recommended',
+            },
+          };
+          if (saved)
+            saved = {
+              ...saved,
+              books: [],
+              attempts: saved.attempts.map((a) =>
+                a.summary ? a : hydrateAttempt(publicAttempt(a)),
+              ),
+            };
+        }
         if (!active) return;
         const next: AppState =
           result.mode === 'preview'
-            ? (saved ?? initialState)
+            ? (saved ?? result.state)
             : mergeCloudState(saved, result.state);
         setCloudStorageMode(result.mode === 'cloud');
         persisted.current = next;
@@ -104,12 +141,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const commit = useCallback(
     async (action: Action) => {
-      const next = action(current.current);
-      const operation = writeQueue.current.catch(() => {}).then(() => persist(next));
+      const operation = writeQueue.current
+        .catch(() => {})
+        .then(async () => {
+          const changed = action(current.current);
+          const next =
+            changed.books === current.current.books ? changed : { ...changed, catalog: undefined };
+          await persist(next);
+          update(() => next);
+        });
       writeQueue.current = operation;
       try {
         await operation;
-        update(action);
       } catch (error) {
         setSaveError(true);
         throw error;
@@ -138,6 +181,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ...value,
       user: null,
       profile: mode === 'cloud' ? null : value.profile,
+      books:
+        mode === 'cloud' ? value.books.map((book) => hydrateBook(bookMetadata(book))) : value.books,
       attempts:
         mode === 'cloud' ? value.attempts.filter((attempt) => !attempt.ownerId) : value.attempts,
     }));
@@ -151,7 +196,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   return (
     <StoreContext.Provider
-      value={{ state, update, commit, logout, cloud: mode !== 'preview', ready, notify, saveError }}
+      value={{
+        state,
+        update,
+        commit,
+        logout,
+        cloud: mode !== 'preview',
+        ready,
+        notify,
+        saveError,
+        hydrate,
+      }}
     >
       {connectionError ? (
         <div className="empty-state">
