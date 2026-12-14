@@ -7,7 +7,10 @@ const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
 }));
 vi.mock('@/lib/book-server', () => ({ readBook: mocks.readBook }));
-vi.mock('@/lib/workbook-authors', () => ({ getAuthorNames: async () => ({}) }));
+vi.mock('@/lib/book-presentation', () => ({
+  getBookPresentation: async () => ({ authorNames: {} }),
+}));
+vi.mock('@/lib/catalog-cache', () => ({ invalidatePublicCatalog: vi.fn() }));
 vi.mock('@/lib/supabase/server', () => ({
   identity: mocks.identity,
   checkOrigin: vi.fn(),

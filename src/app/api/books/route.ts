@@ -1,7 +1,6 @@
 import { z } from 'zod';
-import { adminClient, apiFailure, ApiError } from '@/lib/supabase/server';
-import { getAuthorNames } from '@/lib/workbook-authors';
-import type { Workbook } from '@/lib/domain';
+import { apiFailure } from '@/lib/supabase/server';
+import { getPublicCatalog } from '@/lib/catalog-server';
 
 export async function GET(request: Request) {
   try {
@@ -12,18 +11,9 @@ export async function GET(request: Request) {
         sort: z.enum(['recommended', 'recent']).default('recommended'),
       })
       .parse(Object.fromEntries(new URL(request.url).searchParams));
-    const { data, error } = await adminClient().rpc('moa_book_catalog', {
-      p_query: params.query,
-      p_sort: params.sort,
-      p_offset: (params.page - 1) * 12,
-      p_limit: 12,
+    return Response.json(await getPublicCatalog(params.page, params.query, params.sort), {
+      headers: { 'Cache-Control': 'no-store' },
     });
-    if (error) throw new ApiError('문제집 목록을 불러오지 못했어요.', 503);
-    const result = data as { books: Workbook[]; total: number };
-    return Response.json(
-      { ...result, authorNames: await getAuthorNames(result.books) },
-      { headers: { 'Cache-Control': 'no-store' } },
-    );
   } catch (error) {
     return apiFailure(error);
   }

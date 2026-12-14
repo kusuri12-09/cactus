@@ -2,7 +2,7 @@ import { readBook } from '@/lib/book-server';
 import { bookMetadata, publicQuestion } from '@/lib/public-data';
 import { apiFailure, identity } from '@/lib/supabase/server';
 import { latest } from '@/lib/domain';
-import { getAuthorNames } from '@/lib/workbook-authors';
+import { getBookPresentation } from '@/lib/book-presentation';
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -22,7 +22,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
             }
           : bookMetadata(book);
     return Response.json(
-      { book: value, authorNames: await getAuthorNames([book]) },
+      { book: value, ...(await getBookPresentation([book.id])) },
       { headers: { 'Cache-Control': 'no-store' } },
     );
   } catch (error) {

@@ -4,6 +4,7 @@ import { prepareBook } from './cloud-policy';
 import { importWorkbook, workbookImportSchema } from './workbook-import';
 import { adminClient, ApiError } from './supabase/server';
 import type { Profile, Workbook } from './domain';
+import { invalidatePublicCatalog } from './catalog-cache';
 
 export async function createImportedWorkbook(input: unknown, requestId: string, user: Profile) {
   const data = workbookImportSchema.parse(input);
@@ -36,6 +37,7 @@ export async function createImportedWorkbook(input: unknown, requestId: string, 
       409,
     );
   const result = saved as Workbook;
+  invalidatePublicCatalog();
   return {
     id: result.id,
     title: result.revisions[0].title,

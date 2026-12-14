@@ -2,6 +2,7 @@ import { changeSchema } from '@/lib/cloud-schema';
 import { prepareAttempt, prepareBook } from '@/lib/cloud-policy';
 import { latest, type AppState, type Workbook } from '@/lib/domain';
 import seed from '@/lib/seed.json';
+import { invalidatePublicCatalog } from '@/lib/catalog-cache';
 import {
   adminClient,
   apiFailure,
@@ -24,14 +25,13 @@ export async function GET() {
     if (!cloudConfigured()) throw new ApiError('Supabase 환경변수를 확인해주세요.', 503);
     const user = await identity();
     const db = adminClient();
-    const [votes, avatars] = await Promise.all([
-      db.from('moa_votes').select('book_id,user_id,value'),
-      db.rpc('moa_workbook_author_avatars'),
-    ]);
-    if (votes.error || avatars.error) throw new ApiError('사용자 정보를 불러오지 못했어요.', 503);
+    const votes = user
+      ? await db.from('moa_votes').select('book_id,value').eq('user_id', user.id)
+      : { data: [], error: null };
+    if (votes.error) throw new ApiError('사용자 정보를 불러오지 못했어요.', 503);
     const voteMap: AppState['votes'] = {};
     for (const vote of votes.data ?? [])
-      voteMap[vote.book_id] = { ...voteMap[vote.book_id], [vote.user_id]: vote.value };
+      if (user) voteMap[vote.book_id] = { [user.id]: vote.value };
     return Response.json(
       {
         mode: 'cloud',
@@ -41,12 +41,6 @@ export async function GET() {
           user,
           profile: user,
           votes: voteMap,
-          authorAvatars: Object.fromEntries(
-            (avatars.data ?? []).map((row: { author_id: string; avatar: string }) => [
-              row.author_id,
-              row.avatar,
-            ]),
-          ),
         },
       },
       { headers: { 'Cache-Control': 'no-store' } },
@@ -174,6 +168,7 @@ export async function POST(request: Request) {
         409,
       );
     }
+    if (books.length || input.votes.length || input.profile) invalidatePublicCatalog();
     return Response.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     return apiFailure(error);
