@@ -100,6 +100,8 @@ export type Attempt = {
   updatedAt: string;
 };
 export type AppState = {
+  bookDetailsLoaded?: string[];
+  voteCounts?: Record<string, { likes: number; dislikes: number; score: number }>;
   ownCatalogFor?: string;
   catalog?: { ids: string[]; total: number; page: number; query: string; sort: string };
   authorAvatars?: Record<string, string>;
