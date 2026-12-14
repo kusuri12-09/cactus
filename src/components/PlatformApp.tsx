@@ -1,36 +1,53 @@
 'use client';
 
+import { latest } from '@/lib/domain';
+import {
+  ArrowUpRight,
+  BookOpen,
+  ChevronDown,
+  Compass,
+  History,
+  Layers,
+  LogIn,
+  Plus,
+  SunMoon,
+  UserRound,
+} from 'lucide-react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import {
-  BookOpen,
-  Compass,
-  History,
-  Plus,
-  UserRound,
-  Layers,
-  SunMoon,
-  ArrowUpRight,
-  ChevronDown,
-  LogIn,
-} from 'lucide-react';
+import { Avatar, EmptyState, MoaMark } from './Common';
+import { RemoteScreen } from './RemoteScreen';
+import { HomeScreen } from './screens/HomeScreen';
 import { useStore } from './StoreProvider';
 import { Button } from './ui/button';
 import { Modal } from './ui/dialog';
-import { Avatar, EmptyState, MoaMark } from './Common';
-import { latest } from '@/lib/domain';
-import {
-  HomeScreen,
-  DetailScreen,
-  HistoryScreen,
-  CompareScreen,
-  ProgressScreen,
-  ProfileScreen,
-} from './screens/LibraryScreens';
-import { EditorScreen } from './screens/EditorScreen';
-import { PracticeScreen, ResultScreen } from './screens/PracticeScreens';
-import { RemoteScreen } from './RemoteScreen';
+
+const DetailScreen = dynamic(() =>
+  import('./screens/DetailScreen').then((module) => module.DetailScreen),
+);
+const HistoryScreen = dynamic(() =>
+  import('./screens/HistoryScreen').then((module) => module.HistoryScreen),
+);
+const CompareScreen = dynamic(() =>
+  import('./screens/CompareScreen').then((module) => module.CompareScreen),
+);
+const ProgressScreen = dynamic(() =>
+  import('./screens/ProgressScreen').then((module) => module.ProgressScreen),
+);
+const ProfileScreen = dynamic(() =>
+  import('./screens/ProfileScreen').then((module) => module.ProfileScreen),
+);
+const EditorScreen = dynamic(() =>
+  import('./screens/EditorScreen').then((module) => module.EditorScreen),
+);
+const PracticeScreen = dynamic(() =>
+  import('./screens/PracticeScreens').then((module) => module.PracticeScreen),
+);
+const ResultScreen = dynamic(() =>
+  import('./screens/PracticeScreens').then((module) => module.ResultScreen),
+);
 
 export function requestLogin() {
   window.dispatchEvent(new Event('moa-login'));
@@ -99,7 +116,8 @@ export function PlatformApp() {
     }
   }
   let screen: React.ReactNode;
-  if (!ready)
+  if (!segments.length && (ready || state.catalog)) screen = <HomeScreen />;
+  else if (!ready)
     screen = (
       <div className="loading-state">
         <BookOpen size={28} />

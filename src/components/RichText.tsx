@@ -1,5 +1,7 @@
 'use client';
 
+import 'katex/dist/katex.min.css';
+
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import Markdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';

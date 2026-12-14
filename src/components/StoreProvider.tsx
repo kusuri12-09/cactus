@@ -1,5 +1,10 @@
 'use client';
 
+import { catalogState, type PublicCatalog } from '@/lib/catalog';
+import { api, mergeCloudState, saveCloudState, type CloudState } from '@/lib/cloud';
+import type { AppState, Attempt } from '@/lib/domain';
+import { bookMetadata, hydrateAttempt, hydrateBook, publicAttempt } from '@/lib/public-data';
+import { backupLocalState, readState, setCloudStorageMode, writeState } from '@/lib/storage';
 import {
   createContext,
   useCallback,
@@ -9,10 +14,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { AppState, Attempt, Workbook } from '@/lib/domain';
-import { bookMetadata, hydrateBook, hydrateAttempt, publicAttempt } from '@/lib/public-data';
-import { readState, writeState, setCloudStorageMode, backupLocalState } from '@/lib/storage';
-import { api, saveCloudState, mergeCloudState, type CloudState } from '@/lib/cloud';
 
 const initialState: AppState = {
   books: [],
@@ -35,9 +36,18 @@ type StoreValue = {
 };
 const StoreContext = createContext<StoreValue | null>(null);
 
-export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState(initialState);
-  const current = useRef(initialState);
+export function StoreProvider({
+  children,
+  initialCatalog,
+}: {
+  children: ReactNode;
+  initialCatalog?: PublicCatalog;
+}) {
+  const [state, setState] = useState<AppState>(() => ({
+    ...initialState,
+    ...(initialCatalog ? catalogState(initialCatalog) : {}),
+  }));
+  const current = useRef(state);
   const persisted = useRef<AppState | null>(null);
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState<'cloud' | 'preview' | null>(null);
@@ -70,24 +80,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (saved && result.mode === 'cloud')
           await backupLocalState(saved).catch(() => setSaveError(true));
         if (result.mode === 'cloud') {
-          const [catalog, index] = await Promise.all([
-            api<{ books: Workbook[]; total: number; authorNames: Record<string, string> }>(
-              '/api/books',
-            ),
-            api<{ attempts: Attempt[] }>('/api/attempts'),
-          ]);
+          const index = result.state.user
+            ? await api<{ attempts: Attempt[] }>('/api/attempts')
+            : { attempts: [] };
           result.state = {
             ...result.state,
-            books: catalog.books.map(hydrateBook),
+            books: current.current.books,
             attempts: index.attempts.map(hydrateAttempt),
-            authorNames: catalog.authorNames,
-            catalog: {
-              ids: catalog.books.map((b) => b.id),
-              total: catalog.total,
-              page: 1,
-              query: '',
-              sort: 'recommended',
-            },
+            authorNames: current.current.authorNames,
+            authorAvatars: current.current.authorAvatars,
+            voteCounts: current.current.voteCounts,
+            catalog: current.current.catalog,
           };
           if (saved)
             saved = {
@@ -102,7 +105,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const next: AppState =
           result.mode === 'preview'
             ? (saved ?? result.state)
-            : mergeCloudState(saved, result.state);
+            : {
+                ...mergeCloudState(saved, result.state),
+                appearance: current.current.appearance ?? saved?.appearance,
+              };
         setCloudStorageMode(result.mode === 'cloud');
         persisted.current = next;
         current.current = next;
@@ -146,7 +152,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         .then(async () => {
           const changed = action(current.current);
           const next =
-            changed.books === current.current.books ? changed : { ...changed, catalog: undefined };
+            changed.books === current.current.books && changed.votes === current.current.votes
+              ? changed
+              : { ...changed, catalog: undefined };
           await persist(next);
           update(() => next);
         });
@@ -180,6 +188,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     update((value) => ({
       ...value,
       user: null,
+      votes: mode === 'cloud' ? {} : value.votes,
       profile: mode === 'cloud' ? null : value.profile,
       books:
         mode === 'cloud' ? value.books.map((book) => hydrateBook(bookMetadata(book))) : value.books,
@@ -208,17 +217,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         hydrate,
       }}
     >
-      {connectionError ? (
-        <div className="empty-state">
-          <h1>연결을 확인해주세요</h1>
+      {connectionError && (
+        <div className={state.catalog ? 'notice' : 'empty-state'}>
+          {!state.catalog && <h1>연결을 확인해주세요</h1>}
           <p role="alert">{connectionError}</p>
           <button className="button button-outline" onClick={() => setRetry((value) => value + 1)}>
             다시 연결
           </button>
         </div>
-      ) : (
-        children
       )}
+      {(!connectionError || state.catalog) && children}
       {saveError && (
         <div role="alert" className="storage-error">
           기록을 저장하지 못했어요. 현재 화면을 유지하고 다시 저장해주세요.

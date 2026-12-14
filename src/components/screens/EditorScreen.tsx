@@ -39,7 +39,7 @@ import {
 } from '@/lib/domain';
 import { readImage, removeFile, saveFile } from '@/lib/storage';
 import { QuestionView } from './PracticeScreens';
-import { MissingBook } from './LibraryScreens';
+import { MissingBook } from '../MissingBook';
 import { requestLogin } from '../PlatformApp';
 import { JsonImport } from '../JsonImport';
 import { coverSource } from '@/lib/covers';

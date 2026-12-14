@@ -4,7 +4,10 @@ import { useStore } from './StoreProvider';
 import { api, HttpError } from '@/lib/cloud';
 import { hydrateAttempt, hydrateBook } from '@/lib/public-data';
 import type { Attempt, Workbook } from '@/lib/domain';
+import type { PublicCatalog } from '@/lib/catalog';
 import { Button } from './ui/button';
+
+type Presentation = Pick<PublicCatalog, 'authorNames' | 'authorAvatars' | 'voteCounts'>;
 
 export function RemoteScreen({
   id,
@@ -29,7 +32,7 @@ export function RemoteScreen({
           (state.books.some((b) => b.id === attempt.workbookId) || unavailable)
         : kind === 'edit'
           ? !!state.user && book?.content === 'editor'
-          : !!book);
+          : !!book && !!state.bookDetailsLoaded?.includes(id));
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
   useEffect(() => {
@@ -37,7 +40,7 @@ export function RemoteScreen({
     let active = true;
     const load = async () => {
       if (kind === 'profile') {
-        const result = await api<{ books: Workbook[] }>('/api/books/mine');
+        const result = await api<{ books: Workbook[] } & Partial<Presentation>>('/api/books/mine');
         if (active)
           hydrate({
             books: [
@@ -45,6 +48,9 @@ export function RemoteScreen({
               ...result.books.map(hydrateBook),
             ],
             ownCatalogFor: id,
+            authorNames: { ...state.authorNames, ...result.authorNames },
+            authorAvatars: { ...state.authorAvatars, ...result.authorAvatars },
+            voteCounts: { ...state.voteCounts, ...result.voteCounts },
           });
       } else if (kind === 'attempt') {
         const loadedAttempt =
@@ -56,13 +62,17 @@ export function RemoteScreen({
               );
         let books = state.books;
         let authorNames = state.authorNames;
+        let authorAvatars = state.authorAvatars;
+        let voteCounts = state.voteCounts;
         if (!books.some((b) => b.id === loadedAttempt.workbookId)) {
           try {
-            const result = await api<{ book: Workbook; authorNames: Record<string, string> }>(
+            const result = await api<{ book: Workbook } & Partial<Presentation>>(
               `/api/books/${encodeURIComponent(loadedAttempt.workbookId)}`,
             );
             books = [...books, hydrateBook(result.book)];
             authorNames = { ...authorNames, ...result.authorNames };
+            authorAvatars = { ...authorAvatars, ...result.authorAvatars };
+            voteCounts = { ...voteCounts, ...result.voteCounts };
           } catch (error) {
             if (!(error instanceof HttpError) || error.status !== 404) throw error;
             if (active) setUnavailable(true);
@@ -73,15 +83,20 @@ export function RemoteScreen({
             attempts: [...state.attempts.filter((a) => a.id !== id), loadedAttempt],
             books,
             authorNames,
+            authorAvatars,
+            voteCounts,
           });
       } else {
-        const result = await api<{ book: Workbook; authorNames: Record<string, string> }>(
+        const result = await api<{ book: Workbook } & Partial<Presentation>>(
           `/api/books/${encodeURIComponent(id)}${kind === 'edit' ? '?view=edit' : ''}`,
         );
         if (active)
           hydrate({
             books: [...state.books.filter((b) => b.id !== id), hydrateBook(result.book)],
+            bookDetailsLoaded: [...new Set([...(state.bookDetailsLoaded ?? []), id])],
             authorNames: { ...state.authorNames, ...result.authorNames },
+            authorAvatars: { ...state.authorAvatars, ...result.authorAvatars },
+            voteCounts: { ...state.voteCounts, ...result.voteCounts },
           });
       }
     };
@@ -91,7 +106,20 @@ export function RemoteScreen({
     return () => {
       active = false;
     };
-  }, [id, kind, loaded, retry, hydrate, state.attempts, state.books, state.authorNames, attempt]);
+  }, [
+    id,
+    kind,
+    loaded,
+    retry,
+    hydrate,
+    state.attempts,
+    state.books,
+    state.authorNames,
+    state.authorAvatars,
+    state.voteCounts,
+    state.bookDetailsLoaded,
+    attempt,
+  ]);
   if (loaded) return children;
   return (
     <div className="loading-state">
